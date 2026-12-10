@@ -1,19 +1,42 @@
 /* Business details. Edit this file to change prices and contact info.
    Everything marked TODO is a placeholder until the real values are confirmed. */
 window.SITE = {
-  demo: true,                       // TODO: set to false when real prices/phone are in
-  currency: "€",
-  whatsapp: "905000000000",         // TODO: WhatsApp number, digits only, with country code
-  phone: "+90 500 000 00 00",       // TODO: phone as shown on the site
+  demo: true,                         // TODO: set to false when real prices/phone/photos are in
+
+  whatsapp: "905000000000",           // TODO: WhatsApp number, digits only, with country code
+  telegram: "istanbuldinnercruise",   // TODO: Telegram username (without @)
+  phone: "+90 500 000 00 00",         // TODO
   email: "info@istanbuldinnercruise.com",
-  prices: {                         // TODO: confirm all prices (per person unless noted)
-    adult: 30,
-    child: 15,                      // 4–11 years
-    baby: 0,                        // 0–3 years
-    drinks: 15,                     // unlimited local alcohol, per adult
-    transfer: 5,                    // hotel pick-up, per person (babies free)
-    window: 10,                     // window-side table, per booking
-    cake: 20                        // celebration cake, per booking
+  address: "Kabataş Pier, Beşiktaş, Istanbul",  // TODO: real boarding pier
+
+  /* Prices are in EUR. Other currencies are converted with the rates below. */
+  prices: {                           // TODO: confirm all prices
+    adult: 30, child: 15, baby: 0,    // nightly cruise, per person
+    drinks: 15,                       // alcohol package, per adult
+    transfer: 5,                      // hotel transfer, per person (babies free)
+    window: 10,                       // window table, per booking
+    vip: 30,                          // VIP table by the stage, per booking
+    cake: 20                          // celebration cake, per booking
   },
-  maxGuests: 30
+  nye: {                              // New Year's Eve gala, 31 December, per person
+    date: "2026-12-31",
+    std: 165, win: 195, vip: 250, child: 80
+  },
+  currencies: {                       // TODO: update rates now and then
+    EUR: { s: "€", r: 1 },
+    USD: { s: "$", r: 1.08 },
+    GBP: { s: "£", r: 0.85 },
+    TRY: { s: "₺", r: 37 }
+  },
+  sameDayCutoff: 19,                  // same-day bookings close at this hour (Istanbul time)
+  transferCutoff: 17,                 // same-day hotel pick-up closes at this hour
+  transferAreas: ["Sultanahmet", "Sirkeci", "Eminönü", "Karaköy", "Beyoğlu / Taksim", "Beşiktaş", "Şişli", "Fatih"],
+  maxGuests: 30,
+
+  boat: { length: "38 m", capacity: "250", decks: "2" },  // TODO: real boat specs
+
+  /* Real reviews only. Each: { name, country, stars (1-5), date "2026-11", text }.
+     While empty, the reviews section shows links to the review sites instead. */
+  reviews: [],
+  reviewLinks: { google: "", tripadvisor: "" }   // TODO: profile URLs
 };

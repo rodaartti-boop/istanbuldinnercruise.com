@@ -6,11 +6,12 @@ Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML
 - `index.html` – page structure
 - `css/style.css` – design
 - `js/config.js` – **prices, WhatsApp number, phone, email** (edit here)
-- `js/i18n.js` – texts in English, Turkish, German, Russian and Arabic
-- `js/main.js` – language switch, booking calculator, WhatsApp message, gallery
+- `js/i18n.js` – English and Turkish texts; `js/i18n-more.js` – German, Russian, Arabic
+- `js/art.js` – illustrated placeholder pictures (to be replaced by real photos)
+- `js/main.js` – language and currency switch, 4-step booking window (WhatsApp / Telegram), carousel, gallery lightbox, chat button, sticky bar
 
 ## Before going live
-1. Put the real prices, WhatsApp number and phone in `js/config.js` and set `demo: false`.
+1. Put the real prices, WhatsApp/Telegram, phone, pier, boat specs, currency rates and review links in `js/config.js` and set `demo: false`.
 2. Check pier, times and menu texts in `js/i18n.js`.
 3. Add real photos (gallery currently shows illustrated placeholders).
 

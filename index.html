@@ -4,39 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Istanbul Dinner Cruise</title>
-<meta name="claude:search" content="A one-page website for a Bosphorus dinner cruise in Istanbul. Visitors read about the evening, the menu and the show, see prices, pick a date and guests in a booking card with a live total and send the request by WhatsApp. Night-blue Bosphorus scene with an illustrated skyline, tile-red and turquoise accents, in five languages including Arabic.">
-<meta name="description" content="Three hours on the Bosphorus: dinner, a live Turkish night show and the lit-up shores of Istanbul. Book by WhatsApp, pay on board.">
+<meta name="claude:search" content="A full website for a Bosphorus dinner cruise in Istanbul. Visitors read about the package, menu, boat and show, browse a gallery, check the New Year's Eve gala, and book through a four-step booking window with a live total in four currencies that sends the request by WhatsApp or Telegram. Night-blue Bosphorus illustrations with tile-red and turquoise accents, in five languages including Arabic.">
+<meta name="description" content="Bosphorus dinner cruise in Istanbul: dinner, live Turkish night show, three hours on the water. Book by WhatsApp, pay on board, free cancellation.">
 <meta property="og:title" content="Istanbul Dinner Cruise">
 <meta property="og:description" content="Dinner, live show and the Bosphorus by night. Book by WhatsApp, pay on board.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#c8372d"/><path d="M8 25h24l-3 5H11z" fill="#fff"/><path d="M13 24v-5h14v5zM16 18v-3h8v3z" fill="#fff" opacity=".85"/><path d="M27 9a5 5 0 1 0 0 7 4 4 0 1 1 0-7z" fill="#fff"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7 13 2.4 11.6c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.6.2 1.4 1.1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></symbol>
+</svg>
 
-<div class="demo" id="demo" hidden data-i18n="demo">Preview: prices, phone number and photos are placeholders.</div>
+<div class="demo" id="demo" hidden data-i18n="demo"></div>
+<a class="promo" href="#nye" id="promo"><span class="spark">✦</span> <span data-i18n="promo"></span> <b data-i18n="promo.cta"></b></a>
 
 <header class="top" id="top">
-  <a class="brand" href="#home" aria-label="Istanbul Dinner Cruise">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
-    <span>Istanbul <b>Dinner Cruise</b></span>
-  </a>
+  <a class="brand" href="#home" aria-label="Istanbul Dinner Cruise"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span>Istanbul <b>Dinner Cruise</b></span></a>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="#cruise" data-i18n="nav.cruise">The cruise</a>
-    <a href="#menu" data-i18n="nav.menu">Menu</a>
-    <a href="#evening" data-i18n="nav.evening">Your evening</a>
-    <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
-    <a href="#faq" data-i18n="nav.faq">FAQ</a>
-    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#cruise" data-i18n="nav.cruise"></a>
+    <a href="#menu" data-i18n="nav.menu"></a>
+    <a href="#boat" data-i18n="nav.boat"></a>
+    <a href="#show" data-i18n="nav.show"></a>
+    <a href="#gallery" data-i18n="nav.gallery"></a>
+    <a href="#reviews" data-i18n="nav.reviews"></a>
+    <a href="#faq" data-i18n="nav.faq"></a>
   </nav>
   <div class="tools">
+    <label class="sr" for="cur">Currency</label>
+    <select id="cur" class="sel"></select>
     <label class="sr" for="lang">Language</label>
-    <select id="lang" class="lang">
-      <option value="en">EN</option><option value="tr">TR</option><option value="de">DE</option><option value="ru">RU</option><option value="ar">عربي</option>
+    <select id="lang" class="sel">
+      <option value="en">EN</option><option value="tr">TR</option><option value="de">DE</option><option value="ru">RU</option><option value="ar">AR</option>
     </select>
-    <a class="btn small" href="#book" data-i18n="cta.book">Book now</a>
+    <button class="btn small" type="button" data-open="night" data-i18n="cta.book"></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
   </div>
 </header>
@@ -44,186 +52,220 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="home">
-  <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07142b"/><stop offset=".62" stop-color="#16325a"/><stop offset="1" stop-color="#3b4d74"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2547"/><stop offset="1" stop-color="#050d1d"/></linearGradient>
-      <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f24"/><stop offset=".55" stop-color="#132c55"/><stop offset=".8" stop-color="#3a4a77"/><stop offset="1" stop-color="#7a5a7a"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2f58"/><stop offset="1" stop-color="#040b1a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff1cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff1cf" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lamp"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
       <symbol id="minaret" viewBox="0 0 10 120"><path d="M3 120V22h4v98zM2.2 22h5.6l-.6-4H2.8zM3.4 18 5 0l1.6 18z"/><rect x="1.6" y="52" width="6.8" height="3" rx="1"/><rect x="1.6" y="78" width="6.8" height="3" rx="1"/></symbol>
-      <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#c8372d"/><path d="M8 25h24l-3 5H11z" fill="#fff"/><path d="M13 24v-5h14v5zM16 18v-3h8v3z" fill="#fff" opacity=".85"/><path d="M27 9a5 5 0 1 0 0 7 4 4 0 1 1 0-7z" fill="#fff"/></symbol>
     </defs>
-    <rect width="1200" height="640" fill="url(#sky)"/>
-    <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.2"/><circle cx="240" cy="120" r="1"/><circle cx="380" cy="40" r="1.4"/><circle cx="520" cy="96" r="1"/><circle cx="660" cy="30" r="1.2"/><circle cx="1040" cy="70" r="1"/><circle cx="1140" cy="140" r="1.3"/><circle cx="780" cy="150" r="1"/><circle cx="160" cy="190" r="1"/><circle cx="960" cy="200" r="1"/></g>
-    <circle cx="930" cy="120" r="120" fill="url(#moonglow)"/>
-    <circle cx="930" cy="120" r="34" fill="#fff4d6"/>
-    <!-- far shore -->
-    <path d="M0 420 C160 400 300 410 420 398 S760 392 900 404 1100 396 1200 402V460H0Z" fill="#1e3157"/>
-    <!-- bridge -->
-    <g stroke="#7d8fb8" fill="none" opacity=".75">
-      <path d="M640 408 Q820 300 1000 300 T1200 330" stroke-width="2"/>
-      <path d="M560 412 L1200 380" stroke-width="5" stroke="#2b3f6a"/>
-    </g>
-    <g fill="#f4c96b"><circle cx="600" cy="410" r="2"/><circle cx="660" cy="407" r="2"/><circle cx="720" cy="404" r="2"/><circle cx="780" cy="401" r="2"/><circle cx="840" cy="398" r="2"/><circle cx="900" cy="395" r="2"/><circle cx="960" cy="392" r="2"/><circle cx="1020" cy="389" r="2"/><circle cx="1080" cy="386" r="2"/><circle cx="1140" cy="383" r="2"/></g>
-    <rect x="990" y="250" width="12" height="150" fill="#2b3f6a"/>
-    <!-- old city skyline -->
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <g fill="#fff" class="stars"><circle cx="90" cy="60" r="1.2"/><circle cx="240" cy="120" r="1"/><circle cx="380" cy="40" r="1.4"/><circle cx="520" cy="96" r="1"/><circle cx="660" cy="30" r="1.2"/><circle cx="1040" cy="70" r="1"/><circle cx="1140" cy="140" r="1.3"/><circle cx="780" cy="150" r="1"/><circle cx="160" cy="190" r="1"/><circle cx="960" cy="230" r="1"/><circle cx="600" cy="200" r="1.1"/><circle cx="330" cy="230" r="1"/></g>
+    <circle cx="960" cy="130" r="140" fill="url(#glow)"/>
+    <circle cx="960" cy="130" r="36" fill="#fff4d6"/>
+    <path d="M560 470 C700 440 820 452 940 440 S1120 432 1200 440V500H560Z" fill="#22355e"/>
+    <g fill="#f4c96b" opacity=".6"><circle cx="640" cy="462" r="1.6"/><circle cx="700" cy="456" r="1.6"/><circle cx="790" cy="452" r="1.6"/><circle cx="880" cy="448" r="1.6"/><circle cx="1000" cy="444" r="1.6"/><circle cx="1100" cy="440" r="1.6"/></g>
+    <rect x="1010" y="280" width="12" height="170" fill="#2b3f6a"/><rect x="700" y="320" width="10" height="130" fill="#2b3f6a"/>
+    <path d="M520 452 Q705 300 1016 282 Q1110 300 1200 360" stroke="#8fa3cf" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M520 458 L1200 418" stroke="#2b3f6a" stroke-width="6"/>
+    <g fill="#ffd27a"><circle cx="560" cy="455" r="2.2"/><circle cx="620" cy="452" r="2.2"/><circle cx="680" cy="448" r="2.2"/><circle cx="740" cy="445" r="2.2"/><circle cx="800" cy="441" r="2.2"/><circle cx="860" cy="438" r="2.2"/><circle cx="920" cy="434" r="2.2"/><circle cx="980" cy="431" r="2.2"/><circle cx="1040" cy="427" r="2.2"/><circle cx="1100" cy="424" r="2.2"/><circle cx="1160" cy="420" r="2.2"/></g>
     <g fill="#0b1a36">
-      <path d="M0 470V418h60v-14h40v14h30v-30a40 40 0 0 1 80 0v30h40v-20a30 30 0 0 1 60 0v20h40V470Z"/>
-      <path d="M150 388a70 62 0 0 1 140 0Z"/>
-      <rect x="150" y="386" width="140" height="40"/>
-      <path d="M330 420a40 30 0 0 1 80 0Z"/>
-      <path d="M420 470V402h24v-70l12-36 12 36v70h24V470Z"/>
-      <path d="M500 470V420h70a46 40 0 0 1 92 0h40v50Z"/>
+      <path d="M0 520V462h60v-14h40v14h30v-30a40 40 0 0 1 80 0v30h40v-20a30 30 0 0 1 60 0v20h40V520Z"/>
+      <path d="M150 432a70 62 0 0 1 140 0Z"/><rect x="150" y="430" width="140" height="40"/>
+      <path d="M330 464a40 30 0 0 1 80 0Z"/>
+      <path d="M420 520V446h24v-70l12-36 12 36v70h24V520Z"/>
+      <path d="M500 520V464h70a46 40 0 0 1 92 0h40v56Z"/>
     </g>
-    <g fill="#0b1a36"><use href="#minaret" x="120" y="300" width="10" height="120"/><use href="#minaret" x="306" y="300" width="10" height="120"/><use href="#minaret" x="94" y="320" width="9" height="100"/><use href="#minaret" x="336" y="322" width="9" height="100"/><use href="#minaret" x="548" y="332" width="9" height="92"/><use href="#minaret" x="676" y="332" width="9" height="92"/></g>
-    <g fill="#f4c96b" opacity=".85"><rect x="190" y="400" width="4" height="7"/><rect x="214" y="400" width="4" height="7"/><rect x="238" y="400" width="4" height="7"/><rect x="452" y="350" width="3" height="6"/><rect x="452" y="372" width="3" height="6"/><rect x="580" y="430" width="4" height="7"/><rect x="606" y="430" width="4" height="7"/><rect x="632" y="430" width="4" height="7"/><rect x="40" y="430" width="4" height="7"/></g>
-    <!-- sea -->
-    <rect y="466" width="1200" height="174" fill="url(#sea)"/>
-    <g stroke="#f4c96b" stroke-linecap="round" opacity=".5"><path d="M900 486h60M880 506h96M910 528h40M890 552h80M920 580h30"/></g>
-    <g stroke="#9ec9d6" stroke-linecap="round" opacity=".18"><path d="M60 500h80M260 530h120M120 580h90M460 600h140M700 560h90"/></g>
-    <!-- boat -->
+    <g fill="#0b1a36"><use href="#minaret" x="120" y="344" width="10" height="120"/><use href="#minaret" x="306" y="344" width="10" height="120"/><use href="#minaret" x="94" y="364" width="9" height="100"/><use href="#minaret" x="336" y="366" width="9" height="100"/><use href="#minaret" x="548" y="376" width="9" height="92"/><use href="#minaret" x="676" y="376" width="9" height="92"/></g>
+    <g fill="#ffd27a" opacity=".85"><rect x="190" y="444" width="4" height="7"/><rect x="214" y="444" width="4" height="7"/><rect x="238" y="444" width="4" height="7"/><rect x="452" y="394" width="3" height="6"/><rect x="452" y="416" width="3" height="6"/><rect x="580" y="474" width="4" height="7"/><rect x="606" y="474" width="4" height="7"/><rect x="632" y="474" width="4" height="7"/><rect x="40" y="474" width="4" height="7"/></g>
+    <g transform="translate(830 470)"><rect x="-26" y="20" width="52" height="16" fill="#0e1f40"/><rect x="-12" y="-28" width="24" height="50" fill="#13284c"/><path d="M-16 -28h32L0 -54z" fill="#13284c"/><rect x="-3" y="-16" width="6" height="8" fill="#ffd27a"/><circle cx="0" cy="-10" r="30" fill="url(#lamp)"/></g>
+    <rect y="510" width="1200" height="190" fill="url(#sea)"/>
+    <g stroke="#ffd27a" stroke-linecap="round" opacity=".45" class="shimmer"><path d="M930 526h60M910 546h96M940 568h40M920 592h80M950 620h30M935 650h50"/></g>
+    <g stroke="#9ec9d6" stroke-linecap="round" opacity=".16"><path d="M60 540h80M260 570h120M120 620h90M460 650h140M700 600h90M1040 680h110"/></g>
     <g class="boat">
-      <path d="M250 560h460l-50 46H310Z" fill="#f2efe6"/>
-      <path d="M262 560h448l-6 8H268Z" fill="#c8372d"/>
-      <rect x="300" y="520" width="380" height="40" rx="4" fill="#e7e2d4"/>
-      <rect x="350" y="490" width="270" height="32" rx="4" fill="#d9d2c0"/>
-      <path d="M340 488h290" stroke="#c8372d" stroke-width="4"/>
-      <g fill="#f6c04f"><rect x="316" y="530" width="26" height="16" rx="3"/><rect x="352" y="530" width="26" height="16" rx="3"/><rect x="388" y="530" width="26" height="16" rx="3"/><rect x="424" y="530" width="26" height="16" rx="3"/><rect x="460" y="530" width="26" height="16" rx="3"/><rect x="496" y="530" width="26" height="16" rx="3"/><rect x="532" y="530" width="26" height="16" rx="3"/><rect x="568" y="530" width="26" height="16" rx="3"/><rect x="604" y="530" width="26" height="16" rx="3"/><rect x="640" y="530" width="26" height="16" rx="3"/>
-      <rect x="366" y="498" width="22" height="14" rx="3"/><rect x="398" y="498" width="22" height="14" rx="3"/><rect x="430" y="498" width="22" height="14" rx="3"/><rect x="462" y="498" width="22" height="14" rx="3"/><rect x="494" y="498" width="22" height="14" rx="3"/><rect x="526" y="498" width="22" height="14" rx="3"/><rect x="558" y="498" width="22" height="14" rx="3"/><rect x="590" y="498" width="16" height="14" rx="3"/></g>
-      <path d="M480 490v-40" stroke="#d9d2c0" stroke-width="3"/><path d="M482 452h26l-4 8 4 8h-26z" fill="#c8372d"/>
-      <g fill="#f6c04f" opacity=".35"><rect x="316" y="612" width="26" height="6"/><rect x="388" y="616" width="26" height="5"/><rect x="460" y="612" width="26" height="6"/><rect x="532" y="616" width="26" height="5"/><rect x="604" y="612" width="26" height="6"/></g>
+      <ellipse cx="480" cy="660" rx="260" ry="12" fill="#000" opacity=".35"/>
+      <path d="M230 600h500l-56 50H292Z" fill="#f2efe6"/>
+      <path d="M242 600h488l-7 9H250Z" fill="#c8372d"/>
+      <rect x="282" y="556" width="420" height="44" rx="4" fill="#e7e2d4"/>
+      <rect x="336" y="522" width="300" height="36" rx="4" fill="#d9d2c0"/>
+      <path d="M326 520h320" stroke="#c8372d" stroke-width="4"/>
+      <g stroke="#cfc6b0" stroke-width="2"><path d="M336 512v10M366 512v10M396 512v10M426 512v10M456 512v10M486 512v10M516 512v10M546 512v10M576 512v10M606 512v10M636 512v10M336 512h300"/></g>
+      <g fill="#f6c04f"><rect x="298" y="567" width="28" height="18" rx="3"/><rect x="336" y="567" width="28" height="18" rx="3"/><rect x="374" y="567" width="28" height="18" rx="3"/><rect x="412" y="567" width="28" height="18" rx="3"/><rect x="450" y="567" width="28" height="18" rx="3"/><rect x="488" y="567" width="28" height="18" rx="3"/><rect x="526" y="567" width="28" height="18" rx="3"/><rect x="564" y="567" width="28" height="18" rx="3"/><rect x="602" y="567" width="28" height="18" rx="3"/><rect x="640" y="567" width="28" height="18" rx="3"/>
+      <rect x="352" y="530" width="24" height="16" rx="3"/><rect x="386" y="530" width="24" height="16" rx="3"/><rect x="420" y="530" width="24" height="16" rx="3"/><rect x="454" y="530" width="24" height="16" rx="3"/><rect x="488" y="530" width="24" height="16" rx="3"/><rect x="522" y="530" width="24" height="16" rx="3"/><rect x="556" y="530" width="24" height="16" rx="3"/><rect x="590" y="530" width="24" height="16" rx="3"/></g>
+      <path d="M486 512v-46" stroke="#d9d2c0" stroke-width="3"/><path d="M488 468h28l-5 8 5 8h-28z" fill="#c8372d"/>
+      <g fill="#ffd27a" opacity=".3"><rect x="298" y="660" width="28" height="6"/><rect x="374" y="666" width="28" height="5"/><rect x="450" y="660" width="28" height="6"/><rect x="526" y="666" width="28" height="5"/><rect x="602" y="660" width="28" height="6"/></g>
     </g>
   </svg>
 
   <div class="hero-in">
-    <div class="hero-copy">
-      <p class="kicker" data-i18n="hero.kicker">Every night · 20:30 – 23:30 · Kabataş pier</p>
-      <h1 data-i18n="hero.title">Dinner on the Bosphorus, with Istanbul lit up on both shores</h1>
-      <p class="lead" data-i18n="hero.lead">Three hours on the water: a full Turkish dinner, a live folk and belly dance show, and the palaces and bridges of two continents gliding past your table.</p>
-      <ul class="facts">
-        <li><b data-i18n="fact.price.v">from €30</b><span data-i18n="fact.price.k">per adult</span></li>
-        <li><b>3 h</b><span data-i18n="fact.time.k">on the water</span></li>
-        <li><b data-i18n="fact.pay.v">€0</b><span data-i18n="fact.pay.k">to pay in advance</span></li>
-      </ul>
+    <p class="chip"><svg><use href="#i-check"/></svg><span data-i18n="hero.chip"></span></p>
+    <h1 data-i18n="hero.title"></h1>
+    <p class="lead" data-i18n="hero.lead"></p>
+    <div class="hero-cta">
+      <button class="btn big" type="button" data-open="night"><span data-i18n="hero.cta"></span> <b class="pill" data-price="adult"></b></button>
+      <a class="btn big glass" href="#" data-wa><svg><use href="#i-wa"/></svg><span data-i18n="hero.ask"></span></a>
     </div>
-
-    <!-- BOOKING CARD -->
-    <form class="book" id="book" novalidate>
-      <h2 data-i18n="book.title">Plan your evening</h2>
-      <div class="row2">
-        <label><span data-i18n="book.date">Date</span><input type="date" id="f-date" required></label>
-        <label><span data-i18n="book.table">Table</span>
-          <select id="f-table">
-            <option value="std" data-i18n="book.table.std">Standard</option>
-            <option value="win" data-i18n="book.table.win">Window side</option>
-          </select>
-        </label>
-      </div>
-      <div class="counters">
-        <div class="ctr"><span><b data-i18n="book.adults">Adults</b><small data-i18n="book.adults.n">12+ years</small></span><div class="step"><button type="button" data-step="adults" data-d="-1" aria-label="−">−</button><output id="adults">2</output><button type="button" data-step="adults" data-d="1" aria-label="+">+</button></div></div>
-        <div class="ctr"><span><b data-i18n="book.kids">Children</b><small data-i18n="book.kids.n">4–11 years</small></span><div class="step"><button type="button" data-step="kids" data-d="-1" aria-label="−">−</button><output id="kids">0</output><button type="button" data-step="kids" data-d="1" aria-label="+">+</button></div></div>
-        <div class="ctr"><span><b data-i18n="book.babies">Babies</b><small data-i18n="book.babies.n">0–3 years, free</small></span><div class="step"><button type="button" data-step="babies" data-d="-1" aria-label="−">−</button><output id="babies">0</output><button type="button" data-step="babies" data-d="1" aria-label="+">+</button></div></div>
-      </div>
-      <fieldset class="extras">
-        <legend data-i18n="book.extras">Extras</legend>
-        <label class="chk"><input type="checkbox" id="x-drinks"><span data-i18n="ex.drinks">Unlimited local alcohol</span><em id="p-drinks"></em></label>
-        <label class="chk"><input type="checkbox" id="x-transfer"><span data-i18n="ex.transfer">Hotel pick-up and drop-off</span><em id="p-transfer"></em></label>
-        <label class="chk"><input type="checkbox" id="x-cake"><span data-i18n="ex.cake">Celebration cake</span><em id="p-cake"></em></label>
-      </fieldset>
-      <label><span data-i18n="book.name">Your name</span><input type="text" id="f-name" autocomplete="name"></label>
-      <div class="total"><span data-i18n="book.total">Estimated total</span><strong id="total">€60</strong></div>
-      <p class="err" id="err" role="alert" hidden></p>
-      <button class="btn wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg><span data-i18n="book.send">Send request on WhatsApp</span></button>
-      <p class="fine" data-i18n="book.fine">No prepayment. Pay on board by card or cash. Free cancellation up to 24 hours before.</p>
-    </form>
+    <ul class="hero-info" id="heroInfo"></ul>
   </div>
 </section>
 
-<!-- PROMISES -->
-<section class="band promises">
-  <ul>
-    <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="pr.1">Reply within 15 minutes on WhatsApp</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18"/></svg><span data-i18n="pr.2">Pay on board, no deposit</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><span data-i18n="pr.3">Halal kitchen, vegetarian on request</span></li>
-    <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="pr.4">Free cancellation up to 24 h</span></li>
-  </ul>
+<!-- QUICK PLANNER -->
+<section class="planner-wrap" id="plan">
+  <form class="planner" id="planner" novalidate>
+    <h2 data-i18n="plan.title"></h2>
+    <label class="f"><span data-i18n="f.date"></span><input type="date" id="q-date"></label>
+    <div class="f"><span data-i18n="f.adults"></span><div class="step" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+    <div class="f"><span data-i18n="f.kids"></span><div class="step" data-k="kids"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+    <div class="f tot"><span data-i18n="f.total"></span><strong id="q-total"></strong></div>
+    <button class="btn" type="submit" data-i18n="plan.go"></button>
+    <p class="plan-note"><span data-i18n="plan.kids"></span> <span class="tags"><b data-i18n="tag.instant"></b><b data-i18n="tag.nopre"></b></span></p>
+  </form>
+  <ul class="trust" id="trust"></ul>
 </section>
 
-<!-- CRUISE / PACKAGES -->
+<!-- PACKAGE -->
 <section class="band" id="cruise">
   <div class="wrap">
-    <h2 class="h" data-i18n="cruise.title">One evening, three ways to enjoy it</h2>
-    <p class="sub" data-i18n="cruise.sub">Every ticket includes dinner, the show, soft drinks and the full Bosphorus route. Add what makes the night yours.</p>
-    <div class="plans" id="plans"></div>
+    <p class="eyebrow" data-i18n="pk.eyebrow"></p>
+    <h2 class="h" data-i18n="pk.title"></h2>
+    <div class="pkg">
+      <div class="carousel">
+        <div class="slides" id="slides" tabindex="0"></div>
+        <button class="cnav prev" type="button" aria-label="Previous">‹</button><button class="cnav next" type="button" aria-label="Next">›</button>
+        <span class="counter" id="counter">1 / 6</span>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="pkg-card" id="menu">
+        <div class="pk-top"><span class="badge" data-i18n="pk.popular"></span><span class="badge alt" data-i18n="pk.when"></span></div>
+        <h3 data-i18n="pk.name"></h3>
+        <p class="price"><b data-price="adult"></b> <span data-i18n="per.adult"></span></p>
+        <ul class="feat" id="pkFeat"></ul>
+        <h4 data-i18n="pk.menu"></h4>
+        <ol class="menu-list" id="menuList"></ol>
+        <h4 data-i18n="pk.addons"></h4>
+        <ul class="addons" id="addons"></ul>
+        <p class="kids-note" id="kidsNote"></p>
+        <div class="row-btns"><button class="btn" type="button" data-open="night" data-i18n="cta.book"></button><a class="btn ghost" href="#" data-wa data-i18n="cta.question"></a></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- MENU -->
-<section class="band tile" id="menu">
+<!-- TIMELINE -->
+<section class="band night" id="evening">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="ev.eyebrow"></p>
+    <h2 class="h" data-i18n="ev.title"></h2>
+    <ol class="tl" id="timeline"></ol>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="how.eyebrow"></p>
+    <h2 class="h" data-i18n="how.title"></h2>
+    <ol class="how" id="howList"></ol>
+    <div class="center"><button class="btn big" type="button" data-open="night" data-i18n="how.cta"></button></div>
+  </div>
+</section>
+
+<!-- BOAT -->
+<section class="band tile" id="boat">
   <div class="wrap split">
     <div>
-      <h2 class="h" data-i18n="menu.title">The menu</h2>
-      <p class="sub" data-i18n="menu.sub">Served at your table, course by course, while the show begins.</p>
-      <p class="note" data-i18n="menu.note">Vegetarian, vegan and child menus on request. Tell us about allergies when you book.</p>
+      <p class="eyebrow" data-i18n="boat.eyebrow"></p>
+      <h2 class="h" data-i18n="boat.title"></h2>
+      <p class="sub" data-i18n="boat.sub"></p>
+      <ul class="specs" id="specs"></ul>
+      <a class="link" href="#gallery" data-i18n="boat.gallery"></a>
     </div>
-    <ol class="courses" id="courses"></ol>
+    <div class="art-frame" id="boatArt"></div>
   </div>
 </section>
 
-<!-- EVENING TIMELINE -->
-<section class="band" id="evening">
+<!-- INCLUDED -->
+<section class="band" id="included">
   <div class="wrap">
-    <h2 class="h" data-i18n="ev.title">How your evening unfolds</h2>
-    <ol class="timeline" id="timeline"></ol>
+    <p class="eyebrow" data-i18n="inc.eyebrow"></p>
+    <h2 class="h" data-i18n="inc.title"></h2>
+    <ul class="inc" id="incList"></ul>
+  </div>
+</section>
+
+<!-- SHOW -->
+<section class="band stage" id="show">
+  <div class="wrap split rev">
+    <div class="art-frame dark-frame" id="showArt"></div>
+    <div>
+      <p class="eyebrow" data-i18n="show.eyebrow"></p>
+      <h2 class="h" data-i18n="show.title"></h2>
+      <p class="sub" data-i18n="show.sub"></p>
+      <ol class="acts" id="acts"></ol>
+    </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="band dark" id="gallery">
+<section class="band" id="gallery">
   <div class="wrap">
-    <div class="gal-head">
-      <h2 class="h" data-i18n="gal.title">Gallery</h2>
-      <div class="gal-nav"><button type="button" id="g-prev" aria-label="Previous">‹</button><button type="button" id="g-next" aria-label="Next">›</button></div>
-    </div>
-    <div class="gallery" id="gal" tabindex="0" aria-label="Gallery"></div>
+    <p class="eyebrow" data-i18n="gal.eyebrow"></p>
+    <h2 class="h" data-i18n="gal.title"></h2>
+    <div class="grid-gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="band tile" id="reviews">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="rv.eyebrow"></p>
+    <h2 class="h" data-i18n="rv.title"></h2>
+    <div id="rvBody"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="band" id="why">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="why.eyebrow"></p>
+    <h2 class="h" data-i18n="why.title"></h2>
+    <div class="why" id="whyList"></div>
+  </div>
+</section>
+
+<!-- NYE -->
+<section class="band nye" id="nye">
+  <svg class="fw" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="burst" stroke="#f6c04f"><path d="M200 120v-50M200 120l35-35M200 120h50M200 120l35 35M200 120v50M200 120l-35 35M200 120h-50M200 120l-35-35"/></g>
+    <g class="burst b2" stroke="#ff7a6b"><path d="M980 90v-40M980 90l28-28M980 90h40M980 90l28 28M980 90v40M980 90l-28 28M980 90h-40M980 90l-28-28"/></g>
+    <g class="burst b3" stroke="#7fe0e4"><path d="M1100 280v-30M1100 280l21-21M1100 280h30M1100 280l21 21M1100 280v30M1100 280l-21 21M1100 280h-30M1100 280l-21-21"/></g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow gold" data-i18n="nye.eyebrow"></p>
+    <h2 class="h" data-i18n="nye.title"></h2>
+    <p class="sub light" data-i18n="nye.sub"></p>
+    <div class="tiers" id="tiers"></div>
+    <p class="fine light" data-i18n="nye.fine"></p>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="band" id="faq">
   <div class="wrap narrow">
-    <h2 class="h" data-i18n="faq.title">Questions guests ask</h2>
-    <div class="faq" id="faqlist"></div>
+    <p class="eyebrow" data-i18n="faq.eyebrow"></p>
+    <h2 class="h" data-i18n="faq.title"></h2>
+    <div class="faq" id="faqList"></div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="band tile" id="contact">
-  <div class="wrap split">
-    <div>
-      <h2 class="h" data-i18n="ct.title">Talk to us</h2>
-      <p class="sub" data-i18n="ct.sub">Questions, groups, birthdays or a marriage proposal on deck: write to us and a real person answers, every day from 09:00 to 23:30.</p>
-      <div class="ct-btns">
-        <a class="btn wa" id="c-wa" href="#"><span data-i18n="ct.wa">WhatsApp</span></a>
-        <a class="btn ghost" id="c-tel" href="#"><span id="c-tel-t"></span></a>
-      </div>
-      <ul class="ct-list">
-        <li><b data-i18n="ct.mail">Email</b><a id="c-mail" href="#"></a></li>
-        <li><b data-i18n="ct.pier">Boarding</b><span data-i18n="ct.pier.v">Kabataş pier, Beşiktaş, Istanbul. Exact gate is sent with your confirmation.</span></li>
-      </ul>
-    </div>
-    <svg class="map" viewBox="0 0 320 260" role="img" aria-label="Route map">
-      <rect width="320" height="260" rx="14" fill="var(--paper2)"/>
-      <path d="M150 0c10 40-20 70 0 110s40 60 20 100-30 50-10 50h160V0Z" fill="var(--land)"/>
-      <path d="M0 0h150c10 40-20 70 0 110s40 60 20 100-30 50-10 50H0Z" fill="var(--land)"/>
-      <path d="M150 0c10 40-20 70 0 110s40 60 20 100-30 50-10 50h10c-20 0-10-1 10-50s0-70-20-100 10-70 0-110Z" fill="var(--water)"/>
-      <path d="M150 0c10 40-20 70 0 110s40 60 20 100-30 50-10 50h70c-20-30 10-60 0-100s-40-70-30-110 10-30 0-50Z" fill="var(--water)"/>
-      <path d="M176 222c-6-30 14-50 6-80s-20-60-8-110" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 6" fill="none" stroke-linecap="round"/>
-      <circle cx="176" cy="222" r="7" fill="var(--red)"/>
-      <text x="122" y="244" class="mt">Kabataş</text>
-      <text x="200" y="40" class="mt">Rumeli Hisarı</text>
-      <text x="40" y="130" class="mt" data-i18n="map.eu">Europe</text>
-      <text x="240" y="150" class="mt" data-i18n="map.as">Asia</text>
-    </svg>
+<!-- FINAL CTA -->
+<section class="band final" id="contact">
+  <div class="wrap center">
+    <h2 class="h" data-i18n="end.title"></h2>
+    <p class="sub light" data-i18n="end.sub"></p>
+    <div class="row-btns center-row"><button class="btn big" type="button" data-open="night" data-i18n="cta.book"></button><a class="btn big glass" href="#" data-wa><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a></div>
+    <p class="contact-line" id="contactLine"></p>
   </div>
 </section>
 </main>
@@ -232,22 +274,91 @@
   <div class="wrap fgrid">
     <div>
       <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span>Istanbul <b>Dinner Cruise</b></span></a>
-      <p data-i18n="ft.about">Bosphorus dinner cruises with a live show, every night of the year.</p>
+      <p data-i18n="ft.about"></p>
     </div>
-    <nav aria-label="Footer">
-      <a href="#cruise" data-i18n="nav.cruise">The cruise</a>
-      <a href="#menu" data-i18n="nav.menu">Menu</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <p class="copy">© <span id="yr"></span> istanbuldinnercruise.com</p>
+    <div><h4 data-i18n="ft.explore"></h4><nav class="fl" aria-label="Footer">
+      <a href="#cruise" data-i18n="nav.cruise"></a><a href="#menu" data-i18n="nav.menu"></a><a href="#boat" data-i18n="nav.boat"></a><a href="#show" data-i18n="nav.show"></a><a href="#gallery" data-i18n="nav.gallery"></a><a href="#reviews" data-i18n="nav.reviews"></a><a href="#nye" data-i18n="nav.nye"></a><a href="#faq" data-i18n="nav.faq"></a>
+    </nav></div>
+    <div><h4 data-i18n="ft.contact"></h4><ul class="fl" id="ftContact"></ul></div>
+    <div><h4 data-i18n="ft.legal"></h4><nav class="fl">
+      <a href="#" data-policy="privacy" data-i18n="lg.privacy"></a><a href="#" data-policy="terms" data-i18n="lg.terms"></a><a href="#" data-policy="cancel" data-i18n="lg.cancel"></a>
+    </nav></div>
   </div>
+  <p class="copy">© <span id="yr"></span> istanbuldinnercruise.com</p>
 </footer>
 
-<a class="float-wa" id="float-wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg></a>
+<div class="sticky" id="sticky">
+  <div><small data-i18n="sticky.from"></small> <b data-price="adult"></b> <small data-i18n="per.adult"></small></div>
+  <button class="btn" type="button" data-open="night" data-i18n="cta.book"></button>
+</div>
+
+<button class="chat-btn" id="chatBtn" aria-label="Chat" aria-expanded="false"><svg><use href="#i-wa"/></svg><i></i></button>
+<div class="chat" id="chat" hidden>
+  <div class="chat-h"><svg viewBox="0 0 40 40"><use href="#logo"/></svg><div><b>Istanbul Dinner Cruise</b><small><i></i><span data-i18n="chat.online"></span></small></div><button type="button" class="x" id="chatX" aria-label="Close">×</button></div>
+  <p class="bubble" data-i18n="chat.hi"></p>
+  <a class="btn wa" href="#" data-wa><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn tg" href="#" data-tg><svg><use href="#i-tg"/></svg>Telegram</a>
+</div>
+
+<dialog class="modal" id="bk" aria-labelledby="bkTitle">
+  <form method="dialog" class="bk" id="bkForm" novalidate>
+    <header class="bk-h">
+      <h2 id="bkTitle" data-i18n="bk.title"></h2>
+      <button type="button" class="x" id="bkClose" aria-label="Close">×</button>
+    </header>
+    <ol class="steps" id="steps"></ol>
+
+    <section class="pane" data-pane="0">
+      <div class="seg" id="product"><button type="button" data-v="night" data-i18n="bk.night"></button><button type="button" data-v="nye" data-i18n="bk.nye"></button></div>
+      <label class="f"><span data-i18n="f.date"></span><input type="date" id="b-date"></label>
+      <div class="ctrs">
+        <div class="ctr"><span><b data-i18n="f.adults"></b><small data-i18n="f.adults.n"></small></span><div class="step" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+        <div class="ctr"><span><b data-i18n="f.kids"></b><small data-i18n="f.kids.n"></small></span><div class="step" data-k="kids"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+        <div class="ctr"><span><b data-i18n="f.babies"></b><small data-i18n="f.babies.n"></small></span><div class="step" data-k="babies"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+      </div>
+    </section>
+
+    <section class="pane" data-pane="1" hidden>
+      <p class="lbl" data-i18n="bk.table"></p>
+      <div class="opts" id="tableOpts"></div>
+      <div id="drinkBox"><p class="lbl" data-i18n="bk.drinks"></p><div class="opts" id="drinkOpts"></div></div>
+      <p class="lbl" data-i18n="bk.transfer"></p>
+      <div class="seg" id="transfer"><button type="button" data-v="0" data-i18n="no"></button><button type="button" data-v="1" data-i18n="yes"></button></div>
+      <label class="f" id="areaBox" hidden><span data-i18n="bk.area"></span><select id="b-area"></select></label>
+      <label class="chk"><input type="checkbox" id="b-cake"><span data-i18n="ex.cake"></span><em id="cakeP"></em></label>
+    </section>
+
+    <section class="pane" data-pane="2" hidden>
+      <label class="f"><span data-i18n="f.name"></span><input type="text" id="b-name" autocomplete="name"></label>
+      <label class="f"><span data-i18n="f.phone"></span><input type="tel" id="b-phone" autocomplete="tel" placeholder="+44 7700 900000"></label>
+      <label class="f"><span data-i18n="f.hotel"></span><input type="text" id="b-hotel"></label>
+      <label class="f"><span data-i18n="f.note"></span><textarea id="b-note" rows="2"></textarea></label>
+    </section>
+
+    <section class="pane" data-pane="3" hidden>
+      <dl class="sum" id="sum"></dl>
+      <p class="fine" data-i18n="bk.payinfo"></p>
+    </section>
+
+    <p class="err" id="bkErr" role="alert" hidden></p>
+    <footer class="bk-f">
+      <div class="bk-tot"><small data-i18n="f.total"></small><strong id="bkTotal"></strong></div>
+      <button type="button" class="btn ghost" id="back" data-i18n="bk.back"></button>
+      <button type="button" class="btn" id="next" data-i18n="bk.next"></button>
+      <div class="send" id="send" hidden>
+        <button type="button" class="btn wa" id="sendWa"><svg><use href="#i-wa"/></svg>WhatsApp</button>
+        <button type="button" class="btn tg" id="sendTg"><svg><use href="#i-tg"/></svg>Telegram</button>
+      </div>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal lb" id="lb"><button type="button" class="x" data-close aria-label="Close">×</button><div id="lbBody"></div></dialog>
 
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/i18n-more.js"></script>
+<script src="js/art.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

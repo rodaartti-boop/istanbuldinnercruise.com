@@ -1,182 +1,315 @@
 {
-const S = window.SITE, D = window.I18N, P = S.prices;
+const S = window.SITE, P = S.prices, N = S.nye, D = window.I18N, EN = D.en;
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const money = n => S.currency + n;
-let L = "en", T = D.en;
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-/* ---------- language ---------- */
-function pickLang() {
-  let saved = null;
-  try { saved = localStorage.getItem("idc-lang"); } catch (e) {}
-  if (saved && D[saved]) return saved;
-  const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-  return D[nav] ? nav : "en";
-}
-const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => money(P[k] ?? ""));
+let L = "en", T = EN, CUR = store.get("idc-cur") || "EUR";
+if (!S.currencies[CUR]) CUR = "EUR";
+const t = k => T[k] ?? EN[k] ?? "";
+const money = eur => { const c = S.currencies[CUR]; return c.s + Math.round(eur * c.r).toLocaleString("en-US"); };
+const PRICE = { ...P, nye: N.std, nyeChild: N.child };
+const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => PRICE[k] != null ? money(PRICE[k]) : "");
 
-function setLang(l) {
-  L = D[l] ? l : "en"; T = D[L];
-  document.documentElement.lang = L;
-  document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
-  $("#lang").value = L;
-  try { localStorage.setItem("idc-lang", L); } catch (e) {}
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = T[el.dataset.i18n] ?? D.en[el.dataset.i18n];
-    if (typeof v === "string") el.textContent = fill(v);
-  });
-  renderPlans(); renderCourses(); renderTimeline(); renderGallery(); renderFaq(); renderExtras(); update();
+/* ---------- Istanbul time ---------- */
+function istNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour % 24 };
 }
 
-/* ---------- sections ---------- */
-function renderPlans() {
-  const rows = [
-    { price: P.adult, unit: T["per.adult"], pick: {} },
-    { price: P.adult + P.drinks, unit: T["per.adult"], pick: { drinks: 1 }, hot: 1 },
-    { price: P.adult, unit: T["per.adult"], extra: "+ " + money(P.window + P.cake) + " " + T["per.booking"], pick: { window: 1, cake: 1 } }
-  ];
-  $("#plans").innerHTML = T.plans.map((p, i) => {
-    const r = rows[i];
-    return `<article class="plan${r.hot ? " hot" : ""}">
-      ${r.hot ? `<span class="badge">${esc(T["plan.popular"])}</span>` : ""}
-      <h3>${esc(p.name)}</h3><p class="pn">${esc(p.note)}</p>
-      <p class="price"><b>${money(r.price)}</b> <span>${esc(r.unit)}</span></p>
-      ${r.extra ? `<p class="pe">${esc(r.extra)}</p>` : ""}
-      <ul>${p.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <button type="button" class="btn ${r.hot ? "" : "ghost"}" data-plan="${i}">${esc(T["plan.pick"])}</button>
-    </article>`;
-  }).join("");
-  $("#plans").querySelectorAll("[data-plan]").forEach(b => b.onclick = () => {
-    const pk = rows[b.dataset.plan].pick;
-    $("#x-drinks").checked = !!pk.drinks;
-    $("#x-cake").checked = !!pk.cake;
-    $("#f-table").value = pk.window ? "win" : "std";
-    update();
-    $("#book").scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => $("#f-date").focus({ preventScroll: true }), 500);
-  });
+/* ---------- booking state ---------- */
+const st = { product: "night", date: "", adults: 2, kids: 0, babies: 0, table: "std", drinks: "soft", transfer: false, area: S.transferAreas[0], cake: false };
+function total(s = st) {
+  const pax = s.adults + s.kids;
+  let x = s.transfer ? pax * P.transfer : 0;
+  if (s.cake) x += P.cake;
+  if (s.product === "nye") return x + s.adults * N[s.table] + s.kids * N.child;
+  x += s.adults * P.adult + s.kids * P.child + s.babies * P.baby;
+  if (s.drinks === "alc") x += s.adults * P.drinks;
+  if (s.table === "win") x += P.window;
+  if (s.table === "vip") x += P.vip;
+  return x;
 }
-const renderCourses = () => $("#courses").innerHTML = T.courses.map(c => `<li><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></li>`).join("");
-const renderTimeline = () => $("#timeline").innerHTML = T.timeline.map(e => `<li><time>${esc(e.t)}</time><div><h3>${esc(e.h)}</h3><p>${esc(e.d)}</p></div></li>`).join("");
-const renderFaq = () => $("#faqlist").innerHTML = T.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
-/* placeholder art for gallery slots until real photos are added (img/gallery-1.jpg …) */
-const ART = [
-  ["#16325a", "#c8372d", '<path d="M40 150h240l-26 26H66z" fill="#f2efe6"/><rect x="70" y="122" width="180" height="28" rx="3" fill="#e7e2d4"/><g fill="#f6c04f"><rect x="84" y="130" width="16" height="10"/><rect x="110" y="130" width="16" height="10"/><rect x="136" y="130" width="16" height="10"/><rect x="162" y="130" width="16" height="10"/><rect x="188" y="130" width="16" height="10"/><rect x="214" y="130" width="16" height="10"/></g>'],
-  ["#0f2547", "#2fa4a9", '<rect x="60" y="40" width="200" height="90" rx="10" fill="#1e3c6b"/><circle cx="210" cy="70" r="14" fill="#fff4d6"/><path d="M60 150h200" stroke="#f2efe6" stroke-width="8"/><circle cx="120" cy="140" r="10" fill="#f6c04f"/><circle cx="200" cy="140" r="10" fill="#f6c04f"/>'],
-  ["#7a2a22", "#f6c04f", '<circle cx="160" cy="110" r="70" fill="#f2efe6"/><circle cx="130" cy="95" r="18" fill="#e0b56a"/><circle cx="180" cy="90" r="16" fill="#c8372d"/><circle cx="165" cy="135" r="18" fill="#7aa35a"/><circle cx="125" cy="135" r="12" fill="#fff"/>'],
-  ["#3a1240", "#c8372d", '<circle cx="160" cy="60" r="16" fill="#f6c04f"/><path d="M160 76l-30 70h60z" fill="#c8372d"/><path d="M110 100q50-30 100 0" stroke="#f6c04f" stroke-width="4" fill="none"/>'],
-  ["#123a3d", "#2fa4a9", '<g fill="#f2efe6"><circle cx="110" cy="70" r="12"/><circle cx="160" cy="64" r="12"/><circle cx="210" cy="70" r="12"/><path d="M98 84h24l6 60h-36zM148 78h24l6 66h-36zM198 84h24l6 60h-36z"/></g>'],
-  ["#07142b", "#f6c04f", '<path d="M0 150q160-110 320 0" stroke="#7d8fb8" stroke-width="3" fill="none"/><path d="M0 150h320" stroke="#2b3f6a" stroke-width="8"/><g fill="#f6c04f"><circle cx="40" cy="146" r="3"/><circle cx="100" cy="146" r="3"/><circle cx="160" cy="146" r="3"/><circle cx="220" cy="146" r="3"/><circle cx="280" cy="146" r="3"/></g>'],
-  ["#1b2f55", "#f2efe6", '<rect x="120" y="120" width="80" height="30" fill="#e7e2d4"/><rect x="146" y="70" width="28" height="50" fill="#f2efe6"/><path d="M142 70l18-30 18 30z" fill="#c8372d"/><path d="M60 160h200" stroke="#2fa4a9" stroke-width="3" opacity=".5"/>'],
-  ["#5a3a1a", "#f6c04f", '<path d="M90 90h140l-20 60h-100z" fill="#f2efe6"/><path d="M100 104h120l-6 14H106z" fill="#e0a640"/><path d="M220 80c20 0 20 30 0 30" stroke="#f2efe6" stroke-width="6" fill="none"/><path d="M120 60q10-20 0-30M160 60q10-20 0-30" stroke="#f2efe6" stroke-width="3" fill="none" opacity=".6"/>']
+/* ---------- render text ---------- */
+function applyText() {
+  $$("[data-i18n]").forEach(el => { el.textContent = fill(t(el.dataset.i18n)); });
+  $$("[data-price]").forEach(el => { el.textContent = money(PRICE[el.dataset.price]); });
+}
+const list = (sel, arr, fn) => { $(sel).innerHTML = (arr || []).map(fn).join(""); };
+const ico = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+
+function renderAll() {
+  applyText();
+  list("#heroInfo", t("heroInfo"), x => `<li><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`);
+  list("#trust", t("trust"), x => `<li>${ico("i-check")}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
+  list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
+  list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span></li>`);
+  list("#addons", [["ex.drinks", P.drinks, "per.adult"], ["ex.transfer", P.transfer, "per.person"], ["ex.window", P.window, "per.booking"], ["ex.vip", P.vip, "per.booking"]],
+    a => `<li><span>${esc(t(a[0]))}</span><b>+${money(a[1])}</b><small>${esc(t(a[2]))}</small></li>`);
+  $("#kidsNote").textContent = fill(t("kids.note"));
+  renderCarousel();
+  list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
+  $("#boatArt").innerHTML = ART("boatSide", t("boat.title"));
+  list("#incList", t("inc"), (x, i) => `<li><span class="ic">${INC_ICONS[i] || ""}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  $("#showArt").innerHTML = ART("stage", t("show.title"));
+  list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  list("#gal", t("gallery"), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 ? " wide" : ""}" data-g="${i}">${ART(GAL[i], c)}<span class="cap"><b>${esc(c)}</b>${S.demo ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
+  renderReviews();
+  list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
+  list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
+  list("#faqList", t("faq"), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`);
+  $("#contactLine").innerHTML = `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> · <span>${esc(S.address)}</span>`;
+  $("#ftContact").innerHTML = `<li><a href="#" data-wa>WhatsApp</a></li><li><a href="#" data-tg>Telegram</a></li><li><a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a></li><li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li><li>${esc(S.address)}</li>`;
+  renderModal();
+  updateTotals();
+}
+
+const INC_ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v5M8 5v3M16 5v3"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M7 3h10l-1 18H8zM7.5 8h9"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M3 17h18l-3 4H6zM6 17V9h12v8M9 9V5h6v4"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>'
 ];
-function renderGallery() {
-  $("#gal").innerHTML = T.gallery.map((cap, i) => {
-    const [bg, ac, art] = ART[i % ART.length];
-    return `<figure class="gi"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/><circle cx="270" cy="40" r="60" fill="${ac}" opacity=".18"/>${art}</svg>
-      <figcaption><b>${esc(cap)}</b>${S.demo ? `<span>${esc(T["gal.soon"])}</span>` : ""}</figcaption></figure>`;
-  }).join("");
+const GAL = ["boat", "dining", "window", "meze", "main", "dessert", "dervish", "folk", "belly", "bridge", "tower", "deck"];
+const SLIDES = ["boat", "window", "meze", "belly", "bridge", "tower"];
+
+/* ---------- carousel ---------- */
+let slideIx = 0;
+function renderCarousel() {
+  const caps = t("slides");
+  $("#slides").innerHTML = SLIDES.map((k, i) => `<figure>${ART(k, caps[i])}<figcaption>${esc(caps[i])}</figcaption></figure>`).join("");
+  $("#thumbs").innerHTML = SLIDES.map((k, i) => `<button type="button" data-s="${i}" aria-label="${esc(caps[i])}">${ART(k)}</button>`).join("");
+  setCounter();
 }
-function renderExtras() {
-  $("#p-drinks").textContent = "+" + money(P.drinks) + " " + T["per.adult"];
-  $("#p-transfer").textContent = "+" + money(P.transfer) + " " + T["per.person"];
-  $("#p-cake").textContent = "+" + money(P.cake);
+function setCounter() {
+  $("#counter").textContent = `${slideIx + 1} / ${SLIDES.length}`;
+  $$("#thumbs button").forEach((b, i) => b.classList.toggle("on", i === slideIx));
+}
+function goSlide(i) {
+  slideIx = (i + SLIDES.length) % SLIDES.length;
+  const el = $("#slides").children[slideIx];
+  $("#slides").scrollTo({ left: el.offsetLeft - $("#slides").offsetLeft, behavior: "smooth" });
+  setCounter();
+}
+const rtl = () => document.documentElement.dir === "rtl";
+$(".cnav.prev").onclick = () => goSlide(slideIx - 1);
+$(".cnav.next").onclick = () => goSlide(slideIx + 1);
+$("#thumbs").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) goSlide(+b.dataset.s); });
+$("#slides").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") goSlide(slideIx + (rtl() ? -1 : 1));
+  if (e.key === "ArrowLeft") goSlide(slideIx + (rtl() ? 1 : -1));
+});
+$("#slides").addEventListener("scroll", () => {
+  const sl = $("#slides"), i = Math.round(Math.abs(sl.scrollLeft) / sl.clientWidth);
+  if (i !== slideIx && i < SLIDES.length) { slideIx = i; setCounter(); }
+}, { passive: true });
+
+/* ---------- reviews ---------- */
+function renderReviews() {
+  const R = S.reviews || [];
+  if (R.length) {
+    const avg = (R.reduce((a, r) => a + r.stars, 0) / R.length).toFixed(1);
+    $("#rvBody").innerHTML = `<div class="rv-stats"><div><b>${avg}</b><span>${ico("i-star").repeat(5)}</span></div><div><b>${R.length}</b><span>${esc(t("nav.reviews"))}</span></div></div>
+      <div class="rv-grid">${R.map(r => `<article class="rv"><div class="stars">${ico("i-star").repeat(Math.max(1, Math.min(5, r.stars)))}</div><p>${esc(r.text)}</p><footer><b>${esc(r.name)}</b><span>${esc(r.country || "")} · ${esc(r.date || "")}</span></footer></article>`).join("")}</div>`;
+    return;
+  }
+  const links = [[S.reviewLinks.google, t("rv.google")], [S.reviewLinks.tripadvisor, t("rv.trip")]];
+  $("#rvBody").innerHTML = `<div class="rv-empty"><div class="stars big">${ico("i-star").repeat(5)}</div><p>${esc(t("rv.empty"))}</p><div class="row-btns">${links.map(([u, n]) => u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span class="btn ghost off">${esc(n)}</span>`).join("")}</div></div>`;
 }
 
-/* ---------- booking ---------- */
-const count = { adults: 2, kids: 0, babies: 0 };
-document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
-  const k = b.dataset.step, min = k === "adults" ? 1 : 0;
-  const total = count.adults + count.kids + count.babies + +b.dataset.d;
-  if (+b.dataset.d > 0 && total > S.maxGuests) return;
-  count[k] = Math.max(min, count[k] + +b.dataset.d);
-  update();
-}));
-
-function calc() {
-  const win = $("#f-table").value === "win";
-  let t = count.adults * P.adult + count.kids * P.child + count.babies * P.baby;
-  if ($("#x-drinks").checked) t += count.adults * P.drinks;
-  if ($("#x-transfer").checked) t += (count.adults + count.kids) * P.transfer;
-  if ($("#x-cake").checked) t += P.cake;
-  if (win) t += P.window;
-  return t;
+/* ---------- steppers (shared by planner and modal) ---------- */
+function syncCounters() {
+  $$(".step[data-k]").forEach(s => { s.querySelector("output").textContent = st[s.dataset.k]; });
 }
-function update() {
-  for (const k in count) $("#" + k).textContent = count[k];
-  $("#total").textContent = money(calc());
-  const winOpt = $("#f-table").options[1];
-  winOpt.textContent = T["book.table.win"] + " (+" + money(P.window) + ")";
+document.addEventListener("click", e => {
+  const b = e.target.closest(".step[data-k] button");
+  if (!b) return;
+  const k = b.closest(".step").dataset.k, d = +b.dataset.d;
+  if (d > 0 && st.adults + st.kids + st.babies >= S.maxGuests) return;
+  st[k] = Math.max(k === "adults" ? 1 : 0, st[k] + d);
+  syncCounters(); updateTotals();
+});
+function updateTotals() {
+  syncCounters();
+  $("#q-total").textContent = money(total());
+  $("#bkTotal").textContent = money(total());
 }
-["#f-table", "#x-drinks", "#x-transfer", "#x-cake"].forEach(s => $(s).addEventListener("change", update));
 
-function today() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/* ---------- planner ---------- */
+const qDate = $("#q-date"), bDate = $("#b-date");
+function setMin() { const d = istNow().date; qDate.min = d; bDate.min = d; }
+qDate.addEventListener("change", () => { st.date = qDate.value; });
+$("#planner").addEventListener("submit", e => { e.preventDefault(); st.date = qDate.value; openBk("night"); });
+
+/* ---------- booking modal ---------- */
+const bk = $("#bk");
+let step = 0;
+function renderModal() {
+  list("#steps", t("steps"), (x, i) => `<li class="${i === step ? "on" : i < step ? "done" : ""}"><span>${i + 1}</span>${esc(x)}</li>`);
+  const tb = t("tables"), dr = t("drinks");
+  const tPrice = k => st.product === "nye" ? `${money(N[k])} ${t("per.person")}` : (k === "std" ? "" : "+" + money(k === "win" ? P.window : P.vip));
+  list("#tableOpts", ["std", "win", "vip"], k => `<button type="button" class="opt${st.table === k ? " on" : ""}" data-table-opt="${k}"><b>${esc(tb[k][0])}</b><small>${esc(tb[k][1])}</small><em>${esc(tPrice(k))}</em></button>`);
+  list("#drinkOpts", ["soft", "alc"], k => `<button type="button" class="opt${st.drinks === k ? " on" : ""}" data-drink-opt="${k}"><b>${esc(dr[k][0])}</b><small>${esc(dr[k][1])}</small><em>${k === "alc" ? "+" + money(P.drinks) + " " + esc(t("per.adult")) : ""}</em></button>`);
+  $("#drinkBox").hidden = st.product === "nye";
+  $$("#product button").forEach(b => b.classList.toggle("on", b.dataset.v === st.product));
+  $$("#transfer button").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === st.transfer));
+  $("#areaBox").hidden = !st.transfer;
+  $("#b-area").innerHTML = S.transferAreas.map(a => `<option${a === st.area ? " selected" : ""}>${esc(a)}</option>`).join("");
+  $("#cakeP").textContent = "+" + money(P.cake);
+  $("#b-cake").checked = st.cake;
+  bDate.value = st.date; bDate.disabled = st.product === "nye";
+  $$(".pane").forEach(p => { p.hidden = +p.dataset.pane !== step; });
+  $("#back").style.visibility = step ? "visible" : "hidden";
+  $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
+  if (step === 3) renderSummary();
 }
-$("#f-date").min = today();
+function openBk(product, table) {
+  st.product = product;
+  if (product === "nye") { st.date = N.date; st.drinks = "soft"; }
+  else if (st.date === N.date) st.date = qDate.value || "";
+  if (table) st.table = table;
+  step = 0; $("#bkErr").hidden = true;
+  renderModal(); updateTotals();
+  if (typeof bk.showModal === "function") bk.showModal(); else bk.setAttribute("open", "");
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if (o) { e.preventDefault(); openBk(o.dataset.open, o.dataset.table); }
+});
+const closeBk = () => bk.close ? bk.close() : bk.removeAttribute("open");
+$("#bkClose").onclick = closeBk;
+bk.addEventListener("click", e => { if (e.target === bk) closeBk(); });
+$("#product").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { openBk(b.dataset.v); } });
+$("#tableOpts").addEventListener("click", e => { const b = e.target.closest("[data-table-opt]"); if (b) { st.table = b.dataset.tableOpt; renderModal(); updateTotals(); } });
+$("#drinkOpts").addEventListener("click", e => { const b = e.target.closest("[data-drink-opt]"); if (b) { st.drinks = b.dataset.drinkOpt; renderModal(); updateTotals(); } });
+$("#transfer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.transfer = b.dataset.v === "1"; renderModal(); updateTotals(); } });
+$("#b-area").addEventListener("change", e => { st.area = e.target.value; });
+$("#b-cake").addEventListener("change", e => { st.cake = e.target.checked; updateTotals(); });
+bDate.addEventListener("change", () => { st.date = bDate.value; qDate.value = bDate.value; });
 
-const waUrl = text => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
+function check() {
+  const now = istNow();
+  if (step === 0) {
+    if (!st.date) return t("err.date");
+    if (st.date < now.date) return t("err.past");
+    if (st.date === now.date && now.hour >= S.sameDayCutoff) return t("err.cutoff");
+  }
+  if (step === 1 && st.transfer && st.date === now.date && now.hour >= S.transferCutoff) return t("err.transfer");
+  if (step === 2) {
+    if (!$("#b-name").value.trim()) return t("err.name");
+    if ($("#b-phone").value.replace(/\D/g, "").length < 7) return t("err.phone");
+  }
+  return "";
+}
+$("#next").onclick = () => {
+  const err = check();
+  $("#bkErr").textContent = err; $("#bkErr").hidden = !err;
+  if (err) return;
+  step++; renderModal();
+};
+$("#back").onclick = () => { step = Math.max(0, step - 1); $("#bkErr").hidden = true; renderModal(); };
+
+function rows() {
+  const m = t("msg"), tb = t("tables"), dr = t("drinks");
+  const r = [
+    [m.product, t(st.product === "nye" ? "bk.nye" : "bk.night")],
+    [m.date, st.date],
+    [m.adults, st.adults],
+    st.kids ? [m.kids, st.kids] : null,
+    st.babies ? [m.babies, st.babies] : null,
+    [m.table, tb[st.table][0]],
+    st.product === "night" ? [m.drinks, dr[st.drinks][0]] : null,
+    [m.transfer, st.transfer ? `${t("yes")} · ${st.area}` : t("no")],
+    st.cake ? [m.cake, t("yes")] : null,
+    [m.name, $("#b-name").value.trim()],
+    [m.phone, $("#b-phone").value.trim()],
+    $("#b-hotel").value.trim() ? [m.hotel, $("#b-hotel").value.trim()] : null,
+    $("#b-note").value.trim() ? [m.note, $("#b-note").value.trim()] : null
+  ];
+  return r.filter(Boolean);
+}
+function renderSummary() {
+  $("#sum").innerHTML = rows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `<div class="grand"><dt>${esc(t("msg").total)}</dt><dd>${money(total())}${CUR !== "EUR" ? ` <small>(€${total()})</small>` : ""}</dd></div>`;
+}
+function message() {
+  const m = t("msg");
+  return [m.hello, "", ...rows().map(([k, v]) => `${k}: ${v}`), `${m.total}: ${money(total())}${CUR !== "EUR" ? ` (€${total()})` : ""}`].join("\n");
+}
+
+/* ---------- WhatsApp / Telegram ---------- */
+const waUrl = text => `https://wa.me/${S.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+const tgUrl = () => `https://t.me/${S.telegram}`;
 function go(url) {
   let w = null;
   try { w = window.open(url, "_blank", "noopener"); } catch (e) {}
   if (!w) location.href = url;
 }
-
-$("#book").addEventListener("submit", e => {
-  e.preventDefault();
-  const err = $("#err"), date = $("#f-date").value;
-  err.hidden = true;
-  if (!date || date < today()) { err.textContent = T["err.date"]; err.hidden = false; $("#f-date").focus(); return; }
-  const m = T.msg, ex = [];
-  if ($("#x-drinks").checked) ex.push(T["ex.drinks"]);
-  if ($("#x-transfer").checked) ex.push(T["ex.transfer"]);
-  if ($("#x-cake").checked) ex.push(T["ex.cake"]);
-  const lines = [
-    m.hello, "",
-    `${m.date}: ${date}`,
-    `${m.adults}: ${count.adults}`,
-    count.kids ? `${m.kids}: ${count.kids}` : "",
-    count.babies ? `${m.babies}: ${count.babies}` : "",
-    `${m.table}: ${$("#f-table").selectedOptions[0].textContent}`,
-    `${m.extras}: ${ex.length ? ex.join(", ") : m.none}`,
-    $("#f-name").value.trim() ? `${m.name}: ${$("#f-name").value.trim()}` : "",
-    `${m.total}: ${money(calc())}`
-  ].filter((l, i) => l || i === 1);
-  go(waUrl(lines.join("\n")));
-});
-
-/* ---------- gallery scroller ---------- */
-const gal = $("#gal");
-const slide = dir => gal.scrollBy({ left: dir * gal.clientWidth * 0.8 * (document.dir === "rtl" ? -1 : 1), behavior: "smooth" });
-$("#g-prev").onclick = () => slide(-1);
-$("#g-next").onclick = () => slide(1);
-gal.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") { e.preventDefault(); slide(document.dir === "rtl" ? -1 : 1); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); slide(document.dir === "rtl" ? 1 : -1); }
-});
-
-/* ---------- header, contact ---------- */
-const burger = $("#burger"), nav = $("#nav");
-burger.onclick = () => {
-  const open = nav.classList.toggle("open");
-  burger.setAttribute("aria-expanded", open);
+$("#sendWa").onclick = () => go(waUrl(message()));
+$("#sendTg").onclick = async () => {
+  try { await navigator.clipboard.writeText(message()); } catch (e) {}
+  go(tgUrl());
 };
-nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
-const header = $("#top");
-const onScroll = () => header.classList.toggle("solid", scrollY > 40);
-addEventListener("scroll", onScroll, { passive: true }); onScroll();
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-wa]"), g = e.target.closest("[data-tg]");
+  if (w) { e.preventDefault(); go(waUrl(t("msg").ask)); }
+  if (g) { e.preventDefault(); go(tgUrl()); }
+});
 
-const askWa = e => { e.preventDefault(); go(waUrl(T.msg.ask)); };
-$("#c-wa").onclick = askWa; $("#c-wa").href = waUrl("");
-$("#float-wa").onclick = askWa; $("#float-wa").href = waUrl("");
-$("#c-tel").href = "tel:" + S.phone.replace(/\s/g, "");
-$("#c-tel-t").textContent = S.phone;
-$("#c-mail").href = "mailto:" + S.email; $("#c-mail").textContent = S.email;
+/* ---------- lightbox & policies ---------- */
+const lb = $("#lb");
+const openLb = html => { $("#lbBody").innerHTML = html; lb.showModal ? lb.showModal() : lb.setAttribute("open", ""); };
+lb.addEventListener("click", e => { if (e.target === lb || e.target.closest("[data-close]")) lb.close(); });
+$("#gal").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  const i = +b.dataset.g, c = t("gallery")[i];
+  openLb(`<figure class="lb-fig">${ART(GAL[i], c)}<figcaption>${esc(c)}</figcaption></figure>`);
+});
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-policy]"); if (!p) return;
+  e.preventDefault();
+  const k = p.dataset.policy, name = t({ privacy: "lg.privacy", terms: "lg.terms", cancel: "lg.cancel" }[k]);
+  openLb(`<div class="policy"><h2>${esc(name)}</h2>${(t("policy")[k] || []).map(x => `<p>${esc(x)}</p>`).join("")}</div>`);
+});
+
+/* ---------- header, chat, sticky ---------- */
+const burger = $("#burger"), nav = $("#nav");
+burger.onclick = () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+const chat = $("#chat"), chatBtn = $("#chatBtn");
+const toggleChat = open => { chat.hidden = !open; chatBtn.setAttribute("aria-expanded", open); };
+chatBtn.onclick = () => toggleChat(chat.hidden);
+$("#chatX").onclick = () => toggleChat(false);
+const onScroll = () => {
+  const y = scrollY;
+  $("#top").classList.toggle("solid", y > 30);
+  document.body.classList.toggle("past-hero", y > $(".hero").offsetHeight - 80);
+};
+addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- currency & language ---------- */
+$("#cur").innerHTML = Object.entries(S.currencies).map(([k, c]) => `<option value="${k}">${k}</option>`).join("");
+$("#cur").value = CUR;
+$("#cur").addEventListener("change", e => { CUR = e.target.value; store.set("idc-cur", CUR); renderAll(); });
+function setLang(l) {
+  L = D[l] ? l : "en"; T = D[L];
+  document.documentElement.lang = L;
+  document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("#lang").value = L;
+  store.set("idc-lang", L);
+  renderAll();
+}
+$("#lang").addEventListener("change", e => setLang(e.target.value));
+
 $("#yr").textContent = new Date().getFullYear();
 $("#demo").hidden = !S.demo;
-
-$("#lang").addEventListener("change", e => setLang(e.target.value));
-setLang(pickLang());
+setMin();
+const saved = store.get("idc-lang"), nl = (navigator.language || "en").slice(0, 2).toLowerCase();
+setLang(saved && D[saved] ? saved : D[nl] ? nl : "en");
+onScroll();
 }
