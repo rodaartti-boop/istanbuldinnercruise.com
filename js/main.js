@@ -47,7 +47,7 @@ function renderAll() {
   const tr = t("trust").slice(0, 5), sub = (o, m) => ({ b: o.b.replace(/\{(\w+)\}/g, (_, k) => m[k]), s: o.s.replace(/\{(\w+)\}/g, (_, k) => m[k]) });
   if (S.license) tr[0] = sub(t("trustLicense"), { no: S.license });          // only real numbers from config.js
   if (S.guests) tr[1] = sub(t(S.since ? "trustGuests" : "trustGuestsNoYear"), { n: (+String(S.guests).replace(/\D/g, "")).toLocaleString(L === "ar" ? "en" : L), y: S.since });
-  list("#trust", tr, (x, i) => `<li>${ico(["i-shield", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
+  list("#trust", tr, (x, i) => `<li>${ico([S.license ? "i-shield" : "i-dish", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
   list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
   list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`);
   list("#addons", [["ex.drinks", P.drinks, "per.adult", ADD_IC[0]], ["ex.transfer", P.transfer, "per.person", ADD_IC[1]], ["ex.window", P.window, "per.booking", ADD_IC[2]], ["ex.vip", P.vip, "per.booking", ADD_IC[3]]],
