@@ -475,3 +475,14 @@ button{font:inherit;color:inherit}
 #evening .tl h3{font-size:17px;margin-bottom:3px}
 #evening .tl p{font-size:13.5px;line-height:1.5}
 @media (max-width:900px){#evening .tl li{padding-top:0;padding-bottom:18px}#evening .tl li::before{top:3px;inset-inline-start:2px}}
+
+/* how it works: more compact */
+#how{padding-block:clamp(36px,4vw,56px)}
+#how .eyebrow{font-size:13.5px;margin-bottom:6px}
+#how .h{font-size:clamp(26px,3vw,36px)}
+#how .how{margin:clamp(18px,2vw,26px) 0 22px;gap:14px}
+#how .how li{padding:18px 20px}
+#how .num{width:34px;height:34px;font-size:17px;margin-bottom:10px}
+#how .how h3{font-size:18px;margin-bottom:4px}
+#how .how p{font-size:14px;line-height:1.5}
+#how .btn.big{min-height:48px;padding:0 24px;font-size:15.5px}
