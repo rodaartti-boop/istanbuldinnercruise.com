@@ -45,7 +45,7 @@ function renderAll() {
   list("#heroInfo", t("heroInfo"), x => `<li>${ico("i-check")}${esc(x.b)} · ${esc(x.s)}</li>`);
   const tr = t("trust").slice(0, 5), sub = (o, m) => ({ b: o.b.replace(/\{(\w+)\}/g, (_, k) => m[k]), s: o.s.replace(/\{(\w+)\}/g, (_, k) => m[k]) });
   if (S.license) tr[0] = sub(t("trustLicense"), { no: S.license });          // only real numbers from config.js
-  if (S.guests) tr[1] = sub(t("trustGuests"), { n: S.guests, y: S.since });
+  if (S.guests) tr[1] = sub(t(S.since ? "trustGuests" : "trustGuestsNoYear"), { n: (+String(S.guests).replace(/\D/g, "")).toLocaleString(L === "ar" ? "en" : L), y: S.since });
   list("#trust", tr, (x, i) => `<li>${ico(["i-shield", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
   list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
   list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`);

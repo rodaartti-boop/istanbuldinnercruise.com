@@ -60,7 +60,7 @@ window.SITE = {
 
   /* Trust bar. Fill these only with your own real numbers; while empty, other items are shown. */
   license: "",                        // TODO: TÜRSAB licence no., e.g. "A-12345"
-  guests: "", since: "",              // TODO: e.g. guests: "10,000", since: "2015"
+  guests: "18000", since: "",         // guest count; since = founding year (optional)
 
   boat: { length: "38 m", capacity: "250", decks: "2" },  // TODO: real boat specs
 
