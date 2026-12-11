@@ -3,7 +3,7 @@
 window.SITE = {
   demo: true,                         // TODO: set to false when real prices/phone/photos are in
 
-  whatsapp: "905000000000",           // TODO: WhatsApp number, digits only, with country code
+  whatsapp: "905414885188",           // WhatsApp number, digits only, with country code
   telegram: "istanbuldinnercruise",   // TODO: Telegram username (without @)
   phone: "+90 541 488 51 88",
   email: "info@istanbuldinnercruise.com",
