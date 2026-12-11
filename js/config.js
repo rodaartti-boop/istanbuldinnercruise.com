@@ -65,8 +65,7 @@ window.SITE = {
     "folk-dance": "folk-dance",
     "belly-dance": "belly-dance",
     "bridge-night": "bridge-night",
-    "maidens-tower": "maidens-tower",
-    "top-deck": "top-deck"
+    "maidens-tower": "maidens-tower"
   },
 
   /* Trust bar. Fill these only with your own real numbers; while empty, other items are shown. */

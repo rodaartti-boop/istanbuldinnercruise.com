@@ -69,7 +69,7 @@ function renderAll() {
     : ART("stage", t("show.title"));
   initSlides();
   list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
-  list("#gal", t("gallery"), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 ? " wide" : ""}" data-g="${i}">${pic(GAL_PH[i], GAL[i], c, i !== 0)}<span class="cap"><b>${esc(c)}</b>${S.demo && !PH[GAL_PH[i]] ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
+  list("#gal", t("gallery").slice(0, 11), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 || i === 10 ? " wide" : ""}" data-g="${i}">${pic(GAL_PH[i], GAL[i], c, ![0, 7, 10].includes(i))}<span class="cap"><b>${esc(c)}</b>${S.demo && !PH[GAL_PH[i]] ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
   renderReviews();
   list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
   list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
@@ -103,7 +103,7 @@ const INC_ICONS = [
   '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>'
 ];
 const GAL = ["boat", "dining", "window", "meze", "main", "dining", "dervish", "folk", "belly", "bridge", "tower", "deck"];
-const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "dining-room", "dervish", "folk-dance", "belly-dance", "bridge-night", "maidens-tower", "top-deck"];
+const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "dining-room", "dervish", "folk-dance", "belly-dance", "bridge-night", "maidens-tower"];
 
 /* ---------- photos ---------- */
 const PH = S.photos || {};
