@@ -52,7 +52,7 @@ window.SITE = {
 
   /* Real photos in img/photos/ (NAME.jpg and a small NAME-sm.jpg). Remove a line to fall back to the drawing. */
   /* Show slideshow (img/photos/NAME.jpg + NAME-sm.jpg). Empty list = illustration. */
-  showPhotos: ["show-dervish", "show-folk", "show-troupe", "show-couple"],
+  showPhotos: ["show-dervish", "show-folk", "show-troupe"],
 
   photos: {
     "bosphorus-table": "bosphorus-table",
