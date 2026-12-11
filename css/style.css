@@ -565,3 +565,8 @@ button{font:inherit;color:inherit}
 /* sections below the banner: same width and edges as the trust strip */
 .band{padding-inline:max(1.5vw,12px)}
 .band .wrap{max-width:1200px;zoom:var(--wz,1)}   /* --wz set in main.js: scales the 1200px layout up to the strip width */
+
+/* hero: same edges and proportional scale as the sections, wider booking card */
+.hero{padding-inline:max(1.5vw,12px)}
+.hero-in{max-width:1200px;zoom:var(--wz,1);grid-template-columns:minmax(0,1.2fr) minmax(360px,.9fr)}
+@media (max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
