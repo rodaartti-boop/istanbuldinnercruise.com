@@ -274,7 +274,7 @@ document.addEventListener("click", e => {
 });
 
 document.addEventListener("click", e => {
-  if (!e.target.closest("#boatVid")) return;
+  if (!e.target.closest("#boatVid, [data-video]")) return;
   openLb(`<video class="lb-video" src="${esc(S.boatVideo)}" poster="${esc(S.boatPoster)}" controls autoplay playsinline preload="auto"></video>`);
   const v = $("#lbBody video"); if (v) v.play().catch(() => {});
 });
