@@ -486,3 +486,11 @@ button{font:inherit;color:inherit}
 #how .how h3{font-size:18px;margin-bottom:4px}
 #how .how p{font-size:14px;line-height:1.5}
 #how .btn.big{min-height:48px;padding:0 24px;font-size:15.5px}
+
+/* our boat: tighter spacing only */
+#boat{padding-block:clamp(36px,4vw,56px)}
+#boat .eyebrow{margin-bottom:6px}
+#boat .h+.sub{margin-top:10px}
+#boat .specs{margin-top:20px;gap:10px}
+#boat .specs li{padding:10px 14px}
+#boat .link{margin-top:14px}
