@@ -45,6 +45,15 @@ window.SITE = {
   heroVideoWebm: "",                  // optional, smaller file for Chrome/Android
   heroPoster: "img/hero.jpg",                   // optional still image shown while the video loads, e.g. "img/hero.jpg"
 
+  /* Real photos in img/photos/ (NAME.jpg and a small NAME-sm.jpg). Remove a line to fall back to the drawing. */
+  photos: {
+    "bosphorus-table": "bosphorus-table",
+    "mezze": "mezze",
+    "main-dishes": "main-dishes",
+    "window-table": "window-table",
+    "table-for-two": "table-for-two"
+  },
+
   boat: { length: "38 m", capacity: "250", decks: "2" },  // TODO: real boat specs
 
   /* Real reviews only. Each: { name, country, stars (1-5), date "2026-11", text }.

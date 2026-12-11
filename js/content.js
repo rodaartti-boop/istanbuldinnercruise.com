@@ -4,6 +4,8 @@
 (() => {
   const C = {
     en: {
+      "pk.sub": "Dinner, the live show and unlimited soft drinks are included. Alcohol and hotel transfer are optional extras.",
+      pkPhotos: ["Dinner with a Bosphorus view", "Turkish mezze plate", "Main dishes: chicken, fish or meatballs", "Candlelit window table", "Table for two"],
       "hero.lead": "A full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "Boarding from 20:00" } },
       "pk.when": "≈3 h · daily 21:00",
@@ -24,10 +26,12 @@
         { t: "23:45", h: "Back at the pier", d: "We return to the same pier between 23:45 and 00:00. Transfer guests are taken to their hotel." }
       ],
       inc: { 0: { h: "Dinner menu", d: "Mezze plate, hot appetizer, main dish, garden salad and fresh fruit." }, 2: { h: "Unlimited soft drinks", d: "Water, juice and soft drinks all evening." } },
-      gallery: { 5: "Fresh fruit" },
+      gallery: { 0: "Dinner with a Bosphorus view", 1: "Table for two", 2: "Candlelit window table", 3: "Mezze", 4: "Main dishes", 5: "Dining room" },
       faq: { 1: { q: "Where do we board?", a: "Usually at Kabataş or Eminönü pier. The exact pier and a map pin come with your WhatsApp confirmation. Please arrive by 20:00." }, 7: { q: "Are drinks included?", a: "Unlimited soft drinks are included. Alcohol is available as a package or from the bar." } }
     },
     tr: {
+      "pk.sub": "Akşam yemeği, canlı gösteri ve sınırsız meşrubat dahil. Alkol ve otel transferi isteğe bağlı ekstradır.",
+      pkPhotos: ["Boğaz manzaralı akşam yemeği", "Türk meze tabağı", "Ana yemekler: tavuk, balık veya köfte", "Mum ışığında cam kenarı masa", "İki kişilik masa"],
       "hero.lead": "Zengin bir Türk sofrası, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "Biniş 20:00'den itibaren" } },
       "pk.when": "≈3 saat · her gün 21:00",
@@ -48,10 +52,12 @@
         { t: "23:45", h: "İskeleye dönüş", d: "23:45 ile 00:00 arasında aynı iskeleye dönüyoruz. Transferli misafirler otellerine bırakılır." }
       ],
       inc: { 0: { h: "Akşam yemeği menüsü", d: "Meze tabağı, ara sıcak, ana yemek, bahçe salatası ve mevsim meyveleri." }, 2: { h: "Sınırsız meşrubat", d: "Akşam boyunca su, meyve suyu ve meşrubat." } },
-      gallery: { 5: "Mevsim meyveleri" },
+      gallery: { 0: "Boğaz manzaralı akşam yemeği", 1: "İki kişilik masa", 2: "Mum ışığında cam kenarı", 3: "Mezeler", 4: "Ana yemekler", 5: "Yemek salonu" },
       faq: { 1: { q: "Nereden biniyoruz?", a: "Genellikle Kabataş veya Eminönü iskelesinden. Kesin iskele ve konum pini WhatsApp onayıyla gelir. Lütfen 20:00'de iskelede olun." }, 7: { q: "İçecekler dahil mi?", a: "Sınırsız meşrubat dahildir. Alkol paket olarak ya da bardan alınabilir." } }
     },
     de: {
+      "pk.sub": "Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.",
+      pkPhotos: ["Abendessen mit Bosporus-Blick", "Türkischer Meze-Teller", "Hauptgerichte: Hähnchen, Fisch oder Köfte", "Fenstertisch bei Kerzenlicht", "Tisch für zwei"],
       "hero.lead": "Ein türkisches Abendessen, Volkstanz und Bauchtanz auf der Bühne, und die Paläste und Brücken zweier Kontinente direkt vor Ihrem Tisch.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "Einstieg ab 20:00" } },
       "pk.when": "≈3 Std · täglich 21:00",
@@ -72,10 +78,12 @@
         { t: "23:45", h: "Zurück am Anleger", d: "Rückkehr zum selben Anleger zwischen 23:45 und 00:00. Transfergäste fahren zum Hotel." }
       ],
       inc: { 0: { h: "Abendmenü", d: "Meze-Teller, warme Vorspeise, Hauptgericht, Gartensalat und frisches Obst." }, 2: { h: "Softdrinks unbegrenzt", d: "Wasser, Saft und Softdrinks den ganzen Abend." } },
-      gallery: { 5: "Frisches Obst" },
+      gallery: { 0: "Abendessen mit Bosporus-Blick", 1: "Tisch für zwei", 2: "Fenstertisch bei Kerzenlicht", 3: "Meze", 4: "Hauptgerichte", 5: "Speisesaal" },
       faq: { 1: { q: "Wo steigen wir ein?", a: "Meist am Anleger Kabataş oder Eminönü. Genauer Anleger und Kartenpunkt kommen mit der WhatsApp-Bestätigung. Bitte bis 20:00 da sein." }, 7: { q: "Sind Getränke inklusive?", a: "Softdrinks unbegrenzt. Alkohol als Paket oder an der Bar." } }
     },
     ru: {
+      "pk.sub": "Ужин, живое шоу и безлимитные безалкогольные напитки включены. Алкоголь и трансфер оплачиваются отдельно по желанию.",
+      pkPhotos: ["Ужин с видом на Босфор", "Турецкое ассорти мезе", "Основные блюда: курица, рыба или кёфте", "Столик у окна при свечах", "Столик на двоих"],
       "hero.lead": "Турецкий ужин, народные танцы и танец живота на сцене, а мимо вашего столика проплывают дворцы и мосты двух континентов.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "Посадка с 20:00" } },
       "pk.when": "≈3 ч · ежедневно 21:00",
@@ -96,10 +104,12 @@
         { t: "23:45", h: "Возвращение", d: "Возвращаемся на тот же причал между 23:45 и 00:00. Гостей с трансфером отвозим в отель." }
       ],
       inc: { 0: { h: "Ужин", d: "Ассорти мезе, горячая закуска, основное блюдо, салат из сада и свежие фрукты." }, 2: { h: "Безлимитные напитки", d: "Вода, сок и безалкогольные напитки весь вечер." } },
-      gallery: { 5: "Свежие фрукты" },
+      gallery: { 0: "Ужин с видом на Босфор", 1: "Столик на двоих", 2: "Столик у окна при свечах", 3: "Мезе", 4: "Основные блюда", 5: "Зал ресторана" },
       faq: { 1: { q: "Где посадка?", a: "Обычно на причале Кабаташ или Эминёню. Точный причал и метку на карте пришлём с подтверждением в WhatsApp. Приходите к 20:00." }, 7: { q: "Напитки включены?", a: "Безлимитные безалкогольные напитки включены. Алкоголь пакетом или в баре." } }
     },
     es: {
+      "pk.sub": "La cena, el espectáculo y los refrescos ilimitados están incluidos. El alcohol y el traslado son extras opcionales.",
+      pkPhotos: ["Cena con vistas al Bósforo", "Plato de meze turco", "Platos principales: pollo, pescado o albóndigas", "Mesa junto a la ventana con velas", "Mesa para dos"],
       "hero.lead": "Una cena turca completa, danzas folclóricas y danza del vientre en el escenario, y los palacios y puentes de dos continentes pasando junto a tu mesa.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "Embarque desde las 20:00" } },
       "pk.when": "≈3 h · cada día 21:00",
@@ -120,10 +130,12 @@
         { t: "23:45", h: "Regreso al muelle", d: "Volvemos al mismo muelle entre las 23:45 y las 00:00. Los traslados llevan a cada uno a su hotel." }
       ],
       inc: { 0: { h: "Menú de cena", d: "Plato de meze, entrante caliente, plato principal, ensalada del huerto y fruta fresca." }, 2: { h: "Refrescos ilimitados", d: "Agua, zumo y refrescos toda la noche." } },
-      gallery: { 5: "Fruta fresca" },
+      gallery: { 0: "Cena con vistas al Bósforo", 1: "Mesa para dos", 2: "Mesa con velas junto a la ventana", 3: "Meze", 4: "Platos principales", 5: "Comedor" },
       faq: { 1: { q: "¿Dónde embarcamos?", a: "Normalmente en el muelle de Kabataş o Eminönü. El muelle exacto y la ubicación llegan con tu confirmación de WhatsApp. Llega antes de las 20:00." }, 7: { q: "¿Las bebidas están incluidas?", a: "Refrescos ilimitados incluidos. El alcohol va en paquete o en el bar." } }
     },
     ar: {
+      "pk.sub": "العشاء والعرض الحي والمشروبات الغازية بلا حدود مشمولة. الكحول والنقل من الفندق إضافات اختيارية.",
+      pkPhotos: ["عشاء بإطلالة على البوسفور", "طبق مزة تركية", "الأطباق الرئيسية: دجاج أو سمك أو كفتة", "طاولة بجانب النافذة على ضوء الشموع", "طاولة لشخصين"],
       "hero.lead": "عشاء تركي كامل، رقصات شعبية ورقص شرقي على المسرح، وقصور وجسور قارتين تمر أمام طاولتك.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "الصعود من 20:00" } },
       "pk.when": "≈3 ساعات · يومياً 21:00",
@@ -144,7 +156,7 @@
         { t: "23:45", h: "العودة إلى الرصيف", d: "نعود إلى نفس الرصيف بين 23:45 و00:00، ونوصل ضيوف النقل إلى فنادقهم." }
       ],
       inc: { 0: { h: "قائمة العشاء", d: "طبق مزة، مقبلات ساخنة، طبق رئيسي، سلطة الحديقة وفواكه طازجة." }, 2: { h: "مشروبات غازية بلا حدود", d: "ماء وعصير ومشروبات غازية طوال المساء." } },
-      gallery: { 5: "فواكه طازجة" },
+      gallery: { 0: "عشاء بإطلالة على البوسفور", 1: "طاولة لشخصين", 2: "طاولة على ضوء الشموع", 3: "المزة", 4: "الأطباق الرئيسية", 5: "صالة الطعام" },
       faq: { 1: { q: "من أين نصعد؟", a: "عادة من رصيف كاباتاش أو أمينونو. يصلك الرصيف المحدد وموقع الخريطة مع تأكيد واتساب. يرجى الحضور بحلول 20:00." }, 7: { q: "هل المشروبات مشمولة؟", a: "المشروبات الغازية بلا حدود مشمولة. الكحول متوفر كباقة أو من البار." } }
     }
   };

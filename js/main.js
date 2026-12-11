@@ -45,11 +45,11 @@ function renderAll() {
   list("#heroInfo", t("heroInfo"), x => `<li>${ico("i-check")}${esc(x.b)} · ${esc(x.s)}</li>`);
   list("#trust", t("trust").slice(0, 5), x => `<li>${ico("i-check")}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
   list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
-  list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span></li>`);
-  list("#addons", [["ex.drinks", P.drinks, "per.adult"], ["ex.transfer", P.transfer, "per.person"], ["ex.window", P.window, "per.booking"], ["ex.vip", P.vip, "per.booking"]],
-    a => `<li><span>${esc(t(a[0]))}</span><b>+${money(a[1])}</b><small>${esc(t(a[2]))}</small></li>`);
+  list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`);
+  list("#addons", [["ex.drinks", P.drinks, "per.adult", ADD_IC[0]], ["ex.transfer", P.transfer, "per.person", ADD_IC[1]], ["ex.window", P.window, "per.booking", ADD_IC[2]], ["ex.vip", P.vip, "per.booking", ADD_IC[3]]],
+    a => `<li><span class="ai">${a[3]}</span><div><b>${esc(t(a[0]))}</b><small>+${money(a[1])} ${esc(t(a[2]))}</small></div></li>`);
   $("#kidsNote").textContent = fill(t("kids.note"));
-  renderCarousel();
+  renderPhotos();
   list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
@@ -57,7 +57,7 @@ function renderAll() {
   list("#incList", t("inc"), (x, i) => `<li><span class="ic">${INC_ICONS[i] || ""}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   $("#showArt").innerHTML = ART("stage", t("show.title"));
   list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
-  list("#gal", t("gallery"), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 ? " wide" : ""}" data-g="${i}">${ART(GAL[i], c)}<span class="cap"><b>${esc(c)}</b>${S.demo ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
+  list("#gal", t("gallery"), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 ? " wide" : ""}" data-g="${i}">${pic(GAL_PH[i], GAL[i], c, i !== 0)}<span class="cap"><b>${esc(c)}</b>${S.demo && !PH[GAL_PH[i]] ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
   renderReviews();
   list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
   list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
@@ -68,6 +68,12 @@ function renderAll() {
   updateTotals();
 }
 
+const ADD_IC = [
+  '<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M5 17V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 13h14M7 21v-2M17 21v-2M4 17h16"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+];
 const INC_ICONS = [
   '<svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v5M8 5v3M16 5v3"/></svg>',
   '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
@@ -76,40 +82,24 @@ const INC_ICONS = [
   '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',
   '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>'
 ];
-const GAL = ["boat", "dining", "window", "meze", "main", "dessert", "dervish", "folk", "belly", "bridge", "tower", "deck"];
-const SLIDES = ["boat", "window", "meze", "belly", "bridge", "tower"];
+const GAL = ["boat", "dining", "window", "meze", "main", "dining", "dervish", "folk", "belly", "bridge", "tower", "deck"];
+const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "", "", "", "", "", "", ""];
 
-/* ---------- carousel ---------- */
-let slideIx = 0;
-function renderCarousel() {
-  const caps = t("slides");
-  $("#slides").innerHTML = SLIDES.map((k, i) => `<figure>${ART(k, caps[i])}<figcaption>${esc(caps[i])}</figcaption></figure>`).join("");
-  $("#thumbs").innerHTML = SLIDES.map((k, i) => `<button type="button" data-s="${i}" aria-label="${esc(caps[i])}">${ART(k)}</button>`).join("");
-  setCounter();
+/* ---------- photos ---------- */
+const PH = S.photos || {};
+const pic = (key, art, cap, small) => PH[key]
+  ? `<img src="img/photos/${PH[key]}${small ? "-sm" : ""}.jpg" alt="${esc(cap)}" loading="lazy" decoding="async">`
+  : ART(art, cap);
+const PK_PHOTOS = ["bosphorus-table", "mezze", "main-dishes", "window-table", "table-for-two"];
+function renderPhotos() {
+  const caps = t("pkPhotos");
+  $("#phGrid").innerHTML = PK_PHOTOS.map((k, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(k, "dining", caps[i], i !== 0).replace(' loading="lazy"', i === 0 ? "" : ' loading="lazy"')}<span>${esc(caps[i])}</span></button>`).join("");
 }
-function setCounter() {
-  const sl = $("#slides"); if (sl.clientHeight) sl.parentElement.style.setProperty("--sh", sl.clientHeight + "px");
-  $("#counter").textContent = `${slideIx + 1} / ${SLIDES.length}`;
-  $$("#thumbs button").forEach((b, i) => b.classList.toggle("on", i === slideIx));
-}
-function goSlide(i) {
-  slideIx = (i + SLIDES.length) % SLIDES.length;
-  const el = $("#slides").children[slideIx];
-  $("#slides").scrollTo({ left: el.offsetLeft - $("#slides").offsetLeft, behavior: "smooth" });
-  setCounter();
-}
-const rtl = () => document.documentElement.dir === "rtl";
-$(".cnav.prev").onclick = () => goSlide(slideIx - 1);
-$(".cnav.next").onclick = () => goSlide(slideIx + 1);
-$("#thumbs").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) goSlide(+b.dataset.s); });
-$("#slides").addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") goSlide(slideIx + (rtl() ? -1 : 1));
-  if (e.key === "ArrowLeft") goSlide(slideIx + (rtl() ? 1 : -1));
+$("#phGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-ph]"); if (!b) return;
+  const i = +b.dataset.ph, c = t("pkPhotos")[i];
+  openLb(`<figure class="lb-fig">${pic(PK_PHOTOS[i], "dining", c)}<figcaption>${esc(c)}</figcaption></figure>`);
 });
-$("#slides").addEventListener("scroll", () => {
-  const sl = $("#slides"), i = Math.round(Math.abs(sl.scrollLeft) / sl.clientWidth);
-  if (i !== slideIx && i < SLIDES.length) { slideIx = i; setCounter(); }
-}, { passive: true });
 
 /* ---------- reviews ---------- */
 function renderReviews() {
@@ -269,7 +259,7 @@ lb.addEventListener("click", e => { if (e.target === lb || e.target.closest("[da
 $("#gal").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
   const i = +b.dataset.g, c = t("gallery")[i];
-  openLb(`<figure class="lb-fig">${ART(GAL[i], c)}<figcaption>${esc(c)}</figcaption></figure>`);
+  openLb(`<figure class="lb-fig">${pic(GAL_PH[i], GAL[i], c)}<figcaption>${esc(c)}</figcaption></figure>`);
 });
 document.addEventListener("click", e => {
   const p = e.target.closest("[data-policy]"); if (!p) return;
@@ -331,4 +321,3 @@ setLang(GEO.initial(saved), true);
 if (!saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
 onScroll();
 }
-addEventListener("resize", () => { const sl = document.querySelector("#slides"); sl.parentElement.style.setProperty("--sh", sl.clientHeight + "px"); });

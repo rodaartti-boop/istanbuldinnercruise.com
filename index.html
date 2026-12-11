@@ -136,22 +136,21 @@
     <p class="eyebrow" data-i18n="pk.eyebrow"></p>
     <h2 class="h" data-i18n="pk.title"></h2>
     <div class="pkg">
-      <div class="carousel">
-        <div class="slides" id="slides" tabindex="0"></div>
-        <button class="cnav prev" type="button" aria-label="Previous">‹</button><button class="cnav next" type="button" aria-label="Next">›</button>
-        <span class="counter" id="counter">1 / 6</span>
-        <div class="thumbs" id="thumbs"></div>
-        <div class="menu-box"><h4 data-i18n="pk.menu"></h4><ol class="menu-list" id="menuList"></ol></div>
+      <div class="pk-photos">
+        <div class="pk-top"><span class="badge" data-i18n="pk.popular"></span><span class="badge alt" data-i18n="pk.when"></span></div>
+        <div class="ph-grid" id="phGrid"></div>
       </div>
       <div class="pkg-card" id="menu">
-        <div class="pk-top"><span class="badge" data-i18n="pk.popular"></span><span class="badge alt" data-i18n="pk.when"></span></div>
-        <h3 data-i18n="pk.name"></h3>
-        <p class="price"><b data-price="adult"></b> <span data-i18n="per.adult"></span></p>
+        <div class="pk-head">
+          <div><h3 data-i18n="pk.name"></h3><p class="pn" data-i18n="pk.sub"></p></div>
+          <p class="price"><b data-price="adult"></b><span data-i18n="per.person"></span></p>
+        </div>
         <ul class="feat" id="pkFeat"></ul>
-        <h4 data-i18n="pk.addons"></h4>
-        <ul class="addons" id="addons"></ul>
-        <p class="kids-note" id="kidsNote"></p>
-        <div class="row-btns"><button class="btn" type="button" data-open="night" data-i18n="cta.book"></button><a class="btn ghost" href="#" data-wa data-i18n="cta.question"></a></div>
+        <div class="pk-cols">
+          <div><h4 data-i18n="pk.menu"></h4><ul class="menu-list" id="menuList"></ul></div>
+          <div><h4 data-i18n="pk.addons"></h4><ul class="addons" id="addons"></ul><p class="kids-note" id="kidsNote"></p></div>
+        </div>
+        <div class="row-btns pk-btns"><button class="btn big" type="button" data-open="night" data-i18n="cta.book"></button><a class="btn big ghost" href="#" data-wa data-i18n="cta.question"></a></div>
       </div>
     </div>
   </div>
