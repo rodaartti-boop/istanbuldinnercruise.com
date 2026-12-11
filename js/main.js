@@ -338,6 +338,10 @@ $("#lang").addEventListener("change", e => setLang(e.target.value));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.autoplay = false; else v.play().catch(() => {});
 })();
 
+/* scale sections proportionally so they line up with the trust strip (max 1600px) */
+const setZoom = () => { const pad = Math.max(innerWidth * .025, 12), w = Math.min(1600, innerWidth - 2 * pad); document.documentElement.style.setProperty("--wz", Math.max(1, w / 1200).toFixed(4)); };
+setZoom(); addEventListener("resize", setZoom);
+
 $("#yr").textContent = new Date().getFullYear();
 $("#demo").hidden = !S.demo;
 setMin();
