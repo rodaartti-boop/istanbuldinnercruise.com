@@ -9,7 +9,7 @@
       pkPhotos: ["Dinner with a Bosphorus view", "Turkish mezze plate", "Main dishes: chicken, fish or meatballs", "Candlelit window table", "Table for two"],
       "hero.lead": "A full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
       heroInfo: { 0: { b: "21:00 – 23:45", s: "Boarding from 20:00" } },
-      "pk.when": "≈3 h · daily 21:00",
+      "pk.when": "≈3 Hours · Daily 21:00",
       pkFeat: ["Dinner menu", "Live show and DJ", "Unlimited soft drinks"],
       menu: [
         { n: "Starter", d: "Turkish appetizer mezze plate" },
@@ -40,11 +40,11 @@
       pkFeat: ["Akşam yemeği menüsü", "Canlı gösteri ve DJ", "Sınırsız meşrubat"],
       menu: [
         { n: "Başlangıç", d: "Türk meze tabağı" },
-        { n: "Ara sıcaklar", d: "Günün spesiyali" },
-        { n: "Ana yemekler", d: "Izgara tavuk göğsü, mevsim balığı fileto ızgara veya ızgara köfte; sebze ve pilav ile" },
-        { n: "Salata", d: "Bahçemizden salata" },
-        { n: "Meyve", d: "Mevsim meyveleri" },
-        { n: "İçecekler", d: "Sınırsız meşrubat" }
+        { n: "Ara sıcaklar", d: "günün özel lezzeti" },
+        { n: "Ana yemekler", d: "ızgara tavuk göğsü, ızgara mevsim balığı fileto veya ızgara köfte; sebze ve pilav ile" },
+        { n: "Salata", d: "bahçemizden salata" },
+        { n: "Meyve", d: "mevsim meyveleri" },
+        { n: "İçecekler", d: "sınırsız meşrubat" }
       ],
       timeline: [
         { t: "19:15", h: "Otelden alış", d: "Transferli misafirler için merkezi semtlerden." },
@@ -68,9 +68,9 @@
       menu: [
         { n: "Vorspeise", d: "Türkischer Meze-Teller" },
         { n: "Warme Vorspeisen", d: "Spezialität des Tages" },
-        { n: "Hauptgerichte", d: "Gegrillte Hähnchenbrust, gegrilltes Fischfilet der Saison oder gegrillte Köfte, mit Gemüse und Reis" },
+        { n: "Hauptgerichte", d: "gegrillte Hähnchenbrust, gegrilltes Fischfilet der Saison oder gegrillte Köfte, mit Gemüse und Reis" },
         { n: "Salat", d: "Salat aus unserem Garten" },
-        { n: "Obst", d: "Frisches Obst der Saison" },
+        { n: "Obst", d: "frisches Obst der Saison" },
         { n: "Getränke", d: "Softdrinks unbegrenzt" }
       ],
       timeline: [
@@ -93,12 +93,12 @@
       "pk.when": "≈3 ч · ежедневно 21:00",
       pkFeat: ["Ужин", "Живое шоу и DJ", "Безлимитные напитки"],
       menu: [
-        { n: "Закуска", d: "Турецкое ассорти мезе" },
-        { n: "Горячие закуски", d: "Блюдо дня" },
-        { n: "Основные блюда", d: "Куриная грудка на гриле, филе сезонной рыбы на гриле или кёфте на гриле, с овощами и рисом" },
-        { n: "Салат", d: "Салат из нашего сада" },
-        { n: "Фрукты", d: "Свежие сезонные фрукты" },
-        { n: "Напитки", d: "Безлимитные безалкогольные напитки" }
+        { n: "Закуска", d: "турецкое ассорти мезе" },
+        { n: "Горячие закуски", d: "блюдо дня" },
+        { n: "Основные блюда", d: "куриная грудка на гриле, филе сезонной рыбы на гриле или кёфте на гриле, с овощами и рисом" },
+        { n: "Салат", d: "салат из нашего сада" },
+        { n: "Фрукты", d: "свежие сезонные фрукты" },
+        { n: "Напитки", d: "безлимитные безалкогольные напитки" }
       ],
       timeline: [
         { t: "19:15", h: "Трансфер из отеля", d: "Для гостей с трансфером, из центральных районов." },
@@ -120,12 +120,12 @@
       "pk.when": "≈3 h · cada día 21:00",
       pkFeat: ["Menú de cena", "Espectáculo y DJ", "Refrescos ilimitados"],
       menu: [
-        { n: "Entrante", d: "Plato de meze turco" },
-        { n: "Entrantes calientes", d: "Especialidad del día" },
-        { n: "Platos principales", d: "Pechuga de pollo a la parrilla, filete de pescado de temporada a la parrilla o albóndigas a la parrilla, con verduras y arroz" },
-        { n: "Ensalada", d: "Ensalada de nuestro huerto" },
-        { n: "Fruta", d: "Fruta fresca de temporada" },
-        { n: "Bebidas", d: "Refrescos ilimitados" }
+        { n: "Entrante", d: "plato de meze turco" },
+        { n: "Entrantes calientes", d: "especialidad del día" },
+        { n: "Platos principales", d: "pechuga de pollo a la parrilla, filete de pescado de temporada a la parrilla o albóndigas a la parrilla, con verduras y arroz" },
+        { n: "Ensalada", d: "ensalada de nuestro huerto" },
+        { n: "Fruta", d: "fruta fresca de temporada" },
+        { n: "Bebidas", d: "refrescos ilimitados" }
       ],
       timeline: [
         { t: "19:15", h: "Recogida en el hotel", d: "Para quienes reservan traslado, desde los barrios céntricos." },
@@ -166,6 +166,30 @@
       faq: { 1: { q: "من أين نصعد؟", a: "عادة من رصيف كاباتاش أو أمينونو. يصلك الرصيف المحدد وموقع الخريطة مع تأكيد واتساب. يرجى الحضور بحلول 20:00." }, 7: { q: "هل المشروبات مشمولة؟", a: "المشروبات الغازية بلا حدود مشمولة. الكحول متوفر كباقة أو من البار." } }
     }
   };
+  /* English headings, labels, buttons, badges, captions and menu items use Title Case;
+     sentences (descriptions, answers) stay in sentence case. */
+  const MINOR = new Set("a an and as at but by for from in into nor of on or per the to via vs with".split(" "));
+  const cap = w => w.replace(/^([^A-Za-z]*)([a-z])/, (m, p, c) => p + c.toUpperCase());
+  const tc = str => String(str).split(" ").map((w, i, a) => {
+    if (/[A-Z].*[A-Z]/.test(w) || /\d/.test(w)) return w;            // VIP, FAQ, 21:00 …
+    const bare = w.toLowerCase().replace(/[^a-z]/g, "");
+    const afterColon = i > 0 && /[:·]$/.test(a[i - 1]);
+    if (i > 0 && !afterColon && i < a.length - 1 && MINOR.has(bare)) return w.toLowerCase();
+    return w.split("-").map(cap).join("-");
+  }).join(" ");
+  const EN = window.I18N.en;
+  const TITLE_KEYS = Object.keys(EN).filter(k => /^(nav|cta)\.|\.(title|eyebrow)$|^(plan\.go|hero\.cta|hero\.ask|hero\.chip|tag\.|pk\.(popular|name|menu|addons)|ex\.|f\.(date|adults|kids|babies|total|name|phone|hotel|note)$|bk\.(night|nye|table|drinks|transfer|area|back|next)|boat\.watch|boat\.gallery|nye\.book|ft\.|lg\.|rv\.(google|trip)|promo\.cta|chat\.online)/.test(k));
+  const fixEn = () => {
+    TITLE_KEYS.forEach(k => { if (typeof EN[k] === "string") EN[k] = tc(EN[k]); });
+    const arr = (k, f) => { if (Array.isArray(EN[k])) EN[k] = EN[k].map(f); };
+    ["pkFeat", "pkPhotos", "gallery", "steps"].forEach(k => arr(k, tc));
+    arr("menu", x => ({ n: tc(x.n), d: tc(x.d) }));
+    ["heroInfo", "trust"].forEach(k => arr(k, x => ({ ...x, b: tc(x.b) })));
+    ["timeline", "how", "inc", "acts", "why"].forEach(k => arr(k, x => ({ ...x, h: tc(x.h) })));
+    arr("tiers", x => ({ ...x, name: tc(x.name) }));
+    arr("specs", x => ({ ...x, k: tc(x.k), v: x.v && tc(x.v) }));
+    ["tables", "drinks"].forEach(k => { for (const o in EN[k]) EN[k][o] = [tc(EN[k][o][0]), EN[k][o][1]]; });
+  };
   const isPatch = v => v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).every(k => /^\d+$/.test(k));
   for (const [lang, vals] of Object.entries(C)) {
     const T = window.I18N[lang]; if (!T) continue;
@@ -174,4 +198,5 @@
       else T[k] = v;
     }
   }
+  fixEn();
 })();
