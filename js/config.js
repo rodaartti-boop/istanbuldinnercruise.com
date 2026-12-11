@@ -45,6 +45,10 @@ window.SITE = {
   heroVideoWebm: "",                  // optional, smaller file for Chrome/Android
   heroPoster: "img/hero.jpg",                   // optional still image shown while the video loads, e.g. "img/hero.jpg"
 
+  /* Video in the "Our boat" section: a picture with a play button; the video loads only when clicked. */
+  boatVideo: "video/boat.mp4",
+  boatPoster: "img/boat-poster.jpg",
+
   /* Real photos in img/photos/ (NAME.jpg and a small NAME-sm.jpg). Remove a line to fall back to the drawing. */
   photos: {
     "bosphorus-table": "bosphorus-table",

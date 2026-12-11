@@ -53,7 +53,9 @@ function renderAll() {
   list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
-  $("#boatArt").innerHTML = ART("boatSide", t("boat.title"));
+  $("#boatArt").innerHTML = S.boatVideo
+    ? `<button type="button" class="vid" id="boatVid" aria-label="${esc(t("boat.watch"))}"><img src="${esc(S.boatPoster)}" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-l">${esc(t("boat.watch"))}</span></button>`
+    : ART("boatSide", t("boat.title"));
   list("#incList", t("inc"), (x, i) => `<li><span class="ic">${INC_ICONS[i] || ""}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   $("#showArt").innerHTML = ART("stage", t("show.title"));
   list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
@@ -267,6 +269,13 @@ document.addEventListener("click", e => {
   const k = p.dataset.policy, name = t({ privacy: "lg.privacy", terms: "lg.terms", cancel: "lg.cancel" }[k]);
   openLb(`<div class="policy"><h2>${esc(name)}</h2>${(t("policy")[k] || []).map(x => `<p>${esc(x)}</p>`).join("")}</div>`);
 });
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#boatVid")) return;
+  openLb(`<video class="lb-video" src="${esc(S.boatVideo)}" poster="${esc(S.boatPoster)}" controls autoplay playsinline preload="auto"></video>`);
+  const v = $("#lbBody video"); if (v) v.play().catch(() => {});
+});
+lb.addEventListener("close", () => { const v = $("#lbBody video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } $("#lbBody").innerHTML = ""; });
 
 /* ---------- header, chat, sticky ---------- */
 const burger = $("#burger"), nav = $("#nav");

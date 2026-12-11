@@ -4,6 +4,7 @@
 (() => {
   const C = {
     en: {
+      "boat.watch": "Watch the boat video",
       "pk.sub": "Dinner, the live show and unlimited soft drinks are included. Alcohol and hotel transfer are optional extras.",
       pkPhotos: ["Dinner with a Bosphorus view", "Turkish mezze plate", "Main dishes: chicken, fish or meatballs", "Candlelit window table", "Table for two"],
       "hero.lead": "A full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
@@ -30,6 +31,7 @@
       faq: { 1: { q: "Where do we board?", a: "Usually at Kabataş or Eminönü pier. The exact pier and a map pin come with your WhatsApp confirmation. Please arrive by 20:00." }, 7: { q: "Are drinks included?", a: "Unlimited soft drinks are included. Alcohol is available as a package or from the bar." } }
     },
     tr: {
+      "boat.watch": "Teknemizin videosunu izleyin",
       "pk.sub": "Akşam yemeği, canlı gösteri ve sınırsız meşrubat dahil. Alkol ve otel transferi isteğe bağlı ekstradır.",
       pkPhotos: ["Boğaz manzaralı akşam yemeği", "Türk meze tabağı", "Ana yemekler: tavuk, balık veya köfte", "Mum ışığında cam kenarı masa", "İki kişilik masa"],
       "hero.lead": "Zengin bir Türk sofrası, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
@@ -56,6 +58,7 @@
       faq: { 1: { q: "Nereden biniyoruz?", a: "Genellikle Kabataş veya Eminönü iskelesinden. Kesin iskele ve konum pini WhatsApp onayıyla gelir. Lütfen 20:00'de iskelede olun." }, 7: { q: "İçecekler dahil mi?", a: "Sınırsız meşrubat dahildir. Alkol paket olarak ya da bardan alınabilir." } }
     },
     de: {
+      "boat.watch": "Video vom Boot ansehen",
       "pk.sub": "Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.",
       pkPhotos: ["Abendessen mit Bosporus-Blick", "Türkischer Meze-Teller", "Hauptgerichte: Hähnchen, Fisch oder Köfte", "Fenstertisch bei Kerzenlicht", "Tisch für zwei"],
       "hero.lead": "Ein türkisches Abendessen, Volkstanz und Bauchtanz auf der Bühne, und die Paläste und Brücken zweier Kontinente direkt vor Ihrem Tisch.",
@@ -82,6 +85,7 @@
       faq: { 1: { q: "Wo steigen wir ein?", a: "Meist am Anleger Kabataş oder Eminönü. Genauer Anleger und Kartenpunkt kommen mit der WhatsApp-Bestätigung. Bitte bis 20:00 da sein." }, 7: { q: "Sind Getränke inklusive?", a: "Softdrinks unbegrenzt. Alkohol als Paket oder an der Bar." } }
     },
     ru: {
+      "boat.watch": "Смотреть видео о корабле",
       "pk.sub": "Ужин, живое шоу и безлимитные безалкогольные напитки включены. Алкоголь и трансфер оплачиваются отдельно по желанию.",
       pkPhotos: ["Ужин с видом на Босфор", "Турецкое ассорти мезе", "Основные блюда: курица, рыба или кёфте", "Столик у окна при свечах", "Столик на двоих"],
       "hero.lead": "Турецкий ужин, народные танцы и танец живота на сцене, а мимо вашего столика проплывают дворцы и мосты двух континентов.",
@@ -108,6 +112,7 @@
       faq: { 1: { q: "Где посадка?", a: "Обычно на причале Кабаташ или Эминёню. Точный причал и метку на карте пришлём с подтверждением в WhatsApp. Приходите к 20:00." }, 7: { q: "Напитки включены?", a: "Безлимитные безалкогольные напитки включены. Алкоголь пакетом или в баре." } }
     },
     es: {
+      "boat.watch": "Ver el vídeo del barco",
       "pk.sub": "La cena, el espectáculo y los refrescos ilimitados están incluidos. El alcohol y el traslado son extras opcionales.",
       pkPhotos: ["Cena con vistas al Bósforo", "Plato de meze turco", "Platos principales: pollo, pescado o albóndigas", "Mesa junto a la ventana con velas", "Mesa para dos"],
       "hero.lead": "Una cena turca completa, danzas folclóricas y danza del vientre en el escenario, y los palacios y puentes de dos continentes pasando junto a tu mesa.",
@@ -134,6 +139,7 @@
       faq: { 1: { q: "¿Dónde embarcamos?", a: "Normalmente en el muelle de Kabataş o Eminönü. El muelle exacto y la ubicación llegan con tu confirmación de WhatsApp. Llega antes de las 20:00." }, 7: { q: "¿Las bebidas están incluidas?", a: "Refrescos ilimitados incluidos. El alcohol va en paquete o en el bar." } }
     },
     ar: {
+      "boat.watch": "شاهد فيديو القارب",
       "pk.sub": "العشاء والعرض الحي والمشروبات الغازية بلا حدود مشمولة. الكحول والنقل من الفندق إضافات اختيارية.",
       pkPhotos: ["عشاء بإطلالة على البوسفور", "طبق مزة تركية", "الأطباق الرئيسية: دجاج أو سمك أو كفتة", "طاولة بجانب النافذة على ضوء الشموع", "طاولة لشخصين"],
       "hero.lead": "عشاء تركي كامل، رقصات شعبية ورقص شرقي على المسرح، وقصور وجسور قارتين تمر أمام طاولتك.",
