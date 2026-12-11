@@ -50,6 +50,9 @@ window.SITE = {
   boatPoster: "img/boat-poster.jpg",
 
   /* Real photos in img/photos/ (NAME.jpg and a small NAME-sm.jpg). Remove a line to fall back to the drawing. */
+  /* Show slideshow (img/photos/NAME.jpg + NAME-sm.jpg). Empty list = illustration. */
+  showPhotos: ["show-dervish", "show-folk", "show-troupe", "show-couple"],
+
   photos: {
     "bosphorus-table": "bosphorus-table",
     "mezze": "mezze",

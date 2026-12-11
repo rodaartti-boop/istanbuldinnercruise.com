@@ -4,6 +4,7 @@
 (() => {
   const C = {
     en: {
+      showPhotos: ["Whirling dervish", "Anatolian folk dance", "Folk dance troupe", "Dance show"],
       "hero.video": "Watch video",
       trust: [{ b: "Halal kitchen", s: "Vegetarian on request" }, { b: "Family friendly", s: "Babies 0–3 years free" }, { b: "Pay on board", s: "Cash or card · no deposit" }, { b: "Free cancellation", s: "Up to 24 h before" }, { b: "Fast replies", s: "WhatsApp · 6 languages" }],
       trustLicense: { b: "Licensed operator", s: "TÜRSAB {no}" },
@@ -36,6 +37,7 @@
       faq: { 1: { q: "Where do we board?", a: "Usually at Kabataş or Eminönü pier. The exact pier and a map pin come with your WhatsApp confirmation. Please arrive by 20:00." }, 7: { q: "Are drinks included?", a: "Unlimited soft drinks are included. Alcohol is available as a package or from the bar." } }
     },
     tr: {
+      showPhotos: ["Semazen gösterisi", "Anadolu halk dansı", "Halk dansları ekibi", "Dans gösterisi"],
       "hero.video": "Videoyu izle",
       trust: [{ b: "Helal mutfak", s: "İsteğe göre vejetaryen" }, { b: "Aileye uygun", s: "0–3 yaş bebekler ücretsiz" }, { b: "Teknede ödeyin", s: "Nakit veya kart · kapora yok" }, { b: "Ücretsiz iptal", s: "24 saat öncesine kadar" }, { b: "Hızlı yanıt", s: "WhatsApp · 6 dil" }],
       trustLicense: { b: "Lisanslı operatör", s: "TÜRSAB {no}" },
@@ -68,6 +70,7 @@
       faq: { 1: { q: "Nereden biniyoruz?", a: "Genellikle Kabataş veya Eminönü iskelesinden. Kesin iskele ve konum pini WhatsApp onayıyla gelir. Lütfen 20:00'de iskelede olun." }, 7: { q: "İçecekler dahil mi?", a: "Sınırsız meşrubat dahildir. Alkol paket olarak ya da bardan alınabilir." } }
     },
     de: {
+      showPhotos: ["Tanzender Derwisch", "Anatolischer Volkstanz", "Volkstanzgruppe", "Tanzshow"],
       "hero.video": "Video ansehen",
       trust: [{ b: "Halal-Küche", s: "Vegetarisch auf Wunsch" }, { b: "Familienfreundlich", s: "Babys 0–3 Jahre gratis" }, { b: "Zahlung an Bord", s: "Bar oder Karte · keine Anzahlung" }, { b: "Kostenlos stornieren", s: "Bis 24 h vorher" }, { b: "Schnelle Antwort", s: "WhatsApp · 6 Sprachen" }],
       trustLicense: { b: "Lizenzierter Anbieter", s: "TÜRSAB {no}" },
@@ -100,6 +103,7 @@
       faq: { 1: { q: "Wo steigen wir ein?", a: "Meist am Anleger Kabataş oder Eminönü. Genauer Anleger und Kartenpunkt kommen mit der WhatsApp-Bestätigung. Bitte bis 20:00 da sein." }, 7: { q: "Sind Getränke inklusive?", a: "Softdrinks unbegrenzt. Alkohol als Paket oder an der Bar." } }
     },
     ru: {
+      showPhotos: ["Кружащийся дервиш", "Анатолийский народный танец", "Ансамбль народного танца", "Танцевальное шоу"],
       "hero.video": "Смотреть видео",
       trust: [{ b: "Халяльная кухня", s: "Вегетарианское по запросу" }, { b: "Для всей семьи", s: "Дети 0–3 лет бесплатно" }, { b: "Оплата на борту", s: "Наличные или карта · без депозита" }, { b: "Бесплатная отмена", s: "За 24 ч" }, { b: "Быстрый ответ", s: "WhatsApp · 6 языков" }],
       trustLicense: { b: "Лицензированный оператор", s: "TÜRSAB {no}" },
@@ -132,6 +136,7 @@
       faq: { 1: { q: "Где посадка?", a: "Обычно на причале Кабаташ или Эминёню. Точный причал и метку на карте пришлём с подтверждением в WhatsApp. Приходите к 20:00." }, 7: { q: "Напитки включены?", a: "Безлимитные безалкогольные напитки включены. Алкоголь пакетом или в баре." } }
     },
     es: {
+      showPhotos: ["Derviche giróvago", "Danza folclórica de Anatolia", "Grupo de danza folclórica", "Espectáculo de baile"],
       "hero.video": "Ver vídeo",
       trust: [{ b: "Cocina halal", s: "Vegetariano a petición" }, { b: "Para familias", s: "Bebés de 0–3 años gratis" }, { b: "Pago a bordo", s: "Efectivo o tarjeta · sin depósito" }, { b: "Cancelación gratis", s: "Hasta 24 h antes" }, { b: "Respuesta rápida", s: "WhatsApp · 6 idiomas" }],
       trustLicense: { b: "Operador con licencia", s: "TÜRSAB {no}" },
@@ -164,6 +169,7 @@
       faq: { 1: { q: "¿Dónde embarcamos?", a: "Normalmente en el muelle de Kabataş o Eminönü. El muelle exacto y la ubicación llegan con tu confirmación de WhatsApp. Llega antes de las 20:00." }, 7: { q: "¿Las bebidas están incluidas?", a: "Refrescos ilimitados incluidos. El alcohol va en paquete o en el bar." } }
     },
     ar: {
+      showPhotos: ["الدراويش المولوية", "رقص شعبي أناضولي", "فرقة الرقص الشعبي", "عرض راقص"],
       "hero.video": "شاهد الفيديو",
       trust: [{ b: "مطبخ حلال", s: "نباتي عند الطلب" }, { b: "مناسب للعائلات", s: "الأطفال 0–3 سنوات مجاناً" }, { b: "الدفع على القارب", s: "نقداً أو بطاقة · بدون عربون" }, { b: "إلغاء مجاني", s: "حتى 24 ساعة" }, { b: "رد سريع", s: "واتساب · 6 لغات" }],
       trustLicense: { b: "مشغل مرخّص", s: "TÜRSAB {no}" },
@@ -212,7 +218,7 @@
   const fixEn = () => {
     TITLE_KEYS.forEach(k => { if (typeof EN[k] === "string") EN[k] = tc(EN[k]); });
     const arr = (k, f) => { if (Array.isArray(EN[k])) EN[k] = EN[k].map(f); };
-    ["pkFeat", "pkPhotos", "gallery", "steps"].forEach(k => arr(k, tc));
+    ["pkFeat", "pkPhotos", "showPhotos", "gallery", "steps"].forEach(k => arr(k, tc));
     arr("menu", x => ({ n: tc(x.n), d: tc(x.d) }));
     ["heroInfo", "trust"].forEach(k => arr(k, x => ({ ...x, b: tc(x.b) })));
     ["timeline", "how", "inc", "acts", "why"].forEach(k => arr(k, x => ({ ...x, h: tc(x.h) })));

@@ -1,5 +1,6 @@
 {
 const S = window.SITE, P = S.prices, N = S.nye, D = window.I18N, EN = D.en;
+let slIdx = 0, slTimer = null, slSeen = false;   // show slideshow state
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -60,7 +61,13 @@ function renderAll() {
     ? `<button type="button" class="vid" id="boatVid" aria-label="${esc(t("boat.watch"))}"><img src="${esc(S.boatPoster)}" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-l">${esc(t("boat.watch"))}</span></button>`
     : ART("boatSide", t("boat.title"));
   list("#incList", t("inc"), (x, i) => `<li><span class="ic">${INC_ICONS[i] || ""}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
-  $("#showArt").innerHTML = ART("stage", t("show.title"));
+  const SP = S.showPhotos || [];
+  $("#showArt").innerHTML = SP.length
+    ? `<div class="slides" id="slides">${SP.map((n, i) => `<figure class="sl${i ? "" : " on"}"><img src="img/photos/${n}-sm.jpg" srcset="img/photos/${n}-sm.jpg 560w, img/photos/${n}.jpg 1080w" sizes="(max-width:900px) 92vw, 560px" alt="${esc(t("showPhotos")[i] || "")}" loading="lazy" decoding="async"><figcaption>${esc(t("showPhotos")[i] || "")}</figcaption></figure>`).join("")}
+      <button type="button" class="sl-nav prev" aria-label="‹">‹</button><button type="button" class="sl-nav next" aria-label="›">›</button>
+      <div class="sl-dots">${SP.map((_, i) => `<button type="button" aria-label="${i + 1}"${i ? "" : ' class="on"'}></button>`).join("")}</div></div>`
+    : ART("stage", t("show.title"));
+  initSlides();
   list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#gal", t("gallery"), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 ? " wide" : ""}" data-g="${i}">${pic(GAL_PH[i], GAL[i], c, i !== 0)}<span class="cap"><b>${esc(c)}</b>${S.demo && !PH[GAL_PH[i]] ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
   renderReviews();
@@ -332,4 +339,24 @@ const saved = store.get("idc-lang");
 setLang(GEO.initial(saved), true);
 if (!saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
 onScroll();
+
+/* show slideshow: fades every 5 s while visible, pauses on hover */
+function initSlides() {
+  clearInterval(slTimer); slTimer = null;
+  const box = $("#slides"); if (!box) return;
+  const figs = [...box.querySelectorAll(".sl")], dots = [...box.querySelectorAll(".sl-dots button")];
+  const go = i => { slIdx = (i + figs.length) % figs.length; figs.forEach((f, k) => f.classList.toggle("on", k === slIdx)); dots.forEach((d, k) => d.classList.toggle("on", k === slIdx)); };
+  go(slIdx);
+  const stop = () => { clearInterval(slTimer); slTimer = null; };
+  const start = () => { stop(); if (slSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches) slTimer = setInterval(() => go(slIdx + 1), 5000); };
+  box.querySelector(".prev").onclick = () => { go(slIdx - 1); start(); };
+  box.querySelector(".next").onclick = () => { go(slIdx + 1); start(); };
+  dots.forEach((d, k) => d.onclick = () => { go(k); start(); });
+  box.onmouseenter = stop; box.onmouseleave = start;
+  let x0 = null;
+  box.ontouchstart = e => { x0 = e.touches[0].clientX; };
+  box.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(slIdx + (dx < 0 ? 1 : -1) * (document.dir === "rtl" ? -1 : 1)); start(); } x0 = null; };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { slSeen = e.isIntersecting; slSeen ? start() : stop(); }), { threshold: .3 }).observe(box);
+  else { slSeen = true; start(); }
+}
 }
