@@ -95,7 +95,7 @@ const INC_ICONS = [
   '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>'
 ];
 const GAL = ["boat", "dining", "window", "meze", "main", "dining", "dervish", "folk", "belly", "bridge", "tower", "deck"];
-const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "", "", "", "", "", "", ""];
+const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "dining-room", "dervish", "folk-dance", "belly-dance", "bridge-night", "maidens-tower", "top-deck"];
 
 /* ---------- photos ---------- */
 const PH = S.photos || {};

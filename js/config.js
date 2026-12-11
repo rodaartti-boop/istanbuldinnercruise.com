@@ -58,7 +58,14 @@ window.SITE = {
     "mezze": "mezze",
     "main-dishes": "main-dishes",
     "window-table": "window-table",
-    "table-for-two": "table-for-two"
+    "table-for-two": "table-for-two",
+    "dining-room": "dining-room",
+    "dervish": "dervish",
+    "folk-dance": "folk-dance",
+    "belly-dance": "belly-dance",
+    "bridge-night": "bridge-night",
+    "maidens-tower": "maidens-tower",
+    "top-deck": "top-deck"
   },
 
   /* Trust bar. Fill these only with your own real numbers; while empty, other items are shown. */
