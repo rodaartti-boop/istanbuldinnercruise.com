@@ -520,3 +520,14 @@ button{font:inherit;color:inherit}
 .sl-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgb(255 255 255 / .5);cursor:pointer;transition:width .3s,background .3s}
 .sl-dots button.on{width:22px;background:#fff}
 @media (hover:none){.sl-nav{opacity:1;width:34px;height:34px;margin-top:-17px;font-size:20px}}
+
+/* show: more compact */
+#show{padding-block:clamp(36px,4vw,56px)}
+#show .eyebrow{font-size:13.5px;margin-bottom:6px}
+#show .h{font-size:clamp(26px,3vw,36px)}
+#show .h+.sub{margin-top:10px;font-size:15.5px}
+#show .acts{margin-top:clamp(14px,1.6vw,20px);gap:0}
+#show .acts li{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding:9px 0}
+#show .acts li::before{width:32px;height:32px;font-size:15px}
+#show .acts h3{font-size:17px}
+#show .acts p{font-size:13.5px}
