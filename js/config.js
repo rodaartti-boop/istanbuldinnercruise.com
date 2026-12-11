@@ -58,6 +58,10 @@ window.SITE = {
     "table-for-two": "table-for-two"
   },
 
+  /* Trust bar. Fill these only with your own real numbers; while empty, other items are shown. */
+  license: "",                        // TODO: TÜRSAB licence no., e.g. "A-12345"
+  guests: "", since: "",              // TODO: e.g. guests: "10,000", since: "2015"
+
   boat: { length: "38 m", capacity: "250", decks: "2" },  // TODO: real boat specs
 
   /* Real reviews only. Each: { name, country, stars (1-5), date "2026-11", text }.
