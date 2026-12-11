@@ -549,3 +549,24 @@ button{font:inherit;color:inherit}
 .rv-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--night);font-size:24px;line-height:1;cursor:pointer;transition:background .2s}
 .rv-nav button:hover{background:var(--paper2)}
 [dir=rtl] .rv-nav button{transform:scaleX(-1)}
+
+/* remaining sections: same proportions as the compacted ones */
+#cruise,#gallery,#why,#nye,#faq,#contact{padding-block:clamp(36px,4vw,56px)}
+:is(#cruise,#gallery,#why,#nye,#faq,#contact) .eyebrow{font-size:13.5px;margin-bottom:6px}
+:is(#cruise,#gallery,#why,#nye,#faq,#contact) .h{font-size:clamp(26px,3vw,36px)}
+:is(#cruise,#gallery,#why,#nye,#faq,#contact) .h+.sub{margin-top:10px;font-size:15.5px}
+#cruise .pkg,#gallery .grid-gal,#why .why,#faq .faq{margin-top:clamp(18px,2vw,26px)}
+#cruise .pkg-card{gap:14px}
+#cruise .pkg-card h3{font-size:clamp(22px,2vw,26px)}
+#why .why{gap:14px}
+#why .why article{padding:20px 22px}
+#why .why h3{font-size:20px;margin-bottom:10px}
+#why .why li{font-size:14.5px}
+#nye .tiers{margin:clamp(18px,2vw,26px) 0 14px;gap:14px}
+#nye .tier{padding:20px 22px;gap:10px}
+#nye .tier h3{font-size:21px}
+#nye .tier li{font-size:14.5px}
+#faq .faq{gap:8px}
+#faq .faq summary{padding:14px 18px;font-size:15.5px}
+#faq .faq details p{padding:0 18px 16px;font-size:14.5px}
+#contact .light{margin:10px auto clamp(18px,2vw,26px)}
