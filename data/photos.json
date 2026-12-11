@@ -1,0 +1,228 @@
+{
+  "package": [
+    {
+      "image": "img/photos/bosphorus-table.jpg",
+      "caption": {
+        "tr": "Boğaz manzaralı akşam yemeği",
+        "en": "Dinner with a Bosphorus View",
+        "de": "Abendessen mit Bosporus-Blick",
+        "ru": "Ужин с видом на Босфор",
+        "es": "Cena con vistas al Bósforo",
+        "ar": "عشاء بإطلالة على البوسفور"
+      }
+    },
+    {
+      "image": "img/photos/mezze.jpg",
+      "caption": {
+        "tr": "Türk meze tabağı",
+        "en": "Turkish Mezze Plate",
+        "de": "Türkischer Meze-Teller",
+        "ru": "Турецкое ассорти мезе",
+        "es": "Plato de meze turco",
+        "ar": "طبق مزة تركية"
+      }
+    },
+    {
+      "image": "img/photos/main-dishes.jpg",
+      "caption": {
+        "tr": "Ana yemekler: tavuk, balık veya köfte",
+        "en": "Main Dishes: Chicken, Fish or Meatballs",
+        "de": "Hauptgerichte: Hähnchen, Fisch oder Köfte",
+        "ru": "Основные блюда: курица, рыба или кёфте",
+        "es": "Platos principales: pollo, pescado o albóndigas",
+        "ar": "الأطباق الرئيسية: دجاج أو سمك أو كفتة"
+      }
+    },
+    {
+      "image": "img/photos/window-table.jpg",
+      "caption": {
+        "tr": "Mum ışığında cam kenarı masa",
+        "en": "Candlelit Window Table",
+        "de": "Fenstertisch bei Kerzenlicht",
+        "ru": "Столик у окна при свечах",
+        "es": "Mesa junto a la ventana con velas",
+        "ar": "طاولة بجانب النافذة على ضوء الشموع"
+      }
+    },
+    {
+      "image": "img/photos/table-for-two.jpg",
+      "caption": {
+        "tr": "İki kişilik masa",
+        "en": "Table for Two",
+        "de": "Tisch für zwei",
+        "ru": "Столик на двоих",
+        "es": "Mesa para dos",
+        "ar": "طاولة لشخصين"
+      }
+    }
+  ],
+  "show": [
+    {
+      "image": "img/photos/show-dervish.jpg",
+      "caption": {
+        "tr": "Semazen gösterisi",
+        "en": "Whirling Dervish",
+        "de": "Tanzender Derwisch",
+        "ru": "Кружащийся дервиш",
+        "es": "Derviche giróvago",
+        "ar": "الدراويش المولوية"
+      }
+    },
+    {
+      "image": "img/photos/show-folk.jpg",
+      "caption": {
+        "tr": "Anadolu halk dansı",
+        "en": "Anatolian Folk Dance",
+        "de": "Anatolischer Volkstanz",
+        "ru": "Анатолийский народный танец",
+        "es": "Danza folclórica de Anatolia",
+        "ar": "رقص شعبي أناضولي"
+      }
+    },
+    {
+      "image": "img/photos/show-troupe.jpg",
+      "caption": {
+        "tr": "Geleneksel kostümlü dansçı",
+        "en": "Dancer in Traditional Costume",
+        "de": "Tänzerin in traditioneller Tracht",
+        "ru": "Танцовщица в традиционном костюме",
+        "es": "Bailarina con traje tradicional",
+        "ar": "راقصة بزي تقليدي"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "image": "img/photos/bosphorus-table.jpg",
+      "size": "big",
+      "caption": {
+        "tr": "Boğaz manzaralı akşam yemeği",
+        "en": "Dinner with a Bosphorus View",
+        "de": "Abendessen mit Bosporus-Blick",
+        "ru": "Ужин с видом на Босфор",
+        "es": "Cena con vistas al Bósforo",
+        "ar": "عشاء بإطلالة على البوسفور"
+      }
+    },
+    {
+      "image": "img/photos/table-for-two.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "İki kişilik masa",
+        "en": "Table for Two",
+        "de": "Tisch für zwei",
+        "ru": "Столик на двоих",
+        "es": "Mesa para dos",
+        "ar": "طاولة لشخصين"
+      }
+    },
+    {
+      "image": "img/photos/window-table.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Mum ışığında cam kenarı",
+        "en": "Candlelit Window Table",
+        "de": "Fenstertisch bei Kerzenlicht",
+        "ru": "Столик у окна при свечах",
+        "es": "Mesa con velas junto a la ventana",
+        "ar": "طاولة على ضوء الشموع"
+      }
+    },
+    {
+      "image": "img/photos/mezze.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Mezeler",
+        "en": "Mezze",
+        "de": "Meze",
+        "ru": "Мезе",
+        "es": "Meze",
+        "ar": "المزة"
+      }
+    },
+    {
+      "image": "img/photos/main-dishes.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Ana yemekler",
+        "en": "Main Dishes",
+        "de": "Hauptgerichte",
+        "ru": "Основные блюда",
+        "es": "Platos principales",
+        "ar": "الأطباق الرئيسية"
+      }
+    },
+    {
+      "image": "img/photos/dining-room.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Yemek salonu",
+        "en": "Dining Room",
+        "de": "Speisesaal",
+        "ru": "Зал ресторана",
+        "es": "Comedor",
+        "ar": "صالة الطعام"
+      }
+    },
+    {
+      "image": "img/photos/dervish.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Semazen",
+        "en": "Whirling Dervish",
+        "de": "Derwisch",
+        "ru": "Дервиш",
+        "es": "Derviche",
+        "ar": "المولوية"
+      }
+    },
+    {
+      "image": "img/photos/folk-dance.jpg",
+      "size": "wide",
+      "caption": {
+        "tr": "Halk dansları",
+        "en": "Folk Dance",
+        "de": "Volkstanz",
+        "ru": "Народный танец",
+        "es": "Danza folclórica",
+        "ar": "الرقص الشعبي"
+      }
+    },
+    {
+      "image": "img/photos/belly-dance.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Oryantal",
+        "en": "Belly Dance",
+        "de": "Bauchtanz",
+        "ru": "Танец живота",
+        "es": "Danza del vientre",
+        "ar": "الرقص الشرقي"
+      }
+    },
+    {
+      "image": "img/photos/bridge-night.jpg",
+      "size": "normal",
+      "caption": {
+        "tr": "Gece köprü",
+        "en": "The Bridge at Night",
+        "de": "Die Brücke bei Nacht",
+        "ru": "Мост ночью",
+        "es": "El puente de noche",
+        "ar": "الجسر ليلاً"
+      }
+    },
+    {
+      "image": "img/photos/maidens-tower.jpg",
+      "size": "wide",
+      "caption": {
+        "tr": "Kız Kulesi",
+        "en": "Maiden's Tower",
+        "de": "Leanderturm",
+        "ru": "Девичья башня",
+        "es": "Torre de la Doncella",
+        "ar": "برج الفتاة"
+      }
+    }
+  ]
+}

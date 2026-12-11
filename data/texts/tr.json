@@ -1,0 +1,175 @@
+{
+  "heroLead": "Zengin bir Türk sofrası, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
+  "heroInfo": [
+    {
+      "b": "21:00 – 23:45",
+      "s": "Biniş 20:00'den itibaren"
+    },
+    {
+      "b": "Teknede ödeme",
+      "s": "Kart veya nakit, kapora yok"
+    },
+    {
+      "b": "Ücretsiz iptal",
+      "s": "24 saat öncesine kadar"
+    }
+  ],
+  "trust": [
+    {
+      "b": "Türk mutfağı",
+      "s": "İsteğe göre vejetaryen"
+    },
+    {
+      "b": "Aileye uygun",
+      "s": "0–3 yaş bebekler ücretsiz"
+    },
+    {
+      "b": "Teknede ödeyin",
+      "s": "Nakit veya kart · kapora yok"
+    },
+    {
+      "b": "Ücretsiz iptal",
+      "s": "24 saat öncesine kadar"
+    },
+    {
+      "b": "Hızlı yanıt",
+      "s": "WhatsApp · Her dilde"
+    }
+  ],
+  "pkWhen": "≈3 saat · her gün 21:00",
+  "pkSub": "Akşam yemeği, canlı gösteri ve sınırsız meşrubat dahil. Alkol ve otel transferi isteğe bağlı ekstradır.",
+  "pkFeat": [
+    "Akşam yemeği menüsü",
+    "Canlı gösteri ve DJ",
+    "Sınırsız meşrubat"
+  ],
+  "menu": [
+    {
+      "n": "Başlangıç",
+      "d": "Türk meze tabağı"
+    },
+    {
+      "n": "Ara sıcaklar",
+      "d": "günün özel lezzeti"
+    },
+    {
+      "n": "Ana yemekler",
+      "d": "ızgara tavuk göğsü, ızgara mevsim balığı fileto veya ızgara köfte; sebze ve pilav ile"
+    },
+    {
+      "n": "Salata",
+      "d": "bahçemizden salata"
+    },
+    {
+      "n": "Meyve",
+      "d": "mevsim meyveleri"
+    },
+    {
+      "n": "İçecekler",
+      "d": "sınırsız meşrubat"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "19:15",
+      "h": "Otelden alış",
+      "d": "Transferli misafirler için merkezi semtlerden."
+    },
+    {
+      "t": "20:00",
+      "h": "Biniş",
+      "d": "Kabataş veya Eminönü iskelesinde. WhatsApp onayınızı gösterin, masanıza geçin; mezeler hazır."
+    },
+    {
+      "t": "21:00",
+      "h": "Kalkış ve yemek",
+      "d": "Dolmabahçe Sarayı önünden geçiyoruz. Işıklı Boğaziçi Köprüsü göründüğünde ana yemek gelir."
+    },
+    {
+      "t": "22:00",
+      "h": "Canlı gösteri",
+      "d": "Semazen, Anadolu halk dansları ve oryantal, ardından DJ."
+    },
+    {
+      "t": "23:45",
+      "h": "İskeleye dönüş",
+      "d": "23:45 ile 00:00 arasında aynı iskeleye dönüyoruz. Transferli misafirler otellerine bırakılır."
+    }
+  ],
+  "inc": [
+    {
+      "h": "Akşam yemeği menüsü",
+      "d": "Meze tabağı, ara sıcak, ana yemek, bahçe salatası ve mevsim meyveleri."
+    },
+    {
+      "h": "Canlı Türk gecesi",
+      "d": "Halk dansları, semazen ve oryantal."
+    },
+    {
+      "h": "Sınırsız meşrubat",
+      "d": "Akşam boyunca su, meyve suyu ve meşrubat."
+    },
+    {
+      "h": "Üç saatlik rota",
+      "d": "Tarihi yarımadadan Rumeli Hisarı'na ve geri."
+    },
+    {
+      "h": "DJ ve dans pisti",
+      "d": "Gösteriden sonra pist sizin."
+    },
+    {
+      "h": "Güler yüzlü ekip",
+      "d": "İngilizce, İspanyolca, Rusça, Almanca ve Arapça konuşan ev sahipleri."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Önceden ödeme yapıyor muyum?",
+      "a": "Hayır. WhatsApp veya Telegram'dan rezervasyon yaparsınız, teknede nakit (euro, dolar, TL) ya da kartla ödersiniz."
+    },
+    {
+      "q": "Nereden biniyoruz?",
+      "a": "Genellikle Kabataş veya Eminönü iskelesinden. Kesin iskele ve konum pini WhatsApp onayıyla gelir. Lütfen 20:00'de iskelede olun."
+    },
+    {
+      "q": "İptal veya tarih değişikliği yapabilir miyim?",
+      "a": "Evet, kalkıştan 24 saat öncesine kadar ücretsiz. Mesaj atmanız yeterli."
+    },
+    {
+      "q": "Otelden alış var mı?",
+      "a": "Evet, Sultanahmet, Sirkeci, Taksim ve Beşiktaş gibi merkezi semtlerden. Aynı gün transfer 17:00'ye kadar ayarlanır."
+    },
+    {
+      "q": "Bu akşam için rezervasyon yapabilir miyim?",
+      "a": "Evet, 19:00'a kadar. Sonrasında WhatsApp'tan yazın, yer durumuna bakalım."
+    },
+    {
+      "q": "Çocuklar için uygun mu?",
+      "a": "Evet. 0–3 yaş ücretsiz, 4–11 yaş indirimli. Çocuk menüsü vardır."
+    },
+    {
+      "q": "Yemekler helal mi? Vejetaryen var mı?",
+      "a": "Tüm etler helaldir. Rezervasyonda belirtirseniz vejetaryen, vegan ve glütensiz menü hazırlanır."
+    },
+    {
+      "q": "İçecekler dahil mi?",
+      "a": "Sınırsız meşrubat dahildir. Alkol paket olarak ya da bardan alınabilir."
+    },
+    {
+      "q": "Kıyafet kuralı var mı?",
+      "a": "Şık ve rahat. Akşamları deniz serin olabilir, ince bir ceket getirin."
+    },
+    {
+      "q": "Hava kötü olursa?",
+      "a": "Yemek salonu kapalı ve ısıtmalıdır. Liman otoritesi seferleri durdurursa rezervasyonu taşır ya da ücretsiz iptal ederiz."
+    },
+    {
+      "q": "Doğum günü veya evlilik teklifi için yardım eder misiniz?",
+      "a": "Evet. Rezervasyon notuna yazın: pasta, cam kenarı masa ve anons hazırlarız."
+    },
+    {
+      "q": "Tekne engelli misafirler için uygun mu?",
+      "a": "Yemek salonu ana kattadır. Önceden haber verin, ekibimiz binişte yardımcı olur."
+    }
+  ]
+}

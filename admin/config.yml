@@ -1,0 +1,225 @@
+# Admin panel (Sveltia CMS). Open /admin on the live site, sign in with GitHub.
+# Every "Save" writes a commit to the repository; the host then republishes the site in ~1 minute.
+backend:
+  name: github
+  repo: rodaartti-boop/istanbuldinnercruise.com
+  commit_messages:
+    update: "Panel: {{collection}} güncellendi"
+    uploadMedia: "Panel: fotoğraf yüklendi ({{path}})"
+    deleteMedia: "Panel: fotoğraf silindi ({{path}})"
+
+media_folder: img/uploads
+public_folder: /img/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image:      # phone photos are shrunk and converted on upload
+          format: webp
+          quality: 82
+          width: 1800
+          height: 1800
+
+site_url: https://istanbuldinnercruise.com
+display_url: https://istanbuldinnercruise.com
+
+x-caption: &caption
+  name: caption
+  label: Açıklama (her dilde)
+  widget: object
+  collapsed: true
+  summary: "{{fields.tr}}"
+  fields:
+    - { name: tr, label: Türkçe, widget: string, required: false }
+    - { name: en, label: English, widget: string, required: false }
+    - { name: de, label: Deutsch, widget: string, required: false }
+    - { name: ru, label: Русский, widget: string, required: false }
+    - { name: es, label: Español, widget: string, required: false }
+    - { name: ar, label: العربية, widget: string, required: false }
+
+x-text-fields: &textFields
+  - { name: heroLead, label: Üst bölüm açıklaması, widget: text }
+  - name: heroInfo
+    label: Üst bölüm bilgi satırları
+    widget: list
+    summary: "{{fields.b}} · {{fields.s}}"
+    fields:
+      - { name: b, label: Kalın yazı, widget: string }
+      - { name: s, label: Alt yazı, widget: string }
+  - name: trust
+    label: Güven şeridi (5 kutu)
+    hint: "Lisans no veya misafir sayısı Ayarlar'da doluysa 1. ve 2. kutu otomatik onlarla değişir."
+    widget: list
+    max: 5
+    summary: "{{fields.b}}"
+    fields:
+      - { name: b, label: Başlık, widget: string }
+      - { name: s, label: Alt yazı, widget: string }
+  - { name: pkWhen, label: Tur süresi / saati (paket kartında), widget: string }
+  - { name: pkSub, label: Paket açıklaması, widget: text }
+  - { name: pkFeat, label: Paket öne çıkanlar, widget: list, field: { name: item, label: Madde, widget: string } }
+  - name: menu
+    label: Menü
+    widget: list
+    summary: "{{fields.n}}"
+    fields:
+      - { name: n, label: Yemek adı, widget: string }
+      - { name: d, label: Açıklama, widget: string }
+  - name: timeline
+    label: Akşam programı (saat saat)
+    widget: list
+    summary: "{{fields.t}} {{fields.h}}"
+    fields:
+      - { name: t, label: Saat, widget: string }
+      - { name: h, label: Başlık, widget: string }
+      - { name: d, label: Açıklama, widget: text }
+  - name: inc
+    label: Fiyata dahil olanlar (en fazla 6)
+    widget: list
+    max: 6
+    summary: "{{fields.h}}"
+    fields:
+      - { name: h, label: Başlık, widget: string }
+      - { name: d, label: Açıklama, widget: text }
+  - name: faq
+    label: Sık sorulan sorular
+    widget: list
+    summary: "{{fields.q}}"
+    fields:
+      - { name: q, label: Soru, widget: string }
+      - { name: a, label: Cevap, widget: text }
+
+collections:
+  - name: settings
+    label: Fiyatlar ve ayarlar
+    icon: payments
+    files:
+      - name: settings
+        label: Fiyatlar, iletişim ve ayarlar
+        file: data/settings.json
+        format: json
+        fields:
+          - name: prices
+            label: Gece turu fiyatları (EUR)
+            widget: object
+            fields:
+              - { name: adult, label: Yetişkin (kişi başı), widget: number, value_type: float, min: 0 }
+              - { name: child, label: Çocuk (kişi başı), widget: number, value_type: float, min: 0 }
+              - { name: baby, label: Bebek 0–3 yaş (kişi başı), widget: number, value_type: float, min: 0 }
+              - { name: drinks, label: Alkol paketi (yetişkin başı), widget: number, value_type: float, min: 0 }
+              - { name: transfer, label: Otel transferi (kişi başı), widget: number, value_type: float, min: 0 }
+              - { name: window, label: Cam kenarı masa (rezervasyon başı), widget: number, value_type: float, min: 0 }
+              - { name: vip, label: VIP masa (rezervasyon başı), widget: number, value_type: float, min: 0 }
+              - { name: cake, label: Kutlama pastası (rezervasyon başı), widget: number, value_type: float, min: 0 }
+          - name: nye
+            label: Yılbaşı galası (EUR, kişi başı)
+            widget: object
+            fields:
+              - { name: date, label: Tarih, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: std, label: Standart masa, widget: number, value_type: float, min: 0 }
+              - { name: win, label: Cam kenarı masa, widget: number, value_type: float, min: 0 }
+              - { name: vip, label: VIP masa, widget: number, value_type: float, min: 0 }
+              - { name: child, label: Çocuk, widget: number, value_type: float, min: 0 }
+          - name: rates
+            label: Döviz kurları (1 EUR = ?)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: USD, label: "USD ($)", widget: number, value_type: float, min: 0 }
+              - { name: GBP, label: "GBP (£)", widget: number, value_type: float, min: 0 }
+              - { name: TRY, label: "TRY (₺)", widget: number, value_type: float, min: 0 }
+          - { name: whatsapp, label: "WhatsApp numarası (sadece rakam, ülke koduyla)", widget: string, pattern: ['^[0-9]{8,15}$', "Sadece rakam, ör. 905414885188"] }
+          - { name: telegram, label: Telegram kullanıcı adı (@ olmadan), widget: string, required: false }
+          - { name: phone, label: Telefon (görünen hali), widget: string }
+          - { name: instagram, label: Instagram kullanıcı adı (@ olmadan), widget: string, required: false }
+          - { name: email, label: E-posta, widget: string }
+          - { name: address, label: Adres / iskele, widget: string }
+          - { name: sameDayCutoff, label: Aynı gün rezervasyon kapanış saati, widget: number, value_type: int, min: 0, max: 23 }
+          - { name: transferCutoff, label: Aynı gün otel transferi kapanış saati, widget: number, value_type: int, min: 0, max: 23 }
+          - { name: transferAreas, label: Transfer bölgeleri, widget: list, field: { name: area, label: Bölge, widget: string } }
+          - { name: maxGuests, label: Tek rezervasyonda en fazla kişi, widget: number, value_type: int, min: 1 }
+          - { name: license, label: TÜRSAB lisans no, widget: string, required: false, hint: "Sadece gerçek numara. Boşsa gösterilmez." }
+          - { name: guests, label: Toplam misafir sayısı, widget: string, required: false, hint: "Sadece gerçek sayı. Boşsa gösterilmez." }
+          - { name: since, label: Kuruluş yılı, widget: string, required: false }
+          - name: boat
+            label: Tekne bilgileri
+            widget: object
+            collapsed: true
+            fields:
+              - { name: length, label: Uzunluk, widget: string }
+              - { name: capacity, label: Kapasite, widget: string }
+              - { name: decks, label: Kat sayısı, widget: string }
+          - name: reviews
+            label: Misafir yorumları
+            hint: "Sadece gerçek misafirlerin gerçek yorumlarını ekleyin. Boşsa yorum siteleri bağlantıları gösterilir."
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.name}} ({{fields.country}})"
+            fields:
+              - { name: name, label: İsim, widget: string }
+              - { name: country, label: Ülke, widget: string, required: false }
+              - { name: stars, label: Yıldız (1-5), widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: date, label: "Tarih (YYYY-AA, ör. 2026-11)", widget: string, required: false }
+              - { name: text, label: Yorum, widget: text }
+          - name: reviewLinks
+            label: Yorum sitesi bağlantıları
+            widget: object
+            collapsed: true
+            fields:
+              - { name: google, label: Google profil linki, widget: string, required: false }
+              - { name: tripadvisor, label: Tripadvisor linki, widget: string, required: false }
+          - { name: reservationsUrl, label: Rezervasyon tablosu adresi (Google Apps Script), widget: string, required: false, hint: "Rehberdeki adımlarla aldığınız https://script.google.com/... adresi. Boşsa rezervasyonlar sadece WhatsApp/Telegram'a gider." }
+          - { name: demo, label: "\"Örnek site\" uyarısını göster", widget: boolean, hint: "Gerçek fiyatlar ve fotoğraflar hazır olunca kapatın." }
+
+  - name: photos
+    label: Fotoğraflar
+    icon: photo_library
+    files:
+      - name: photos
+        label: Fotoğraflar
+        file: data/photos.json
+        format: json
+        fields:
+          - name: package
+            label: Paket bölümü fotoğrafları (ilki büyük gösterilir)
+            widget: list
+            summary: "{{fields.caption.tr}}"
+            fields:
+              - { name: image, label: Fotoğraf, widget: image }
+              - *caption
+          - name: show
+            label: Gösteri slaytı
+            widget: list
+            summary: "{{fields.caption.tr}}"
+            fields:
+              - { name: image, label: Fotoğraf, widget: image }
+              - *caption
+          - name: gallery
+            label: Galeri
+            widget: list
+            summary: "{{fields.caption.tr}}"
+            fields:
+              - { name: image, label: Fotoğraf, widget: image }
+              - name: size
+                label: Boyut
+                widget: select
+                default: normal
+                options:
+                  - { label: Normal, value: normal }
+                  - { label: Geniş (2 kutu), value: wide }
+                  - { label: Büyük (2x2 kutu), value: big }
+              - *caption
+
+  - name: texts
+    label: Metinler
+    icon: translate
+    files:
+      - { name: tr, label: Türkçe, file: data/texts/tr.json, format: json, fields: *textFields }
+      - { name: en, label: English, file: data/texts/en.json, format: json, fields: *textFields }
+      - { name: de, label: Deutsch, file: data/texts/de.json, format: json, fields: *textFields }
+      - { name: ru, label: Русский, file: data/texts/ru.json, format: json, fields: *textFields }
+      - { name: es, label: Español, file: data/texts/es.json, format: json, fields: *textFields }
+      - { name: ar, label: العربية, file: data/texts/ar.json, format: json, fields: *textFields }

@@ -61,15 +61,15 @@ function renderAll() {
     ? `<button type="button" class="vid" id="boatVid" aria-label="${esc(t("boat.watch"))}"><img src="${esc(S.boatPoster)}" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-l">${esc(t("boat.watch"))}</span></button>`
     : ART("boatSide", t("boat.title"));
   list("#incList", t("inc"), (x, i) => `<li><span class="ic">${INC_ICONS[i] || ""}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
-  const SP = S.showPhotos || [];
+  const SP = showList();
   $("#showArt").innerHTML = SP.length
-    ? `<div class="slides" id="slides">${SP.map((n, i) => `<figure class="sl${i ? "" : " on"}"><img src="img/photos/${n}-sm.jpg" srcset="img/photos/${n}-sm.jpg 560w, img/photos/${n}.jpg 1080w" sizes="(max-width:900px) 92vw, 560px" alt="${esc(t("showPhotos")[i] || "")}" loading="lazy" decoding="async"><figcaption>${esc(t("showPhotos")[i] || "")}</figcaption></figure>`).join("")}
+    ? `<div class="slides" id="slides">${SP.map((it, i) => { const big = src(it.image), sm = small(big), c = esc(capOf(it.caption)); return `<figure class="sl${i ? "" : " on"}"><img src="${esc(sm)}"${sm !== big ? ` srcset="${esc(sm)} 560w, ${esc(big)} 1080w" sizes="(max-width:900px) 92vw, 560px"` : ""} alt="${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`; }).join("")}
       <button type="button" class="sl-nav prev" aria-label="‹">‹</button><button type="button" class="sl-nav next" aria-label="›">›</button>
       <div class="sl-dots">${SP.map((_, i) => `<button type="button" aria-label="${i + 1}"${i ? "" : ' class="on"'}></button>`).join("")}</div></div>`
     : ART("stage", t("show.title"));
   initSlides();
   list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
-  list("#gal", t("gallery").slice(0, 11), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 || i === 10 ? " wide" : ""}" data-g="${i}">${pic(GAL_PH[i], GAL[i], c, ![0, 7, 10].includes(i))}<span class="cap"><b>${esc(c)}</b>${S.demo && !PH[GAL_PH[i]] ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
+  list("#gal", galList(), (it, i) => `<button type="button" class="gi${it.size === "big" || it.size === "wide" ? " " + it.size : ""}" data-g="${i}">${pic(it, it.size !== "big" && it.size !== "wide")}<span class="cap"><b>${esc(capOf(it.caption))}</b>${S.demo && !it.image ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
   renderReviews();
   list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
   list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
@@ -105,20 +105,29 @@ const INC_ICONS = [
 const GAL = ["boat", "dining", "window", "meze", "main", "dining", "dervish", "folk", "belly", "bridge", "tower", "deck"];
 const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "dining-room", "dervish", "folk-dance", "belly-dance", "bridge-night", "maidens-tower"];
 
-/* ---------- photos ---------- */
-const PH = S.photos || {};
-const pic = (key, art, cap, small) => PH[key]
-  ? `<img src="img/photos/${PH[key]}${small ? "-sm" : ""}.jpg" alt="${esc(cap)}" loading="lazy" decoding="async">`
-  : ART(art, cap);
+/* ---------- photos ----------
+   Lists come from data/photos.json (admin panel) when present: { image, caption: { tr, en, ... }, size }.
+   Otherwise they are built from config.js (photos, showPhotos) and the captions in the language files. */
+const PH = S.photos || {}, PHOTOS = window.PHOTOS || {};
+const src = s => String(s || "").replace(/^\/+/, "");
+const small = s => /^img\/photos\/[^/]+\.jpg$/.test(s) && !/-sm\.jpg$/.test(s) ? s.replace(/\.jpg$/, "-sm.jpg") : s;   // img/photos/NAME.jpg has a NAME-sm.jpg
+const capOf = c => typeof c === "string" ? c : (c && (c[L] || c.en)) || "";
+const phImg = k => PH[k] ? `img/photos/${PH[k]}.jpg` : "";
 const PK_PHOTOS = ["bosphorus-table", "mezze", "main-dishes", "window-table", "table-for-two"];
+const pkList = () => Array.isArray(PHOTOS.package) ? PHOTOS.package : PK_PHOTOS.map((k, i) => ({ image: phImg(k), caption: t("pkPhotos")[i] || "" }));
+const showList = () => Array.isArray(PHOTOS.show) ? PHOTOS.show.filter(x => x && x.image) : (S.showPhotos || []).map((n, i) => ({ image: `img/photos/${n}.jpg`, caption: t("showPhotos")[i] || "" }));
+const galList = () => Array.isArray(PHOTOS.gallery) ? PHOTOS.gallery.map((x, i) => ({ art: GAL[i % GAL.length], ...x }))
+  : t("gallery").slice(0, 11).map((c, i) => ({ image: phImg(GAL_PH[i]), art: GAL[i], size: i === 0 ? "big" : i === 7 || i === 10 ? "wide" : "", caption: c }));
+const pic = (it, sm, eager) => it.image
+  ? `<img src="${esc(sm ? small(src(it.image)) : src(it.image))}" alt="${esc(capOf(it.caption))}"${eager ? "" : ' loading="lazy"'} decoding="async">`
+  : ART(it.art || "dining", capOf(it.caption));
 function renderPhotos() {
-  const caps = t("pkPhotos");
-  $("#phGrid").innerHTML = PK_PHOTOS.map((k, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(k, "dining", caps[i], i !== 0).replace(' loading="lazy"', i === 0 ? "" : ' loading="lazy"')}<span>${esc(caps[i])}</span></button>`).join("");
+  $("#phGrid").innerHTML = pkList().map((it, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(it, i !== 0, i === 0)}<span>${esc(capOf(it.caption))}</span></button>`).join("");
 }
 $("#phGrid").addEventListener("click", e => {
   const b = e.target.closest("[data-ph]"); if (!b) return;
-  const i = +b.dataset.ph, c = t("pkPhotos")[i];
-  openLb(`<figure class="lb-fig">${pic(PK_PHOTOS[i], "dining", c)}<figcaption>${esc(c)}</figcaption></figure>`);
+  const it = pkList()[+b.dataset.ph]; if (!it) return;
+  openLb(`<figure class="lb-fig">${pic(it)}<figcaption>${esc(capOf(it.caption))}</figcaption></figure>`);
 });
 
 /* ---------- reviews ---------- */
@@ -267,8 +276,18 @@ function go(url) {
   try { w = window.open(url, "_blank", "noopener"); } catch (e) {}
   if (!w) location.href = url;
 }
-$("#sendWa").onclick = () => go(waUrl(message()));
+/* Copy of each booking request to the owner's Google Sheet (reservationsUrl, see admin/REHBER.md). Never blocks the booking. */
+function logBooking(channel) {
+  if (!/^https:\/\/script\.google\.com\//.test(S.reservationsUrl || "")) return;
+  const v = id => $(id).value.trim();
+  const data = { channel, product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table,
+    drinks: st.product === "night" ? st.drinks : "", transfer: st.transfer ? st.area : "", cake: st.cake,
+    name: v("#b-name"), phone: v("#b-phone"), hotel: v("#b-hotel"), note: v("#b-note"), totalEur: total(), currency: CUR, lang: L };
+  try { fetch(S.reservationsUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).catch(() => {}); } catch (e) {}
+}
+$("#sendWa").onclick = () => { logBooking("WhatsApp"); go(waUrl(message())); };
 $("#sendTg").onclick = async () => {
+  logBooking("Telegram");
   try { await navigator.clipboard.writeText(message()); } catch (e) {}
   go(tgUrl());
 };
@@ -284,8 +303,8 @@ const openLb = html => { $("#lbBody").innerHTML = html; lb.showModal ? lb.showMo
 lb.addEventListener("click", e => { if (e.target === lb || e.target.closest("[data-close]")) lb.close(); });
 $("#gal").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
-  const i = +b.dataset.g, c = t("gallery")[i];
-  openLb(`<figure class="lb-fig">${pic(GAL_PH[i], GAL[i], c)}<figcaption>${esc(c)}</figcaption></figure>`);
+  const it = galList()[+b.dataset.g]; if (!it) return;
+  openLb(`<figure class="lb-fig">${pic(it)}<figcaption>${esc(capOf(it.caption))}</figcaption></figure>`);
 });
 document.addEventListener("click", e => {
   const p = e.target.closest("[data-policy]"); if (!p) return;
