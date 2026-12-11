@@ -75,7 +75,15 @@ function renderAll() {
   list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
   list("#faqList", t("faq"), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`);
   $("#contactLine").innerHTML = `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> · <span>${esc(S.address)}</span>`;
-  $("#ftContact").innerHTML = `<li><a href="#" data-wa>WhatsApp</a></li><li><a href="#" data-tg>Telegram</a></li>${S.instagram ? `<li><a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">Instagram @${esc(S.instagram)}</a></li>` : ""}<li><a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a></li><li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li><li>${esc(S.address)}</li>`;
+  const fc = (ic, html) => `<li class="fc"><span class="fc-i fc-${ic}">${ico("i-" + ic)}</span>${html}</li>`;
+  $("#ftContact").innerHTML = [
+    fc("wa", `<a href="#" data-wa>WhatsApp</a>`),
+    fc("tg", `<a href="#" data-tg>Telegram</a>`),
+    S.instagram ? fc("ig", `<a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a>`) : "",
+    fc("phone", `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a>`),
+    fc("mail", `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`),
+    fc("pin", `<span>${esc(S.address)}</span>`)
+  ].join("");
   renderModal();
   updateTotals();
 }

@@ -573,3 +573,15 @@ button{font:inherit;color:inherit}
 
 /* top bar: same edges as the strip and sections */
 .top{padding-inline:max(1.5vw,12px,calc((100% - 1760px) / 2))}
+
+/* footer contact icons */
+.fc{display:flex;align-items:center;gap:10px}
+.fc-i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;background:rgb(255 255 255 / .08);color:#fff}
+.fc-i svg{width:16px;height:16px}
+.fc-wa{background:#25d366}.fc-tg{background:#2aabee}
+.fc-ig{background:radial-gradient(circle at 30% 110%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+
+/* FAQ: two columns on wide screens so the list is half as tall */
+@media (min-width:901px){
+  #faq .narrow .faq{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:14px}
+}
