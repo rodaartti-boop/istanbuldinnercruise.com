@@ -297,12 +297,12 @@ addEventListener("scroll", onScroll, { passive: true });
 $("#cur").innerHTML = Object.entries(S.currencies).map(([k, c]) => `<option value="${k}">${k}</option>`).join("");
 $("#cur").value = CUR;
 $("#cur").addEventListener("change", e => { CUR = e.target.value; store.set("idc-cur", CUR); renderAll(); });
-function setLang(l) {
+function setLang(l, auto) {
   L = D[l] ? l : "en"; T = D[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
   $("#lang").value = L;
-  store.set("idc-lang", L);
+  if (!auto) store.set("idc-lang", L);
   renderAll();
 }
 $("#lang").addEventListener("change", e => setLang(e.target.value));
@@ -326,8 +326,9 @@ $("#lang").addEventListener("change", e => setLang(e.target.value));
 $("#yr").textContent = new Date().getFullYear();
 $("#demo").hidden = !S.demo;
 setMin();
-const saved = store.get("idc-lang"), nl = (navigator.language || "en").slice(0, 2).toLowerCase();
-setLang(saved && D[saved] ? saved : D[nl] ? nl : "en");
+const saved = store.get("idc-lang");
+setLang(GEO.initial(saved), true);
+if (!saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
 onScroll();
 }
 addEventListener("resize", () => { const sl = document.querySelector("#slides"); sl.parentElement.style.setProperty("--sh", sl.clientHeight + "px"); });

@@ -33,6 +33,11 @@ window.SITE = {
   transferAreas: ["Sultanahmet", "Sirkeci", "Eminönü", "Karaköy", "Beyoğlu / Taksim", "Beşiktaş", "Şişli", "Fatih"],
   maxGuests: 30,
 
+  /* Opening language. By default it is chosen from the visitor's time zone and browser language.
+     For a true IP lookup, put here a URL that returns a 2-letter country code as plain text
+     (for example a small Cloudflare Worker that returns request.cf.country). Leave "" to skip. */
+  geoUrl: "",
+
   /* Hero background video. Put an .mp4 (and optionally .webm) file in the video/ folder
      and write its path here, e.g. "video/hero.mp4". Leave "" to show the illustration.
      Tips: 10–30 s loop, 1920×1080, under ~8 MB, no sound needed (it plays muted). */

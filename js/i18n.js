@@ -4,7 +4,7 @@
 window.I18N = {};
 
 I18N.en = {
-  "hero.online": "Replies within minutes · 09:00–23:30 · 5 languages",
+  "hero.online": "Replies within minutes · 09:00–23:30 · 6 languages",
   demo: "Preview: prices, phone number, boat details and photos are placeholders.",
   promo: "New Year's Eve 2027 gala on the Bosphorus.", "promo.cta": "See tables →",
   "nav.cruise": "The cruise", "nav.menu": "Menu", "nav.boat": "Our boat", "nav.show": "The show", "nav.gallery": "Gallery", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.nye": "New Year's Eve",
@@ -29,7 +29,7 @@ I18N.en = {
     { b: "Halal kitchen", s: "Vegetarian on request" },
     { b: "Hotel transfer", s: "From central districts" },
     { b: "Fast replies", s: "09:00 – 23:30, every day" },
-    { b: "Five languages", s: "Our team speaks yours" }
+    { b: "Six languages", s: "Our team speaks yours" }
   ],
   "pk.eyebrow": "The cruise", "pk.title": "One evening, everything included",
   "pk.popular": "Most booked", "pk.when": "3 h · daily 20:30",
@@ -78,7 +78,7 @@ I18N.en = {
     { h: "Unlimited soft drinks", d: "Water, juice, soda, tea and coffee all evening." },
     { h: "Three-hour route", d: "From the old city to Rumeli Fortress and back." },
     { h: "DJ and dance floor", d: "After the show the floor is yours." },
-    { h: "Friendly crew", d: "Hosts who speak English, Arabic, Russian and German." }
+    { h: "Friendly crew", d: "Hosts who speak English, Spanish, Russian, German and Arabic." }
   ],
   "show.eyebrow": "The show", "show.title": "Four acts and a dance floor",
   "show.sub": "The show starts after the main course and runs for about an hour and a half.",
@@ -148,7 +148,7 @@ I18N.en = {
 };
 
 I18N.tr = {
-  "hero.online": "Dakikalar içinde yanıt · 09:00–23:30 · 5 dil",
+  "hero.online": "Dakikalar içinde yanıt · 09:00–23:30 · 6 dil",
   demo: "Önizleme: fiyatlar, telefon, tekne bilgileri ve fotoğraflar geçicidir.",
   promo: "Boğaz'da 2027 yılbaşı galası.", "promo.cta": "Masaları gör →",
   "nav.cruise": "Tur", "nav.menu": "Menü", "nav.boat": "Teknemiz", "nav.show": "Gösteri", "nav.gallery": "Galeri", "nav.reviews": "Yorumlar", "nav.faq": "SSS", "nav.nye": "Yılbaşı",
@@ -173,7 +173,7 @@ I18N.tr = {
     { b: "Helal mutfak", s: "İstek üzerine vejetaryen" },
     { b: "Otel transferi", s: "Merkezi semtlerden" },
     { b: "Hızlı yanıt", s: "Her gün 09:00 – 23:30" },
-    { b: "Beş dil", s: "Ekibimiz sizin dilinizi konuşur" }
+    { b: "Altı dil", s: "Ekibimiz sizin dilinizi konuşur" }
   ],
   "pk.eyebrow": "Tur", "pk.title": "Tek akşam, her şey dahil",
   "pk.popular": "En çok tercih edilen", "pk.when": "3 saat · her gün 20:30",
@@ -222,7 +222,7 @@ I18N.tr = {
     { h: "Sınırsız meşrubat", d: "Akşam boyunca su, meyve suyu, gazoz, çay ve kahve." },
     { h: "Üç saatlik rota", d: "Tarihi yarımadadan Rumeli Hisarı'na ve geri." },
     { h: "DJ ve dans pisti", d: "Gösteriden sonra pist sizin." },
-    { h: "Güler yüzlü ekip", d: "İngilizce, Arapça, Rusça ve Almanca konuşan ev sahipleri." }
+    { h: "Güler yüzlü ekip", d: "İngilizce, İspanyolca, Rusça, Almanca ve Arapça konuşan ev sahipleri." }
   ],
   "show.eyebrow": "Gösteri", "show.title": "Dört bölüm ve bir dans pisti",
   "show.sub": "Gösteri ana yemekten sonra başlar ve yaklaşık bir buçuk saat sürer.",

@@ -1,6 +1,6 @@
 /* German, Russian and Arabic. Missing keys fall back to English. */
 I18N.de = {
-  "hero.online": "Antwort in wenigen Minuten · 09:00–23:30 · 5 Sprachen",
+  "hero.online": "Antwort in wenigen Minuten · 09:00–23:30 · 6 Sprachen",
   demo: "Vorschau: Preise, Telefon, Bootsdaten und Fotos sind Platzhalter.",
   promo: "Silvester-Gala 2027 auf dem Bosporus.", "promo.cta": "Tische ansehen →",
   "nav.cruise": "Die Fahrt", "nav.menu": "Menü", "nav.boat": "Unser Boot", "nav.show": "Die Show", "nav.gallery": "Galerie", "nav.reviews": "Bewertungen", "nav.faq": "FAQ", "nav.nye": "Silvester",
@@ -14,7 +14,7 @@ I18N.de = {
   "tag.instant": "Bestätigung per WhatsApp", "tag.nopre": "Keine Vorauszahlung",
   "f.date": "Datum", "f.adults": "Erwachsene", "f.adults.n": "ab 12 Jahren", "f.kids": "Kinder", "f.kids.n": "4–11 Jahre", "f.babies": "Babys", "f.babies.n": "0–3 Jahre, kostenlos",
   "f.total": "Geschätzter Preis", "f.name": "Vor- und Nachname", "f.phone": "Telefon / WhatsApp", "f.hotel": "Hotel (für Abholung)", "f.note": "Notiz (Allergien, Feier…)",
-  trust: [{ b: "Zahlung an Bord", s: "Nichts online zahlen" }, { b: "Kostenlos stornieren", s: "Bis 24 h vorher" }, { b: "Halal-Küche", s: "Vegetarisch auf Wunsch" }, { b: "Hoteltransfer", s: "Aus zentralen Vierteln" }, { b: "Schnelle Antwort", s: "Täglich 09:00 – 23:30" }, { b: "Fünf Sprachen", s: "Unser Team spricht Ihre" }],
+  trust: [{ b: "Zahlung an Bord", s: "Nichts online zahlen" }, { b: "Kostenlos stornieren", s: "Bis 24 h vorher" }, { b: "Halal-Küche", s: "Vegetarisch auf Wunsch" }, { b: "Hoteltransfer", s: "Aus zentralen Vierteln" }, { b: "Schnelle Antwort", s: "Täglich 09:00 – 23:30" }, { b: "Sechs Sprachen", s: "Unser Team spricht Ihre" }],
   "pk.eyebrow": "Die Fahrt", "pk.title": "Ein Abend, alles inklusive", "pk.popular": "Am häufigsten gebucht", "pk.when": "3 Std · täglich 20:30", "pk.name": "Bosporus Dinner & Show",
   "per.adult": "pro Erwachsenem", "per.person": "pro Person", "per.booking": "pro Buchung", free: "kostenlos",
   pkFeat: ["Menü in vier Gängen", "Live-Show und DJ", "Softdrinks unbegrenzt"],
@@ -62,7 +62,7 @@ I18N.de = {
 };
 
 I18N.ru = {
-  "hero.online": "Ответ за несколько минут · 09:00–23:30 · 5 языков",
+  "hero.online": "Ответ за несколько минут · 09:00–23:30 · 6 языков",
   demo: "Предпросмотр: цены, телефон, данные о корабле и фото временные.",
   promo: "Новогодний гала-ужин 2027 на Босфоре.", "promo.cta": "Смотреть столики →",
   "nav.cruise": "Круиз", "nav.menu": "Меню", "nav.boat": "Корабль", "nav.show": "Шоу", "nav.gallery": "Галерея", "nav.reviews": "Отзывы", "nav.faq": "Вопросы", "nav.nye": "Новый год",
@@ -76,7 +76,7 @@ I18N.ru = {
   "tag.instant": "Подтверждение в WhatsApp", "tag.nopre": "Без предоплаты",
   "f.date": "Дата", "f.adults": "Взрослые", "f.adults.n": "от 12 лет", "f.kids": "Дети", "f.kids.n": "4–11 лет", "f.babies": "Малыши", "f.babies.n": "0–3 года, бесплатно",
   "f.total": "Примерная сумма", "f.name": "Имя и фамилия", "f.phone": "Телефон / WhatsApp", "f.hotel": "Отель (для трансфера)", "f.note": "Комментарий (аллергия, праздник…)",
-  trust: [{ b: "Оплата на борту", s: "Ничего не платите онлайн" }, { b: "Бесплатная отмена", s: "За 24 ч" }, { b: "Халяльная кухня", s: "Вегетарианское по запросу" }, { b: "Трансфер из отеля", s: "Из центральных районов" }, { b: "Быстрый ответ", s: "Ежедневно 09:00 – 23:30" }, { b: "Пять языков", s: "Мы говорим на вашем" }],
+  trust: [{ b: "Оплата на борту", s: "Ничего не платите онлайн" }, { b: "Бесплатная отмена", s: "За 24 ч" }, { b: "Халяльная кухня", s: "Вегетарианское по запросу" }, { b: "Трансфер из отеля", s: "Из центральных районов" }, { b: "Быстрый ответ", s: "Ежедневно 09:00 – 23:30" }, { b: "Шесть языков", s: "Мы говорим на вашем" }],
   "pk.eyebrow": "Круиз", "pk.title": "Один вечер, всё включено", "pk.popular": "Выбирают чаще всего", "pk.when": "3 ч · ежедневно 20:30", "pk.name": "Ужин и шоу на Босфоре",
   "per.adult": "со взрослого", "per.person": "с человека", "per.booking": "за бронь", free: "бесплатно",
   pkFeat: ["Ужин из четырёх блюд", "Живое шоу и DJ", "Безлимитные напитки"],
@@ -124,7 +124,7 @@ I18N.ru = {
 };
 
 I18N.ar = {
-  "hero.online": "رد خلال دقائق · 09:00–23:30 · 5 لغات",
+  "hero.online": "رد خلال دقائق · 09:00–23:30 · 6 لغات",
   demo: "معاينة: الأسعار والهاتف وبيانات القارب والصور مؤقتة.",
   promo: "حفل رأس السنة 2027 على البوسفور.", "promo.cta": "شاهد الطاولات ←",
   "nav.cruise": "الرحلة", "nav.menu": "القائمة", "nav.boat": "قاربنا", "nav.show": "العرض", "nav.gallery": "الصور", "nav.reviews": "التقييمات", "nav.faq": "الأسئلة", "nav.nye": "رأس السنة",
@@ -138,7 +138,7 @@ I18N.ar = {
   "tag.instant": "تأكيد عبر واتساب", "tag.nopre": "بدون دفع مسبق",
   "f.date": "التاريخ", "f.adults": "بالغون", "f.adults.n": "12 سنة فأكثر", "f.kids": "أطفال", "f.kids.n": "4–11 سنة", "f.babies": "رضّع", "f.babies.n": "0–3 سنوات، مجاناً",
   "f.total": "المجموع التقريبي", "f.name": "الاسم الكامل", "f.phone": "الهاتف / واتساب", "f.hotel": "الفندق (للنقل)", "f.note": "ملاحظة (حساسية، احتفال…)",
-  trust: [{ b: "الدفع على القارب", s: "لا دفع عبر الإنترنت" }, { b: "إلغاء مجاني", s: "حتى 24 ساعة" }, { b: "مطبخ حلال", s: "نباتي عند الطلب" }, { b: "نقل من الفندق", s: "من الأحياء المركزية" }, { b: "رد سريع", s: "يومياً 09:00 – 23:30" }, { b: "خمس لغات", s: "فريقنا يتحدث لغتك" }],
+  trust: [{ b: "الدفع على القارب", s: "لا دفع عبر الإنترنت" }, { b: "إلغاء مجاني", s: "حتى 24 ساعة" }, { b: "مطبخ حلال", s: "نباتي عند الطلب" }, { b: "نقل من الفندق", s: "من الأحياء المركزية" }, { b: "رد سريع", s: "يومياً 09:00 – 23:30" }, { b: "ست لغات", s: "فريقنا يتحدث لغتك" }],
   "pk.eyebrow": "الرحلة", "pk.title": "أمسية واحدة، كل شيء مشمول", "pk.popular": "الأكثر حجزاً", "pk.when": "3 ساعات · يومياً 20:30", "pk.name": "عشاء وعرض على البوسفور",
   "per.adult": "للبالغ", "per.person": "للشخص", "per.booking": "للحجز", free: "مجاناً",
   pkFeat: ["عشاء من أربعة أطباق", "عرض حي ودي جي", "مشروبات غازية بلا حدود"],
