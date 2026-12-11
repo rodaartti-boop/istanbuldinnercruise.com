@@ -494,3 +494,14 @@ button{font:inherit;color:inherit}
 #boat .specs{margin-top:20px;gap:10px}
 #boat .specs li{padding:10px 14px}
 #boat .link{margin-top:14px}
+
+/* included: more compact */
+#included{padding-block:clamp(36px,4vw,56px)}
+#included .eyebrow{font-size:13.5px;margin-bottom:6px}
+#included .h{font-size:clamp(26px,3vw,36px)}
+#included .inc{margin-top:clamp(18px,2vw,26px);gap:14px}
+#included .inc li{padding:18px 20px}
+#included .ic{width:40px;height:40px;border-radius:11px;margin-bottom:10px}
+#included .ic svg{width:22px;height:22px}
+#included .inc h3{font-size:18px;margin-bottom:4px}
+#included .inc p{font-size:14px;line-height:1.5}
