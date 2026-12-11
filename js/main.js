@@ -42,8 +42,8 @@ const ico = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 
 function renderAll() {
   applyText();
-  list("#heroInfo", t("heroInfo"), x => `<li><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`);
-  list("#trust", t("trust"), x => `<li>${ico("i-check")}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
+  list("#heroInfo", t("heroInfo"), x => `<li>${ico("i-check")}${esc(x.b)} · ${esc(x.s)}</li>`);
+  list("#trust", t("trust").slice(0, 5), x => `<li>${ico("i-check")}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
   list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
   list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span></li>`);
   list("#addons", [["ex.drinks", P.drinks, "per.adult"], ["ex.transfer", P.transfer, "per.person"], ["ex.window", P.window, "per.booking"], ["ex.vip", P.vip, "per.booking"]],

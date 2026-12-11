@@ -100,28 +100,33 @@
 
   <div class="hero-video" id="heroVideo" hidden></div>
   <div class="hero-in">
-    <p class="chip"><svg><use href="#i-check"/></svg><span data-i18n="hero.chip"></span></p>
-    <h1 data-i18n="hero.title"></h1>
-    <p class="lead" data-i18n="hero.lead"></p>
-    <div class="hero-cta">
-      <button class="btn big" type="button" data-open="night"><span data-i18n="hero.cta"></span> <b class="pill" data-price="adult"></b></button>
-      <a class="btn big glass" href="#" data-wa><svg><use href="#i-wa"/></svg><span data-i18n="hero.ask"></span></a>
+    <div class="hero-copy">
+      <p class="chip"><svg><use href="#i-check"/></svg><span data-i18n="hero.chip"></span></p>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <p class="hero-price"><span data-i18n="sticky.from"></span> <b data-price="adult"></b> <small data-i18n="per.adult"></small></p>
+      <ul class="hero-info" id="heroInfo"></ul>
+      <div class="hero-cta">
+        <button class="btn big" type="button" data-open="night"><span data-i18n="hero.cta"></span> <span aria-hidden="true">→</span></button>
+        <a class="btn big glass" href="#" data-wa><svg><use href="#i-wa"/></svg><span data-i18n="hero.ask"></span></a>
+      </div>
+      <p class="online"><i></i><span data-i18n="hero.online"></span></p>
     </div>
-    <ul class="hero-info" id="heroInfo"></ul>
+
+    <form class="planner" id="planner" novalidate>
+      <div class="pl-h"><div><h2 data-i18n="plan.title"></h2><p data-i18n="tag.instant"></p></div><span class="tag" data-i18n="tag.nopre"></span></div>
+      <label class="f"><span data-i18n="f.date"></span><input type="date" id="q-date"></label>
+      <div class="row2">
+        <div class="f"><span data-i18n="f.adults"></span><div class="step box" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+        <div class="f"><span data-i18n="f.kids"></span><div class="step box" data-k="kids"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
+      </div>
+      <div class="pl-tot"><div class="f"><span data-i18n="f.total"></span><strong id="q-total"></strong></div><button class="btn dark" type="submit"><span data-i18n="plan.go"></span> <span aria-hidden="true">›</span></button></div>
+      <p class="plan-note" data-i18n="plan.kids"></p>
+    </form>
   </div>
 </section>
 
-<!-- QUICK PLANNER -->
-<section class="planner-wrap" id="plan">
-  <form class="planner" id="planner" novalidate>
-    <h2 data-i18n="plan.title"></h2>
-    <label class="f"><span data-i18n="f.date"></span><input type="date" id="q-date"></label>
-    <div class="f"><span data-i18n="f.adults"></span><div class="step" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
-    <div class="f"><span data-i18n="f.kids"></span><div class="step" data-k="kids"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
-    <div class="f tot"><span data-i18n="f.total"></span><strong id="q-total"></strong></div>
-    <button class="btn" type="submit" data-i18n="plan.go"></button>
-    <p class="plan-note"><span data-i18n="plan.kids"></span> <span class="tags"><b data-i18n="tag.instant"></b><b data-i18n="tag.nopre"></b></span></p>
-  </form>
+<section class="trust-wrap" id="plan">
   <ul class="trust" id="trust"></ul>
 </section>
 

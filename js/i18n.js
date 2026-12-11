@@ -4,6 +4,7 @@
 window.I18N = {};
 
 I18N.en = {
+  "hero.online": "Replies within minutes · 09:00–23:30 · 5 languages",
   demo: "Preview: prices, phone number, boat details and photos are placeholders.",
   promo: "New Year's Eve 2027 gala on the Bosphorus.", "promo.cta": "See tables →",
   "nav.cruise": "The cruise", "nav.menu": "Menu", "nav.boat": "Our boat", "nav.show": "The show", "nav.gallery": "Gallery", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.nye": "New Year's Eve",
@@ -147,6 +148,7 @@ I18N.en = {
 };
 
 I18N.tr = {
+  "hero.online": "Dakikalar içinde yanıt · 09:00–23:30 · 5 dil",
   demo: "Önizleme: fiyatlar, telefon, tekne bilgileri ve fotoğraflar geçicidir.",
   promo: "Boğaz'da 2027 yılbaşı galası.", "promo.cta": "Masaları gör →",
   "nav.cruise": "Tur", "nav.menu": "Menü", "nav.boat": "Teknemiz", "nav.show": "Gösteri", "nav.gallery": "Galeri", "nav.reviews": "Yorumlar", "nav.faq": "SSS", "nav.nye": "Yılbaşı",
@@ -276,7 +278,7 @@ I18N.tr = {
     terms: ["Rezervasyonlar, WhatsApp veya Telegram'da onaylanana kadar taleptir.", "Ödeme teknede, kart veya nakit yapılır. Diğer para birimlerindeki fiyatlar yaklaşıktır.", "Kalkış saatleri liman trafiği veya hava nedeniyle biraz değişebilir."],
     cancel: ["Kalkıştan 24 saat öncesine kadar ücretsiz iptal.", "Daha geç iptallerde veya gelinmediğinde yoğun tarihlerde yeni tarih verilemeyebilir.", "Liman otoritesi seferleri durdurursa rezervasyonu taşır ya da ücretsiz iptal ederiz."]
   },
-  "sticky.from": "Fiyat", "chat.online": "Şu an çevrimiçi", "chat.hi": "Merhaba! Boğaz'daki akşamınızı planlamanıza nasıl yardımcı olabiliriz?",
+  "sticky.from": "", "chat.online": "Şu an çevrimiçi", "chat.hi": "Merhaba! Boğaz'daki akşamınızı planlamanıza nasıl yardımcı olabiliriz?",
   "bk.title": "Masanızı ayırtın", steps: ["Tarih ve kişi", "Ekstralar", "Bilgileriniz", "Özet"],
   "bk.night": "Yemekli tur", "bk.nye": "Yılbaşı galası",
   "bk.table": "Masa", tables: { std: ["Standart", "Sahneyi iyi görür"], win: ["Cam kenarı", "Camın hemen yanında"], vip: ["VIP", "Sahne önü ilk sıra"] },
