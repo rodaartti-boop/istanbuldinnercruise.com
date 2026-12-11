@@ -6,6 +6,7 @@ window.SITE = {
   whatsapp: "905414885188",           // WhatsApp number, digits only, with country code
   telegram: "istanbuldinnercruise",   // TODO: Telegram username (without @)
   phone: "+90 541 488 51 88",
+  instagram: "istanbul_dinnercruise",  // Instagram username (without @)
   email: "info@istanbuldinnercruise.com",
   address: "Kabataş / Eminönü Pier, Istanbul",
 
