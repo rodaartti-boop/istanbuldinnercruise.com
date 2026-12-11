@@ -7,7 +7,7 @@ window.SITE = {
   telegram: "istanbuldinnercruise",   // TODO: Telegram username (without @)
   phone: "+90 541 488 51 88",
   email: "info@istanbuldinnercruise.com",
-  address: "Kabataş Pier, Beşiktaş, Istanbul",  // TODO: real boarding pier
+  address: "Kabataş / Eminönü Pier, Istanbul",
 
   /* Prices are in EUR. Other currencies are converted with the rates below. */
   prices: {                           // TODO: confirm all prices

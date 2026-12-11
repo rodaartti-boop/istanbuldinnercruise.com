@@ -1,0 +1,159 @@
+/* Business content that changes most often: menu, pier and evening times.
+   Edit here; these values replace the matching texts in the language files.
+   For lists given as { index: value } only those items are replaced (0 = first). */
+(() => {
+  const C = {
+    en: {
+      "hero.lead": "A full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
+      heroInfo: { 0: { b: "21:00 – 23:45", s: "Boarding from 20:00" } },
+      "pk.when": "≈3 h · daily 21:00",
+      pkFeat: ["Dinner menu", "Live show and DJ", "Unlimited soft drinks"],
+      menu: [
+        { n: "Starter", d: "Turkish appetizer mezze plate" },
+        { n: "Hot appetizers", d: "The speciality of the day" },
+        { n: "Main dishes", d: "Grilled chicken breast, grilled seasonal fish fillet or grilled meatballs, served with vegetables and rice" },
+        { n: "Salad", d: "Salad from our garden" },
+        { n: "Fruit", d: "Seasonal fresh fruits" },
+        { n: "Drinks", d: "Unlimited soft drinks" }
+      ],
+      timeline: [
+        { t: "19:15", h: "Hotel pick-up", d: "For transfer guests, from the central districts." },
+        { t: "20:00", h: "Boarding", d: "At Kabataş or Eminönü pier. Show your WhatsApp confirmation and take your table, the mezze is already served." },
+        { t: "21:00", h: "Departure and dinner", d: "We sail past Dolmabahçe Palace. The main dish arrives as the lit Bosphorus Bridge comes into view." },
+        { t: "22:00", h: "Live show", d: "Whirling dervish, Anatolian folk dances and belly dance, then the DJ." },
+        { t: "23:45", h: "Back at the pier", d: "We return to the same pier between 23:45 and 00:00. Transfer guests are taken to their hotel." }
+      ],
+      inc: { 0: { h: "Dinner menu", d: "Mezze plate, hot appetizer, main dish, garden salad and fresh fruit." }, 2: { h: "Unlimited soft drinks", d: "Water, juice and soft drinks all evening." } },
+      gallery: { 5: "Fresh fruit" },
+      faq: { 1: { q: "Where do we board?", a: "Usually at Kabataş or Eminönü pier. The exact pier and a map pin come with your WhatsApp confirmation. Please arrive by 20:00." }, 7: { q: "Are drinks included?", a: "Unlimited soft drinks are included. Alcohol is available as a package or from the bar." } }
+    },
+    tr: {
+      "hero.lead": "Zengin bir Türk sofrası, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
+      heroInfo: { 0: { b: "21:00 – 23:45", s: "Biniş 20:00'den itibaren" } },
+      "pk.when": "≈3 saat · her gün 21:00",
+      pkFeat: ["Akşam yemeği menüsü", "Canlı gösteri ve DJ", "Sınırsız meşrubat"],
+      menu: [
+        { n: "Başlangıç", d: "Türk meze tabağı" },
+        { n: "Ara sıcaklar", d: "Günün spesiyali" },
+        { n: "Ana yemekler", d: "Izgara tavuk göğsü, mevsim balığı fileto ızgara veya ızgara köfte; sebze ve pilav ile" },
+        { n: "Salata", d: "Bahçemizden salata" },
+        { n: "Meyve", d: "Mevsim meyveleri" },
+        { n: "İçecekler", d: "Sınırsız meşrubat" }
+      ],
+      timeline: [
+        { t: "19:15", h: "Otelden alış", d: "Transferli misafirler için merkezi semtlerden." },
+        { t: "20:00", h: "Biniş", d: "Kabataş veya Eminönü iskelesinde. WhatsApp onayınızı gösterin, masanıza geçin; mezeler hazır." },
+        { t: "21:00", h: "Kalkış ve yemek", d: "Dolmabahçe Sarayı önünden geçiyoruz. Işıklı Boğaziçi Köprüsü göründüğünde ana yemek gelir." },
+        { t: "22:00", h: "Canlı gösteri", d: "Semazen, Anadolu halk dansları ve oryantal, ardından DJ." },
+        { t: "23:45", h: "İskeleye dönüş", d: "23:45 ile 00:00 arasında aynı iskeleye dönüyoruz. Transferli misafirler otellerine bırakılır." }
+      ],
+      inc: { 0: { h: "Akşam yemeği menüsü", d: "Meze tabağı, ara sıcak, ana yemek, bahçe salatası ve mevsim meyveleri." }, 2: { h: "Sınırsız meşrubat", d: "Akşam boyunca su, meyve suyu ve meşrubat." } },
+      gallery: { 5: "Mevsim meyveleri" },
+      faq: { 1: { q: "Nereden biniyoruz?", a: "Genellikle Kabataş veya Eminönü iskelesinden. Kesin iskele ve konum pini WhatsApp onayıyla gelir. Lütfen 20:00'de iskelede olun." }, 7: { q: "İçecekler dahil mi?", a: "Sınırsız meşrubat dahildir. Alkol paket olarak ya da bardan alınabilir." } }
+    },
+    de: {
+      "hero.lead": "Ein türkisches Abendessen, Volkstanz und Bauchtanz auf der Bühne, und die Paläste und Brücken zweier Kontinente direkt vor Ihrem Tisch.",
+      heroInfo: { 0: { b: "21:00 – 23:45", s: "Einstieg ab 20:00" } },
+      "pk.when": "≈3 Std · täglich 21:00",
+      pkFeat: ["Abendmenü", "Live-Show und DJ", "Softdrinks unbegrenzt"],
+      menu: [
+        { n: "Vorspeise", d: "Türkischer Meze-Teller" },
+        { n: "Warme Vorspeisen", d: "Spezialität des Tages" },
+        { n: "Hauptgerichte", d: "Gegrillte Hähnchenbrust, gegrilltes Fischfilet der Saison oder gegrillte Köfte, mit Gemüse und Reis" },
+        { n: "Salat", d: "Salat aus unserem Garten" },
+        { n: "Obst", d: "Frisches Obst der Saison" },
+        { n: "Getränke", d: "Softdrinks unbegrenzt" }
+      ],
+      timeline: [
+        { t: "19:15", h: "Abholung im Hotel", d: "Für Transfergäste aus zentralen Vierteln." },
+        { t: "20:00", h: "Einstieg", d: "Am Anleger Kabataş oder Eminönü. WhatsApp-Bestätigung zeigen, Platz nehmen, die Meze stehen bereit." },
+        { t: "21:00", h: "Ablegen und Essen", d: "Vorbei am Dolmabahçe-Palast. Der Hauptgang kommt, wenn die beleuchtete Bosporus-Brücke auftaucht." },
+        { t: "22:00", h: "Live-Show", d: "Tanzender Derwisch, anatolische Volkstänze und Bauchtanz, danach der DJ." },
+        { t: "23:45", h: "Zurück am Anleger", d: "Rückkehr zum selben Anleger zwischen 23:45 und 00:00. Transfergäste fahren zum Hotel." }
+      ],
+      inc: { 0: { h: "Abendmenü", d: "Meze-Teller, warme Vorspeise, Hauptgericht, Gartensalat und frisches Obst." }, 2: { h: "Softdrinks unbegrenzt", d: "Wasser, Saft und Softdrinks den ganzen Abend." } },
+      gallery: { 5: "Frisches Obst" },
+      faq: { 1: { q: "Wo steigen wir ein?", a: "Meist am Anleger Kabataş oder Eminönü. Genauer Anleger und Kartenpunkt kommen mit der WhatsApp-Bestätigung. Bitte bis 20:00 da sein." }, 7: { q: "Sind Getränke inklusive?", a: "Softdrinks unbegrenzt. Alkohol als Paket oder an der Bar." } }
+    },
+    ru: {
+      "hero.lead": "Турецкий ужин, народные танцы и танец живота на сцене, а мимо вашего столика проплывают дворцы и мосты двух континентов.",
+      heroInfo: { 0: { b: "21:00 – 23:45", s: "Посадка с 20:00" } },
+      "pk.when": "≈3 ч · ежедневно 21:00",
+      pkFeat: ["Ужин", "Живое шоу и DJ", "Безлимитные напитки"],
+      menu: [
+        { n: "Закуска", d: "Турецкое ассорти мезе" },
+        { n: "Горячие закуски", d: "Блюдо дня" },
+        { n: "Основные блюда", d: "Куриная грудка на гриле, филе сезонной рыбы на гриле или кёфте на гриле, с овощами и рисом" },
+        { n: "Салат", d: "Салат из нашего сада" },
+        { n: "Фрукты", d: "Свежие сезонные фрукты" },
+        { n: "Напитки", d: "Безлимитные безалкогольные напитки" }
+      ],
+      timeline: [
+        { t: "19:15", h: "Трансфер из отеля", d: "Для гостей с трансфером, из центральных районов." },
+        { t: "20:00", h: "Посадка", d: "На причале Кабаташ или Эминёню. Покажите подтверждение из WhatsApp, мезе уже на столе." },
+        { t: "21:00", h: "Отправление и ужин", d: "Проходим дворец Долмабахче. Основное блюдо подают, когда появляется мост через Босфор в огнях." },
+        { t: "22:00", h: "Живое шоу", d: "Кружащийся дервиш, анатолийские народные танцы и танец живота, затем DJ." },
+        { t: "23:45", h: "Возвращение", d: "Возвращаемся на тот же причал между 23:45 и 00:00. Гостей с трансфером отвозим в отель." }
+      ],
+      inc: { 0: { h: "Ужин", d: "Ассорти мезе, горячая закуска, основное блюдо, салат из сада и свежие фрукты." }, 2: { h: "Безлимитные напитки", d: "Вода, сок и безалкогольные напитки весь вечер." } },
+      gallery: { 5: "Свежие фрукты" },
+      faq: { 1: { q: "Где посадка?", a: "Обычно на причале Кабаташ или Эминёню. Точный причал и метку на карте пришлём с подтверждением в WhatsApp. Приходите к 20:00." }, 7: { q: "Напитки включены?", a: "Безлимитные безалкогольные напитки включены. Алкоголь пакетом или в баре." } }
+    },
+    es: {
+      "hero.lead": "Una cena turca completa, danzas folclóricas y danza del vientre en el escenario, y los palacios y puentes de dos continentes pasando junto a tu mesa.",
+      heroInfo: { 0: { b: "21:00 – 23:45", s: "Embarque desde las 20:00" } },
+      "pk.when": "≈3 h · cada día 21:00",
+      pkFeat: ["Menú de cena", "Espectáculo y DJ", "Refrescos ilimitados"],
+      menu: [
+        { n: "Entrante", d: "Plato de meze turco" },
+        { n: "Entrantes calientes", d: "Especialidad del día" },
+        { n: "Platos principales", d: "Pechuga de pollo a la parrilla, filete de pescado de temporada a la parrilla o albóndigas a la parrilla, con verduras y arroz" },
+        { n: "Ensalada", d: "Ensalada de nuestro huerto" },
+        { n: "Fruta", d: "Fruta fresca de temporada" },
+        { n: "Bebidas", d: "Refrescos ilimitados" }
+      ],
+      timeline: [
+        { t: "19:15", h: "Recogida en el hotel", d: "Para quienes reservan traslado, desde los barrios céntricos." },
+        { t: "20:00", h: "Embarque", d: "En el muelle de Kabataş o Eminönü. Muestra tu confirmación de WhatsApp y siéntate, el meze ya está servido." },
+        { t: "21:00", h: "Salida y cena", d: "Pasamos el Palacio de Dolmabahçe. El plato principal llega cuando aparece el puente del Bósforo iluminado." },
+        { t: "22:00", h: "Espectáculo", d: "Derviche giróvago, danzas folclóricas de Anatolia y danza del vientre, después el DJ." },
+        { t: "23:45", h: "Regreso al muelle", d: "Volvemos al mismo muelle entre las 23:45 y las 00:00. Los traslados llevan a cada uno a su hotel." }
+      ],
+      inc: { 0: { h: "Menú de cena", d: "Plato de meze, entrante caliente, plato principal, ensalada del huerto y fruta fresca." }, 2: { h: "Refrescos ilimitados", d: "Agua, zumo y refrescos toda la noche." } },
+      gallery: { 5: "Fruta fresca" },
+      faq: { 1: { q: "¿Dónde embarcamos?", a: "Normalmente en el muelle de Kabataş o Eminönü. El muelle exacto y la ubicación llegan con tu confirmación de WhatsApp. Llega antes de las 20:00." }, 7: { q: "¿Las bebidas están incluidas?", a: "Refrescos ilimitados incluidos. El alcohol va en paquete o en el bar." } }
+    },
+    ar: {
+      "hero.lead": "عشاء تركي كامل، رقصات شعبية ورقص شرقي على المسرح، وقصور وجسور قارتين تمر أمام طاولتك.",
+      heroInfo: { 0: { b: "21:00 – 23:45", s: "الصعود من 20:00" } },
+      "pk.when": "≈3 ساعات · يومياً 21:00",
+      pkFeat: ["قائمة العشاء", "عرض حي ودي جي", "مشروبات غازية بلا حدود"],
+      menu: [
+        { n: "المقبلات", d: "طبق مقبلات (مزة) تركية" },
+        { n: "مقبلات ساخنة", d: "طبق اليوم" },
+        { n: "الأطباق الرئيسية", d: "صدر دجاج مشوي أو فيليه سمك موسمي مشوي أو كفتة مشوية، مع خضار وأرز" },
+        { n: "سلطة", d: "سلطة من حديقتنا" },
+        { n: "فواكه", d: "فواكه موسمية طازجة" },
+        { n: "المشروبات", d: "مشروبات غازية بلا حدود" }
+      ],
+      timeline: [
+        { t: "19:15", h: "الاستلام من الفندق", d: "لضيوف النقل، من الأحياء المركزية." },
+        { t: "20:00", h: "الصعود", d: "من رصيف كاباتاش أو أمينونو. أظهر تأكيد واتساب واجلس، المقبلات جاهزة على الطاولة." },
+        { t: "21:00", h: "الإبحار والعشاء", d: "نمر بقصر دولمة بهجة، ويُقدَّم الطبق الرئيسي مع ظهور جسر البوسفور المضاء." },
+        { t: "22:00", h: "العرض الحي", d: "المولوية ورقصات الأناضول الشعبية والرقص الشرقي، ثم الدي جي." },
+        { t: "23:45", h: "العودة إلى الرصيف", d: "نعود إلى نفس الرصيف بين 23:45 و00:00، ونوصل ضيوف النقل إلى فنادقهم." }
+      ],
+      inc: { 0: { h: "قائمة العشاء", d: "طبق مزة، مقبلات ساخنة، طبق رئيسي، سلطة الحديقة وفواكه طازجة." }, 2: { h: "مشروبات غازية بلا حدود", d: "ماء وعصير ومشروبات غازية طوال المساء." } },
+      gallery: { 5: "فواكه طازجة" },
+      faq: { 1: { q: "من أين نصعد؟", a: "عادة من رصيف كاباتاش أو أمينونو. يصلك الرصيف المحدد وموقع الخريطة مع تأكيد واتساب. يرجى الحضور بحلول 20:00." }, 7: { q: "هل المشروبات مشمولة؟", a: "المشروبات الغازية بلا حدود مشمولة. الكحول متوفر كباقة أو من البار." } }
+    }
+  };
+  const isPatch = v => v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).every(k => /^\d+$/.test(k));
+  for (const [lang, vals] of Object.entries(C)) {
+    const T = window.I18N[lang]; if (!T) continue;
+    for (const [k, v] of Object.entries(vals)) {
+      if (isPatch(v) && Array.isArray(T[k])) { T[k] = T[k].slice(); for (const [i, x] of Object.entries(v)) T[k][+i] = x; }
+      else T[k] = v;
+    }
+  }
+})();
