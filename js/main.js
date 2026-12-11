@@ -88,6 +88,7 @@ function renderCarousel() {
   setCounter();
 }
 function setCounter() {
+  const sl = $("#slides"); if (sl.clientHeight) sl.parentElement.style.setProperty("--sh", sl.clientHeight + "px");
   $("#counter").textContent = `${slideIx + 1} / ${SLIDES.length}`;
   $$("#thumbs button").forEach((b, i) => b.classList.toggle("on", i === slideIx));
 }
@@ -313,3 +314,4 @@ const saved = store.get("idc-lang"), nl = (navigator.language || "en").slice(0, 
 setLang(saved && D[saved] ? saved : D[nl] ? nl : "en");
 onScroll();
 }
+addEventListener("resize", () => { const sl = document.querySelector("#slides"); sl.parentElement.style.setProperty("--sh", sl.clientHeight + "px"); });
