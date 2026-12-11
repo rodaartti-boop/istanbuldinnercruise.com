@@ -570,3 +570,14 @@ button{font:inherit;color:inherit}
 #faq .faq summary{padding:14px 18px;font-size:15.5px}
 #faq .faq details p{padding:0 18px 16px;font-size:14.5px}
 #contact .light{margin:10px auto clamp(18px,2vw,26px)}
+
+/* trust bar: wider and roomier, like the reference screenshot */
+.trust-wrap{max-width:1600px;padding:0 max(2.5vw,12px)}
+.trust{padding:4px 0;border-radius:28px}
+.trust li{padding:20px 26px;gap:16px}
+.trust svg{width:36px;height:36px}
+.trust b{font-size:17px}
+.trust span{font-size:14px;margin-top:3px}
+@media (max-width:1480px){.trust li{padding:18px 18px;gap:13px}.trust svg{width:32px;height:32px}.trust span{font-size:13.5px}}
+@media (max-width:1180px){.trust li{padding:16px 20px}.trust svg{width:30px;height:30px}.trust b{font-size:15.5px}.trust span{font-size:13px}}
+@media (max-width:600px){.trust li{padding:12px}.trust svg{width:24px;height:24px}.trust b{font-size:14.5px}.trust span{font-size:12px}}
