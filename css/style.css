@@ -549,3 +549,18 @@ button{font:inherit;color:inherit}
 .rv-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--night);font-size:24px;line-height:1;cursor:pointer;transition:background .2s}
 .rv-nav button:hover{background:var(--paper2)}
 [dir=rtl] .rv-nav button{transform:scaleX(-1)}
+
+/* reviews: more compact */
+#reviews{padding-block:clamp(36px,4vw,56px)}
+#reviews .eyebrow{font-size:13.5px;margin-bottom:6px}
+#reviews .h{font-size:clamp(26px,3vw,36px)}
+#reviews .rv-stats{margin:clamp(14px,1.6vw,20px) 0 14px;gap:28px}
+#reviews .rv-stats b{font-size:34px}
+#reviews .rv-stats svg{width:15px;height:15px}
+#reviews .rv-nav button{width:38px;height:38px;font-size:20px}
+#reviews .rv{padding:16px 18px;gap:8px}
+#reviews .rv p{font-size:14px;line-height:1.5}
+#reviews .rv .stars svg{width:15px;height:15px}
+#reviews .rv footer b{font-size:14.5px}
+#reviews .rv-stats span{font-size:13px;line-height:15px;height:15px;align-items:center}
+#reviews .rv-stats b{line-height:1.1}
