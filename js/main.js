@@ -307,6 +307,22 @@ function setLang(l) {
 }
 $("#lang").addEventListener("change", e => setLang(e.target.value));
 
+/* ---------- hero video ---------- */
+(() => {
+  if (!S.heroVideo) return;
+  const box = $("#heroVideo"), v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("preload", "metadata");
+  if (S.heroPoster) v.poster = S.heroPoster;
+  if (S.heroVideoWebm) { const w = document.createElement("source"); w.src = S.heroVideoWebm; w.type = "video/webm"; v.append(w); }
+  const m = document.createElement("source"); m.src = S.heroVideo; m.type = "video/mp4"; v.append(m);
+  box.append(v);
+  const show = () => { box.hidden = false; document.querySelector(".hero").classList.add("has-video"); };
+  v.addEventListener("loadeddata", show, { once: true });
+  if (S.heroPoster) show();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.autoplay = false; else v.play().catch(() => {});
+})();
+
 $("#yr").textContent = new Date().getFullYear();
 $("#demo").hidden = !S.demo;
 setMin();

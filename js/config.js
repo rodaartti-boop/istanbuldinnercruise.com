@@ -33,6 +33,13 @@ window.SITE = {
   transferAreas: ["Sultanahmet", "Sirkeci", "Eminönü", "Karaköy", "Beyoğlu / Taksim", "Beşiktaş", "Şişli", "Fatih"],
   maxGuests: 30,
 
+  /* Hero background video. Put an .mp4 (and optionally .webm) file in the video/ folder
+     and write its path here, e.g. "video/hero.mp4". Leave "" to show the illustration.
+     Tips: 10–30 s loop, 1920×1080, under ~8 MB, no sound needed (it plays muted). */
+  heroVideo: "",                      // TODO
+  heroVideoWebm: "",                  // optional, smaller file for Chrome/Android
+  heroPoster: "",                     // optional still image shown while the video loads, e.g. "img/hero.jpg"
+
   boat: { length: "38 m", capacity: "250", decks: "2" },  // TODO: real boat specs
 
   /* Real reviews only. Each: { name, country, stars (1-5), date "2026-11", text }.

@@ -14,6 +14,7 @@ Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML
 1. Put the real prices, WhatsApp/Telegram, phone, pier, boat specs, currency rates and review links in `js/config.js` and set `demo: false`.
 2. Check pier, times and menu texts in `js/i18n.js`.
 3. Add real photos (gallery currently shows illustrated placeholders).
+4. Optional hero video: put `hero.mp4` in `video/` and set `heroVideo` in `js/config.js`. It plays muted and looped; the illustration shows until it loads.
 
 ## Run locally
 Open `index.html` in a browser, or `python3 -m http.server` in this folder.
