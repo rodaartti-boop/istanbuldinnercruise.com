@@ -570,3 +570,6 @@ button{font:inherit;color:inherit}
 .hero{padding-inline:max(1.5vw,12px)}
 .hero-in{max-width:1200px;zoom:var(--wz,1);grid-template-columns:minmax(0,1.2fr) minmax(360px,.9fr)}
 @media (max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+
+/* top bar: same edges as the strip and sections */
+.top{padding-inline:max(1.5vw,12px,calc((100% - 1760px) / 2))}
