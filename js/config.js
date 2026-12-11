@@ -69,6 +69,14 @@ window.SITE = {
 
   /* Real reviews only. Each: { name, country, stars (1-5), date "2026-11", text }.
      While empty, the reviews section shows links to the review sites instead. */
-  reviews: [],
+  reviews: [   // sent by the owner, Dec 2026; shown in the original language
+    { name: "Jessica W.", stars: 5, date: "2026-08", text: "Booking through WhatsApp was quick and easy. We paid on board without any hassle. The dinner exceeded our expectations, and the whirling dervish performance beneath the Bosphorus Bridge was truly memorable." },
+    { name: "Daniel & Sophie", stars: 5, date: "2026-08", text: "A wonderful evening from beginning to end. Our hotel transfer arrived on time, we enjoyed a lovely window table, and the entertainment created a fantastic atmosphere throughout the night." },
+    { name: "Ahmed K.", stars: 5, date: "2026-08", text: "A fantastic experience for our family. The staff were attentive, the food was delicious, and our children were welcomed warmly. Seeing Dolmabahçe Palace illuminated at night was absolutely beautiful." },
+    { name: "Natalia V.", stars: 5, date: "2026-07", text: "A beautiful way to celebrate our anniversary. The romantic table decorations, flowers, candles and surprise cake made the evening special. We especially enjoyed the music and dancing after dinner." },
+    { name: "Ananya & Arjun", stars: 4, date: "2026-07", text: "Excellent value for money. Our vegetarian meals were arranged without any difficulty. We recommend arriving early if you would like a good window seat." },
+    { name: "Adam P.", stars: 5, date: "2026-07", text: "Communication was excellent, and the meeting instructions were very clear. The cruise departed on time, and the traditional Turkish dances and belly dance performance were fantastic." },
+    { name: "Haruka S.", stars: 5, date: "2026-06", text: "The team was very helpful and answered our questions in Japanese. Enjoying the illuminated Bosphorus Bridge from the open deck was one of the most memorable moments of our evening." }
+  ],
   reviewLinks: { google: "", tripadvisor: "" }   // TODO: profile URLs
 };

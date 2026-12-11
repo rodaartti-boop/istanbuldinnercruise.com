@@ -114,12 +114,18 @@ $("#phGrid").addEventListener("click", e => {
 });
 
 /* ---------- reviews ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rv]"); if (!b) return;
+  const g = $(".rv-grid"); if (!g) return;
+  g.scrollBy({ left: +b.dataset.rv * (document.dir === "rtl" ? -1 : 1) * (g.querySelector(".rv").offsetWidth + 18), behavior: "smooth" });
+});
+const rvDate = d => { if (!/^\d{4}-\d{2}$/.test(d || "")) return d || ""; try { return new Date(d + "-15").toLocaleDateString(L === "ar" ? "ar-EG" : L, { month: "long", year: "numeric" }); } catch { return d; } };
 function renderReviews() {
   const R = S.reviews || [];
   if (R.length) {
     const avg = (R.reduce((a, r) => a + r.stars, 0) / R.length).toFixed(1);
-    $("#rvBody").innerHTML = `<div class="rv-stats"><div><b>${avg}</b><span>${ico("i-star").repeat(5)}</span></div><div><b>${R.length}</b><span>${esc(t("nav.reviews"))}</span></div></div>
-      <div class="rv-grid">${R.map(r => `<article class="rv"><div class="stars">${ico("i-star").repeat(Math.max(1, Math.min(5, r.stars)))}</div><p>${esc(r.text)}</p><footer><b>${esc(r.name)}</b><span>${esc(r.country || "")} · ${esc(r.date || "")}</span></footer></article>`).join("")}</div>`;
+    $("#rvBody").innerHTML = `<div class="rv-stats"><div><b>${avg}</b><span>${ico("i-star").repeat(5)}</span></div><div><b>${R.length}</b><span>${esc(t("nav.reviews"))}</span></div><div class="rv-nav"><button type="button" data-rv="-1" aria-label="‹">‹</button><button type="button" data-rv="1" aria-label="›">›</button></div></div>
+      <div class="rv-grid">${R.map(r => `<article class="rv"><div class="stars" aria-label="${r.stars}/5">${ico("i-star").repeat(Math.max(1, Math.min(5, r.stars)))}${`<span class="off">${ico("i-star")}</span>`.repeat(5 - Math.max(1, Math.min(5, r.stars)))}</div><p lang="en">${esc(r.text)}</p><footer><b>${esc(r.name)}</b><span>${esc([r.country, rvDate(r.date)].filter(Boolean).join(" · "))}</span></footer></article>`).join("")}</div>`;
     return;
   }
   const links = [[S.reviewLinks.google, t("rv.google")], [S.reviewLinks.tripadvisor, t("rv.trip")]];
