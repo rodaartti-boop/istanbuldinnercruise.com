@@ -1,6 +1,6 @@
 /* Spanish. Missing keys fall back to English. */
 I18N.es = {
-  "hero.online": "Respuesta en minutos · 09:00–23:30 · 6 idiomas",
+  "hero.online": "Respuesta en minutos · 09:00–23:30 · en cualquier idioma",
   demo: "Vista previa: precios, teléfono, datos del barco y fotos son provisionales.",
   promo: "Gala de Nochevieja 2027 en el Bósforo.", "promo.cta": "Ver mesas →",
   "nav.cruise": "El crucero", "nav.menu": "Menú", "nav.boat": "El barco", "nav.show": "El espectáculo", "nav.gallery": "Galería", "nav.reviews": "Opiniones", "nav.faq": "Preguntas", "nav.nye": "Nochevieja",

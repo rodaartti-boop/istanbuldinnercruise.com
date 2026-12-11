@@ -1,6 +1,6 @@
 /* German, Russian and Arabic. Missing keys fall back to English. */
 I18N.de = {
-  "hero.online": "Antwort in wenigen Minuten · 09:00–23:30 · 6 Sprachen",
+  "hero.online": "Antwort in wenigen Minuten · 09:00–23:30 · in jeder Sprache",
   demo: "Vorschau: Preise, Telefon, Bootsdaten und Fotos sind Platzhalter.",
   promo: "Silvester-Gala 2027 auf dem Bosporus.", "promo.cta": "Tische ansehen →",
   "nav.cruise": "Die Fahrt", "nav.menu": "Menü", "nav.boat": "Unser Boot", "nav.show": "Die Show", "nav.gallery": "Galerie", "nav.reviews": "Bewertungen", "nav.faq": "FAQ", "nav.nye": "Silvester",
@@ -62,7 +62,7 @@ I18N.de = {
 };
 
 I18N.ru = {
-  "hero.online": "Ответ за несколько минут · 09:00–23:30 · 6 языков",
+  "hero.online": "Ответ за несколько минут · 09:00–23:30 · на любом языке",
   demo: "Предпросмотр: цены, телефон, данные о корабле и фото временные.",
   promo: "Новогодний гала-ужин 2027 на Босфоре.", "promo.cta": "Смотреть столики →",
   "nav.cruise": "Круиз", "nav.menu": "Меню", "nav.boat": "Корабль", "nav.show": "Шоу", "nav.gallery": "Галерея", "nav.reviews": "Отзывы", "nav.faq": "Вопросы", "nav.nye": "Новый год",
@@ -124,7 +124,7 @@ I18N.ru = {
 };
 
 I18N.ar = {
-  "hero.online": "رد خلال دقائق · 09:00–23:30 · 6 لغات",
+  "hero.online": "رد خلال دقائق · 09:00–23:30 · بكل اللغات",
   demo: "معاينة: الأسعار والهاتف وبيانات القارب والصور مؤقتة.",
   promo: "حفل رأس السنة 2027 على البوسفور.", "promo.cta": "شاهد الطاولات ←",
   "nav.cruise": "الرحلة", "nav.menu": "القائمة", "nav.boat": "قاربنا", "nav.show": "العرض", "nav.gallery": "الصور", "nav.reviews": "التقييمات", "nav.faq": "الأسئلة", "nav.nye": "رأس السنة",

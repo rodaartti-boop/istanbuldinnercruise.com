@@ -6,7 +6,7 @@
     en: {
       showPhotos: ["Whirling dervish", "Anatolian folk dance", "Dancer in traditional costume"],
       "hero.video": "Watch video",
-      trust: [{ b: "Turkish cuisine", s: "Vegetarian on request" }, { b: "Family friendly", s: "Babies 0–3 years free" }, { b: "Pay on board", s: "Cash or card · no deposit" }, { b: "Free cancellation", s: "Up to 24 h before" }, { b: "Fast replies", s: "WhatsApp · 6 languages" }],
+      trust: [{ b: "Turkish cuisine", s: "Vegetarian on request" }, { b: "Family friendly", s: "Babies 0–3 years free" }, { b: "Pay on board", s: "Cash or card · no deposit" }, { b: "Free cancellation", s: "Up to 24 h before" }, { b: "Fast replies", s: "WhatsApp · Every language" }],
       trustLicense: { b: "Licensed operator", s: "TÜRSAB {no}" },
       trustGuests: { b: "{n}+ Guests", s: "Since {y}" },
       trustGuestsNoYear: { b: "{n}+ Guests", s: "With us so far" },
@@ -39,7 +39,7 @@
     tr: {
       showPhotos: ["Semazen gösterisi", "Anadolu halk dansı", "Geleneksel kostümlü dansçı"],
       "hero.video": "Videoyu izle",
-      trust: [{ b: "Türk mutfağı", s: "İsteğe göre vejetaryen" }, { b: "Aileye uygun", s: "0–3 yaş bebekler ücretsiz" }, { b: "Teknede ödeyin", s: "Nakit veya kart · kapora yok" }, { b: "Ücretsiz iptal", s: "24 saat öncesine kadar" }, { b: "Hızlı yanıt", s: "WhatsApp · 6 dil" }],
+      trust: [{ b: "Türk mutfağı", s: "İsteğe göre vejetaryen" }, { b: "Aileye uygun", s: "0–3 yaş bebekler ücretsiz" }, { b: "Teknede ödeyin", s: "Nakit veya kart · kapora yok" }, { b: "Ücretsiz iptal", s: "24 saat öncesine kadar" }, { b: "Hızlı yanıt", s: "WhatsApp · Her dilde" }],
       trustLicense: { b: "Lisanslı operatör", s: "TÜRSAB {no}" },
       trustGuests: { b: "{n}+ misafir", s: "{y} yılından beri" },
       trustGuestsNoYear: { b: "{n}+ misafir", s: "Bugüne kadar bizimle" },
@@ -72,7 +72,7 @@
     de: {
       showPhotos: ["Tanzender Derwisch", "Anatolischer Volkstanz", "Tänzerin in traditioneller Tracht"],
       "hero.video": "Video ansehen",
-      trust: [{ b: "Türkische Küche", s: "Vegetarisch auf Wunsch" }, { b: "Familienfreundlich", s: "Babys 0–3 Jahre gratis" }, { b: "Zahlung an Bord", s: "Bar oder Karte · keine Anzahlung" }, { b: "Kostenlos stornieren", s: "Bis 24 h vorher" }, { b: "Schnelle Antwort", s: "WhatsApp · 6 Sprachen" }],
+      trust: [{ b: "Türkische Küche", s: "Vegetarisch auf Wunsch" }, { b: "Familienfreundlich", s: "Babys 0–3 Jahre gratis" }, { b: "Zahlung an Bord", s: "Bar oder Karte · keine Anzahlung" }, { b: "Kostenlos stornieren", s: "Bis 24 h vorher" }, { b: "Schnelle Antwort", s: "WhatsApp · In jeder Sprache" }],
       trustLicense: { b: "Lizenzierter Anbieter", s: "TÜRSAB {no}" },
       trustGuests: { b: "{n}+ Gäste", s: "Seit {y}" },
       trustGuestsNoYear: { b: "{n}+ Gäste", s: "Bisher an Bord" },
@@ -105,7 +105,7 @@
     ru: {
       showPhotos: ["Кружащийся дервиш", "Анатолийский народный танец", "Танцовщица в традиционном костюме"],
       "hero.video": "Смотреть видео",
-      trust: [{ b: "Турецкая кухня", s: "Вегетарианское по запросу" }, { b: "Для всей семьи", s: "Дети 0–3 лет бесплатно" }, { b: "Оплата на борту", s: "Наличные или карта · без депозита" }, { b: "Бесплатная отмена", s: "За 24 ч" }, { b: "Быстрый ответ", s: "WhatsApp · 6 языков" }],
+      trust: [{ b: "Турецкая кухня", s: "Вегетарианское по запросу" }, { b: "Для всей семьи", s: "Дети 0–3 лет бесплатно" }, { b: "Оплата на борту", s: "Наличные или карта · без депозита" }, { b: "Бесплатная отмена", s: "За 24 ч" }, { b: "Быстрый ответ", s: "WhatsApp · На любом языке" }],
       trustLicense: { b: "Лицензированный оператор", s: "TÜRSAB {no}" },
       trustGuests: { b: "{n}+ гостей", s: "С {y} года" },
       trustGuestsNoYear: { b: "{n}+ гостей", s: "Уже побывали у нас" },
@@ -138,7 +138,7 @@
     es: {
       showPhotos: ["Derviche giróvago", "Danza folclórica de Anatolia", "Bailarina con traje tradicional"],
       "hero.video": "Ver vídeo",
-      trust: [{ b: "Cocina turca", s: "Vegetariano a petición" }, { b: "Para familias", s: "Bebés de 0–3 años gratis" }, { b: "Pago a bordo", s: "Efectivo o tarjeta · sin depósito" }, { b: "Cancelación gratis", s: "Hasta 24 h antes" }, { b: "Respuesta rápida", s: "WhatsApp · 6 idiomas" }],
+      trust: [{ b: "Cocina turca", s: "Vegetariano a petición" }, { b: "Para familias", s: "Bebés de 0–3 años gratis" }, { b: "Pago a bordo", s: "Efectivo o tarjeta · sin depósito" }, { b: "Cancelación gratis", s: "Hasta 24 h antes" }, { b: "Respuesta rápida", s: "WhatsApp · En cualquier idioma" }],
       trustLicense: { b: "Operador con licencia", s: "TÜRSAB {no}" },
       trustGuests: { b: "{n}+ huéspedes", s: "Desde {y}" },
       trustGuestsNoYear: { b: "{n}+ huéspedes", s: "Ya navegaron con nosotros" },
@@ -171,7 +171,7 @@
     ar: {
       showPhotos: ["الدراويش المولوية", "رقص شعبي أناضولي", "راقصة بزي تقليدي"],
       "hero.video": "شاهد الفيديو",
-      trust: [{ b: "مطبخ تركي", s: "نباتي عند الطلب" }, { b: "مناسب للعائلات", s: "الأطفال 0–3 سنوات مجاناً" }, { b: "الدفع على القارب", s: "نقداً أو بطاقة · بدون عربون" }, { b: "إلغاء مجاني", s: "حتى 24 ساعة" }, { b: "رد سريع", s: "واتساب · 6 لغات" }],
+      trust: [{ b: "مطبخ تركي", s: "نباتي عند الطلب" }, { b: "مناسب للعائلات", s: "الأطفال 0–3 سنوات مجاناً" }, { b: "الدفع على القارب", s: "نقداً أو بطاقة · بدون عربون" }, { b: "إلغاء مجاني", s: "حتى 24 ساعة" }, { b: "رد سريع", s: "واتساب · بكل اللغات" }],
       trustLicense: { b: "مشغل مرخّص", s: "TÜRSAB {no}" },
       trustGuests: { b: "+{n} ضيف", s: "منذ {y}" },
       trustGuestsNoYear: { b: "+{n} ضيف", s: "أبحروا معنا حتى الآن" },
