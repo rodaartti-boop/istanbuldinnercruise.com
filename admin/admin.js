@@ -25,12 +25,16 @@
   const req = f => f.required !== false;
 
   /* ---------- login ---------- */
+  const setupText = m => m.why === "missing" ? "config.php bulunamadı. idc-private klasörü site klasörünün yanında olmalı. Aranan yerler: " + (m.looked || []).join("  ·  ")
+    : m.why === "invalid" ? "config.php okunamadı: dosyada yazım hatası var. Tırnakları ve satır sonlarındaki virgülleri kontrol edin (rehberdeki örneğe bakın)."
+    : "config.php bulundu ama şifre boş. 'admin_password' => '' satırında tırnakların arasına şifrenizi yazıp kaydedin.";
   function showLogin(text) { $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = text || ""; $("#pw").focus(); }
   $("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
     const r = await api("login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
     if (r.ok) { CSRF = r.csrf; $("#pw").value = ""; start(); return; }
-    $("#loginMsg").textContent = { wrong: "Şifre yanlış.", wait: "Çok fazla deneme. 15 dakika sonra tekrar deneyin.", setup: "Önce idc-private/config.php dosyasına bir şifre yazın (rehbere bakın)." }[r.error] || "Bir sorun oldu, tekrar deneyin.";
+    if (r.error === "setup") { const m = await api("me"); $("#loginMsg").textContent = setupText(m); return; }
+    $("#loginMsg").textContent = { wrong: "Şifre yanlış.", wait: "Çok fazla deneme. 15 dakika sonra tekrar deneyin." }[r.error] || "Bir sorun oldu, tekrar deneyin.";
   });
   $("#logout").onclick = async () => { if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return; await api("logout", { method: "POST" }); CSRF = ""; dirty = false; showLogin(); };
 
@@ -187,5 +191,5 @@
     for (const col of SCHEMA) for (const f of col.files) if (f.f === want) return open(f, col);
     open(SCHEMA[0].files[0], SCHEMA[0]);
   }
-  api("me").then(r => { if (r.ok) { CSRF = r.csrf; start(); } else showLogin(r.setup ? "Önce idc-private/config.php dosyasına bir şifre yazın (rehbere bakın)." : ""); }).catch(() => showLogin());
+  api("me").then(r => { if (r.ok) { CSRF = r.csrf; start(); } else showLogin(r.setup ? setupText(r) : ""); }).catch(() => showLogin());
 })();

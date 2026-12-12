@@ -8,17 +8,41 @@ declare(strict_types=1);
 
 function site_root(): string { return dirname(__DIR__, 2); }
 
-function private_dir(): string {
-  $d = getenv('IDC_PRIVATE') ?: dirname(site_root()) . '/idc-private';
-  return rtrim($d, '/');
+/* Where idc-private is. Normally next to the web folder (/home/USER/idc-private); also accepted inside it
+   (protected by its .htaccess) or in the home folder, so a slightly different upload still works. */
+function private_candidates(): array {
+  $c = [];
+  if (getenv('IDC_PRIVATE')) $c[] = getenv('IDC_PRIVATE');
+  $c[] = dirname(site_root()) . '/idc-private';
+  $c[] = site_root() . '/idc-private';
+  if (!empty($_SERVER['DOCUMENT_ROOT'])) $c[] = dirname(rtrim((string)$_SERVER['DOCUMENT_ROOT'], '/')) . '/idc-private';
+  $home = getenv('HOME') ?: (function_exists('posix_getpwuid') && function_exists('posix_geteuid') ? (posix_getpwuid(posix_geteuid())['dir'] ?? '') : '');
+  if ($home) $c[] = rtrim($home, '/') . '/idc-private';
+  return array_values(array_unique(array_map(fn($d) => rtrim($d, '/'), $c)));
 }
+
+function private_dir(): string {
+  static $d = null;
+  if ($d === null) {
+    foreach (private_candidates() as $x) if (@is_file("$x/config.php")) { $d = $x; break; }
+    $d = $d ?? private_candidates()[0];
+  }
+  return $d;
+}
+
+/* 'ok', 'missing' (no config.php found), 'invalid' (file does not return the settings list) */
+function cfg_status(): string { cfg(); return $GLOBALS['IDC_CFG_STATUS'] ?? 'missing'; }
 
 function cfg(?string $k = null) {
   static $c = null;
   if ($c === null) {
     $f = private_dir() . '/config.php';
-    $c = is_file($f) ? (require $f) : [];
-    if (!is_array($c)) $c = [];
+    $GLOBALS['IDC_CFG_STATUS'] = 'missing';
+    $c = [];
+    if (@is_file($f)) {
+      try { $r = (function ($f) { return require $f; })($f); } catch (Throwable $e) { $r = null; error_log('config.php: ' . $e->getMessage()); }
+      if (is_array($r)) { $c = $r; $GLOBALS['IDC_CFG_STATUS'] = 'ok'; } else $GLOBALS['IDC_CFG_STATUS'] = 'invalid';
+    }
   }
   return $k === null ? $c : ($c[$k] ?? null);
 }

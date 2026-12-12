@@ -42,13 +42,19 @@ function password_ok(string $pw): bool {
 
 switch ($act) {
   case 'me':
-    if (!$authed) { json_out(['ok' => false, 'setup' => (string)(cfg('admin_password') ?? '') === '']); break; }
+    if (!$authed) {
+      $st = cfg_status();
+      $why = $st === 'ok' ? ((string)(cfg('admin_password') ?? '') === '' ? 'empty' : '') : $st;
+      $out = ['ok' => false, 'setup' => $why !== '', 'why' => $why];
+      if ($why === 'missing') $out['looked'] = array_map(fn($d) => "$d/config.php", private_candidates());
+      json_out($out); break;
+    }
     json_out(['ok' => true, 'csrf' => $_SESSION['csrf']]);
     break;
 
   case 'login':
     if ($method !== 'POST') { json_out(['error' => 'method'], 405); break; }
-    if ((string)(cfg('admin_password') ?? '') === '') { json_out(['error' => 'setup'], 503); break; }
+    if ((string)(cfg('admin_password') ?? '') === '') { json_out(['error' => 'setup', 'why' => cfg_status() === 'ok' ? 'empty' : cfg_status()], 503); break; }
     if (too_many()) { json_out(['error' => 'wait'], 429); break; }
     if (!password_ok((string)(body()['password'] ?? ''))) { note_fail(); usleep(400000); json_out(['error' => 'wrong'], 401); break; }
     session_regenerate_id(true);
