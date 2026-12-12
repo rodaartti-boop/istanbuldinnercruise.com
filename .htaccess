@@ -8,9 +8,9 @@ DirectoryIndex index.html
 </FilesMatch>
 RedirectMatch 404 ^/(tests|tools|\.git)(/|$)
 
-# content saved by the panel must show at once
+# content saved by the panel and site updates must show at once
 <IfModule mod_headers.c>
-  <FilesMatch "\.json$">
+  <FilesMatch "\.(json|html|css|js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

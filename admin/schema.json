@@ -710,12 +710,6 @@
         "hint": "EUR dışındaysa tutar yukarıdaki döviz kuruyla çevrilir."
        }
       ]
-     },
-     {
-      "name": "demo",
-      "label": "\"Örnek site\" uyarısını göster",
-      "widget": "boolean",
-      "hint": "Gerçek fiyatlar ve fotoğraflar hazır olunca kapatın."
      }
     ]
    }

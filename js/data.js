@@ -7,7 +7,7 @@
   const get = f => fetch(f, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
   const isObj = v => v && typeof v === "object" && !Array.isArray(v);
   const TEXT_KEYS = { heroLead: "hero.lead", pkWhen: "pk.when", pkSub: "pk.sub" };
-  const start = () => { const s = document.createElement("script"); s.src = "js/main.js"; document.body.append(s); };
+  const start = () => { const s = document.createElement("script"); s.src = "js/main.js?v=20261212c"; document.body.append(s); };
   const langs = Object.keys(I);
   Promise.all([get("data/settings.json"), get("data/photos.json"), get("data/products.json"), ...langs.map(l => get(`data/texts/${l}.json`))])
     .then(([set, photos, prods, ...texts]) => {

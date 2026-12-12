@@ -103,7 +103,7 @@ button{font:inherit;color:inherit}
 .hero-in{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.75fr);gap:clamp(28px,5vw,80px);align-items:center}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .2);font-size:14.5px;font-weight:600;margin-bottom:22px}
 .chip svg{width:18px;height:18px;color:var(--gold)}
-.hero h1{font-size:clamp(34px,4vw,52px);line-height:1.06;margin-bottom:20px;text-shadow:0 4px 30px rgb(0 0 0 / .4)}
+.hero h1{font-size:clamp(32px,3.4vw,46px);line-height:1.06;margin-bottom:20px;text-shadow:0 4px 30px rgb(0 0 0 / .4)}
 .lead{font-size:clamp(16px,1.4vw,18px);color:#d7def0;max-width:58ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .watch{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 8px;border-radius:999px;border:1px solid rgb(255 255 255 / .3);background:rgb(255 255 255 / .06);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
@@ -115,7 +115,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.watch-i::before{animation:none}}
 .hero-price span:empty{display:none}
 .hero-price{margin-top:22px;display:flex;align-items:baseline;gap:8px;color:#c3cde2}
-.hero-price b{font-family:Marcellus,serif;font-weight:400;font-size:36px;color:#fff;line-height:1}
+.hero-price b{font-family:Marcellus,serif;font-weight:400;font-size:32px;color:#fff;line-height:1}
 .online{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:#b9c4da}
 .online i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgb(61 220 132 / .2)}
 .hero-info{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
@@ -552,7 +552,7 @@ button{font:inherit;color:inherit}
 
 
 /* trust bar: wider and roomier, like the reference screenshot */
-.trust-wrap{max-width:1380px;padding:0 max(1.5vw,12px);box-sizing:content-box}
+.trust-wrap{max-width:1320px;padding:0 max(1.5vw,12px);box-sizing:content-box}
 .trust{padding:4px 0;border-radius:28px}
 .trust li{padding:20px 26px;gap:16px}
 .trust svg{width:36px;height:36px}
@@ -572,7 +572,7 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
 
 /* top bar: same edges as the strip and sections */
-.top{padding-inline:max(1.5vw,12px,calc((100% - 1380px) / 2))}
+.top{padding-inline:max(1.5vw,12px,calc((100% - 1320px) / 2))}
 
 /* footer contact icons */
 .fc{display:flex;align-items:center;gap:10px}
