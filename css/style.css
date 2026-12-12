@@ -594,3 +594,8 @@ button{font:inherit;color:inherit}
 .pay-b p{margin:0;color:var(--mute);white-space:pre-line}
 .send:has(.card:not([hidden])) .btn{flex:1}
 #product{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+/* real logo (round badge) */
+.brand .logo{width:48px;height:48px;flex:none;border-radius:50%;display:block}
+.foot .brand .logo{width:72px;height:72px}
+.chat-h .logo{width:40px;height:40px;border-radius:50%}
+@media (max-width:600px){.brand .logo{width:40px;height:40px}}
