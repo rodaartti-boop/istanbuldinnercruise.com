@@ -585,3 +585,11 @@ button{font:inherit;color:inherit}
 @media (min-width:901px){
   #faq .narrow .faq{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:14px}
 }
+
+/* online card payment */
+.send .btn.card{flex:1 1 100%}
+.btn.card[aria-busy="true"]{opacity:.7;cursor:progress}
+.pay-b{display:grid;gap:14px;justify-items:center;padding:28px clamp(18px,3vw,30px);text-align:center}
+.pay-b h2{font-size:26px}
+.pay-b p{margin:0;color:var(--mute);white-space:pre-line}
+.send:has(.card:not([hidden])) .btn{flex:1}

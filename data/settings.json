@@ -50,6 +50,10 @@
     "decks": "2"
   },
   "reservationsUrl": "",
+  "payment": {
+    "enabled": false,
+    "currency": "EUR"
+  },
   "reviews": [],
   "reviewLinks": {
     "google": "",

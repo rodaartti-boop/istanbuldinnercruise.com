@@ -11,6 +11,7 @@ if (!S.currencies[CUR]) CUR = "EUR";
 const t = k => T[k] ?? EN[k] ?? "";
 const money = eur => { const c = S.currencies[CUR]; return c.s + Math.round(eur * c.r).toLocaleString("en-US"); };
 const PRICE = { ...P, nye: N.std, nyeChild: N.child };
+const PAY = !!(S.payment && S.payment.enabled);   // online card payment (iyzico, netlify/functions)
 const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => PRICE[k] != null ? money(PRICE[k]) : "");
 
 /* ---------- Istanbul time ---------- */
@@ -193,6 +194,8 @@ function renderModal() {
   $$(".pane").forEach(p => { p.hidden = +p.dataset.pane !== step; });
   $("#back").style.visibility = step ? "visible" : "hidden";
   $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
+  $("#sendCard").hidden = !PAY; $("#emailBox").hidden = !PAY;
+  $("#payInfo").textContent = t(PAY ? "bk.payinfo2" : "bk.payinfo");
   if (step === 3) renderSummary();
 }
 function openBk(product, table) {
@@ -230,6 +233,8 @@ function check() {
   if (step === 2) {
     if (!$("#b-name").value.trim()) return t("err.name");
     if ($("#b-phone").value.replace(/\D/g, "").length < 7) return t("err.phone");
+    const em = $("#b-email").value.trim();
+    if (em && !EMAIL.test(em)) return t("err.email");
   }
   return "";
 }
@@ -241,6 +246,7 @@ $("#next").onclick = () => {
 };
 $("#back").onclick = () => { step = Math.max(0, step - 1); $("#bkErr").hidden = true; renderModal(); };
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function rows() {
   const m = t("msg"), tb = t("tables"), dr = t("drinks");
   const r = [
@@ -255,6 +261,7 @@ function rows() {
     st.cake ? [m.cake, t("yes")] : null,
     [m.name, $("#b-name").value.trim()],
     [m.phone, $("#b-phone").value.trim()],
+    $("#b-email").value.trim() ? [t("f.email"), $("#b-email").value.trim()] : null,
     $("#b-hotel").value.trim() ? [m.hotel, $("#b-hotel").value.trim()] : null,
     $("#b-note").value.trim() ? [m.note, $("#b-note").value.trim()] : null
   ];
@@ -285,6 +292,41 @@ function logBooking(channel) {
     name: v("#b-name"), phone: v("#b-phone"), hotel: v("#b-hotel"), note: v("#b-note"), totalEur: total(), currency: CUR, lang: L };
   try { fetch(S.reservationsUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).catch(() => {}); } catch (e) {}
 }
+/* ---------- online card payment ----------
+   The server works out the price again, opens an iyzico payment page and we go there.
+   After paying, iyzico sends the guest back to /?odeme=ok&ref=... or /?odeme=hata. */
+const showErr = msg => { $("#bkErr").textContent = msg; $("#bkErr").hidden = !msg; };
+$("#sendCard").onclick = async () => {
+  const btn = $("#sendCard");
+  if (btn.getAttribute("aria-busy") === "true") return;
+  const v = id => $(id).value.trim();
+  if (!EMAIL.test(v("#b-email"))) { step = 2; renderModal(); showErr(t("err.email.card")); $("#b-email").focus(); return; }
+  showErr("");
+  btn.setAttribute("aria-busy", "true");
+  try {
+    const r = await fetch("/api/odeme/baslat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table, drinks: st.drinks,
+      transfer: st.transfer, area: st.area, cake: st.cake, name: v("#b-name"), phone: v("#b-phone"), email: v("#b-email"),
+      hotel: v("#b-hotel"), note: v("#b-note"), lang: L }) });
+    const d = await r.json().catch(() => ({}));
+    if (d.url) { location.href = d.url; return; }
+    const known = { date: "err.date", past: "err.past", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email.card" };
+    showErr(known[d.error] ? t(known[d.error]) : t("pay.down"));
+  } catch (e) { showErr(t("pay.down")); }
+  btn.removeAttribute("aria-busy");
+};
+function payResult() {
+  const q = new URLSearchParams(location.search), res = q.get("odeme");
+  if (!res) return;
+  const ref = (q.get("ref") || "").replace(/[^A-Z0-9-]/g, "");
+  const ok = res === "ok";
+  $("#payResT").textContent = t(ok ? "pay.ok" : "pay.fail");
+  $("#payResP").textContent = t(ok ? "pay.ok.p" : "pay.fail.p").replace("{ref}", ref.replace(/-/g, "\u2011"));
+  history.replaceState(null, "", location.pathname + location.hash);
+  const dlg = $("#payRes");
+  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+}
+$("[data-close-pay]").onclick = () => { const d = $("#payRes"); d.close ? d.close() : d.removeAttribute("open"); };
 $("#sendWa").onclick = () => { logBooking("WhatsApp"); go(waUrl(message())); };
 $("#sendTg").onclick = async () => {
   logBooking("Telegram");
@@ -375,6 +417,7 @@ setMin();
 const saved = store.get("idc-lang");
 setLang(GEO.initial(saved), true);
 if (!saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
+payResult();
 onScroll();
 
 /* show slideshow: fades every 5 s while visible, pauses on hover */

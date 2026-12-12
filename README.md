@@ -12,6 +12,14 @@ Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML
 - Booking requests can also be copied to a Google Sheet: `admin/rezervasyon-apps-script.gs`.
 - Owner guide (Turkish): `admin/REHBER.md`.
 
+## Online card payment (iyzico)
+Off by default. When `payment.enabled` is true in `data/settings.json` (panel: *Online kartla ödeme*), the booking summary shows **Pay by card**.
+- `netlify/functions/odeme-baslat.mjs` – `POST /api/odeme/baslat`: re-computes the price from `data/settings.json` (`netlify/lib/fiyat.mjs`, same formula as `total()` in `js/main.js`), stores the booking in Netlify Blobs, opens an iyzico Checkout Form and returns its `paymentPageUrl`.
+- `netlify/functions/odeme-sonuc.mjs` – `POST /api/odeme/sonuc?ref=…`: iyzico's callback. Retrieves the result with the secret key, checks status, basket, currency and amount, marks the booking paid, copies it to the Google Sheet and redirects to `/?odeme=ok&ref=…` or `/?odeme=hata`.
+- Environment variables on Netlify: `IYZICO_API_KEY`, `IYZICO_SECRET_KEY`, `TABLO_ANAHTARI` (shared with the Apps Script), optional `IYZICO_BASE_URL` (default sandbox; live `https://api.iyzipay.com`).
+- Tests (no network): `npm install && npm test`.
+- Needs Netlify (or another host with functions); GitHub Pages can only serve the static part.
+
 ## Files
 - `index.html` – page structure
 - `css/style.css` – design
@@ -32,4 +40,4 @@ Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML
 Open `index.html` in a browser, or `python3 -m http.server` in this folder.
 
 ## Hosting
-Works on any static host (GitHub Pages, Netlify, Cloudflare Pages).
+Works on any static host (GitHub Pages, Netlify, Cloudflare Pages). Online card payment needs Netlify (`netlify.toml`).

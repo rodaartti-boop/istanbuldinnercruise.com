@@ -346,13 +346,14 @@
     <section class="pane" data-pane="2" hidden>
       <label class="f"><span data-i18n="f.name"></span><input type="text" id="b-name" autocomplete="name"></label>
       <label class="f"><span data-i18n="f.phone"></span><input type="tel" id="b-phone" autocomplete="tel" placeholder="+44 7700 900000"></label>
+      <label class="f" id="emailBox" hidden><span data-i18n="f.email"></span><input type="email" id="b-email" autocomplete="email" placeholder="name@example.com"></label>
       <label class="f"><span data-i18n="f.hotel"></span><input type="text" id="b-hotel"></label>
       <label class="f"><span data-i18n="f.note"></span><textarea id="b-note" rows="2"></textarea></label>
     </section>
 
     <section class="pane" data-pane="3" hidden>
       <dl class="sum" id="sum"></dl>
-      <p class="fine" data-i18n="bk.payinfo"></p>
+      <p class="fine" id="payInfo" data-i18n="bk.payinfo"></p>
     </section>
 
     <p class="err" id="bkErr" role="alert" hidden></p>
@@ -361,6 +362,7 @@
       <button type="button" class="btn ghost" id="back" data-i18n="bk.back"></button>
       <button type="button" class="btn" id="next" data-i18n="bk.next"></button>
       <div class="send" id="send" hidden>
+        <button type="button" class="btn card" id="sendCard" hidden><svg><use href="#i-card"/></svg><span data-i18n="bk.card"></span></button>
         <button type="button" class="btn wa" id="sendWa"><svg><use href="#i-wa"/></svg>WhatsApp</button>
         <button type="button" class="btn tg" id="sendTg"><svg><use href="#i-tg"/></svg>Telegram</button>
       </div>
@@ -368,6 +370,7 @@
   </form>
 </dialog>
 
+<dialog class="modal pay" id="payRes" aria-labelledby="payResT"><div class="pay-b"><h2 id="payResT"></h2><p id="payResP"></p><button type="button" class="btn" data-close-pay>OK</button></div></dialog>
 <dialog class="modal lb" id="lb"><button type="button" class="x" data-close aria-label="Close">×</button><div id="lbBody"></div></dialog>
 
 <script src="js/config.js"></script>

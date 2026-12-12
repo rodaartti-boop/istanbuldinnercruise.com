@@ -172,6 +172,14 @@ collections:
               - { name: google, label: Google profil linki, widget: string, required: false }
               - { name: tripadvisor, label: Tripadvisor linki, widget: string, required: false }
           - { name: reservationsUrl, label: Rezervasyon tablosu adresi (Google Apps Script), widget: string, required: false, hint: "Rehberdeki adımlarla aldığınız https://script.google.com/... adresi. Boşsa rezervasyonlar sadece WhatsApp/Telegram'a gider." }
+          - name: payment
+            label: Online kartla ödeme (iyzico)
+            widget: object
+            collapsed: true
+            hint: "Önce rehberdeki \"Online kartla ödeme\" adımlarını yapın (iyzico anahtarları Netlify'a girilmeli). Anahtarlar yokken açarsanız düğme hata verir."
+            fields:
+              - { name: enabled, label: "Sitede \"Kartla öde\" düğmesini göster", widget: boolean, default: false }
+              - { name: currency, label: Kartından çekilecek para birimi, widget: select, options: [EUR, USD, GBP, TRY], default: EUR, hint: "EUR dışındaysa tutar yukarıdaki döviz kuruyla çevrilir." }
           - { name: demo, label: "\"Örnek site\" uyarısını göster", widget: boolean, hint: "Gerçek fiyatlar ve fotoğraflar hazır olunca kapatın." }
 
   - name: photos
