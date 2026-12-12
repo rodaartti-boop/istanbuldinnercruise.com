@@ -70,6 +70,7 @@ function renderAll() {
   if (NYE && /^\d{4}-\d{2}-\d{2}$/.test(NYE.date)) { try { $('#nye [data-i18n="nye.eyebrow"]').textContent = new Date(NYE.date + "T12:00:00").toLocaleDateString(L === "ar" ? "ar-EG" : L, { day: "numeric", month: "long", year: "numeric" }); } catch (e) {} }
   list("#tiers", NYE ? t("tiers").filter((x, i) => PR.tables(NYE).includes(["std", "win", "vip"][i])) : [], x => { const i = t("tiers").indexOf(x), k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(NYE.tableMode === "perAdult" ? PR.tablePrice(NYE, k) : NYE.adult + PR.tablePrice(NYE, k))}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
   list("#faqList", t("faq"), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`);
+  $("#ftLic").textContent = S.license ? ` · TÜRSAB ${L === "tr" ? "Belge No" : "Licence No"}: ${S.license}` : "";
   $("#contactLine").innerHTML = `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> · <span>${esc(S.address)}</span>`;
   const fc = (ic, html) => `<li class="fc"><span class="fc-i fc-${ic}">${ico("i-" + ic)}</span>${html}</li>`;
   $("#ftContact").innerHTML = [
