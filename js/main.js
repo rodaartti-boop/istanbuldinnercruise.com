@@ -1,0 +1,380 @@
+{
+const S = window.SITE, P = S.prices, N = S.nye, D = window.I18N, EN = D.en;
+let slIdx = 0, slTimer = null, slSeen = false;   // show slideshow state
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+let L = "en", T = EN, CUR = store.get("idc-cur") || "EUR";
+if (!S.currencies[CUR]) CUR = "EUR";
+const t = k => T[k] ?? EN[k] ?? "";
+const money = eur => { const c = S.currencies[CUR]; return c.s + Math.round(eur * c.r).toLocaleString("en-US"); };
+const PRICE = { ...P, nye: N.std, nyeChild: N.child };
+const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => PRICE[k] != null ? money(PRICE[k]) : "");
+
+/* ---------- Istanbul time ---------- */
+function istNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour % 24 };
+}
+
+/* ---------- booking state ---------- */
+const st = { product: "night", date: "", adults: 2, kids: 0, babies: 0, table: "std", drinks: "soft", transfer: false, area: S.transferAreas[0], cake: false };
+function total(s = st) {
+  const pax = s.adults + s.kids;
+  let x = s.transfer ? pax * P.transfer : 0;
+  if (s.cake) x += P.cake;
+  if (s.product === "nye") return x + s.adults * N[s.table] + s.kids * N.child;
+  x += s.adults * P.adult + s.kids * P.child + s.babies * P.baby;
+  if (s.drinks === "alc") x += s.adults * P.drinks;
+  if (s.table === "win") x += P.window;
+  if (s.table === "vip") x += P.vip;
+  return x;
+}
+
+/* ---------- render text ---------- */
+function applyText() {
+  $$("[data-i18n]").forEach(el => { el.textContent = fill(t(el.dataset.i18n)); });
+  $$("[data-price]").forEach(el => { el.textContent = money(PRICE[el.dataset.price]); });
+}
+const list = (sel, arr, fn) => { $(sel).innerHTML = (arr || []).map(fn).join(""); };
+const ico = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+
+function renderAll() {
+  applyText();
+  list("#heroInfo", t("heroInfo"), x => `<li>${ico("i-check")}${esc(x.b)} · ${esc(x.s)}</li>`);
+  const tr = t("trust").slice(0, 5), sub = (o, m) => ({ b: o.b.replace(/\{(\w+)\}/g, (_, k) => m[k]), s: o.s.replace(/\{(\w+)\}/g, (_, k) => m[k]) });
+  if (S.license) tr[0] = sub(t("trustLicense"), { no: S.license });          // only real numbers from config.js
+  if (S.guests) tr[1] = sub(t(S.since ? "trustGuests" : "trustGuestsNoYear"), { n: (+String(S.guests).replace(/\D/g, "")).toLocaleString(L === "ar" ? "en" : L), y: S.since });
+  list("#trust", tr, (x, i) => `<li>${ico([S.license ? "i-shield" : "i-dish", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
+  list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
+  list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`);
+  list("#addons", [["ex.drinks", P.drinks, "per.adult", ADD_IC[0]], ["ex.transfer", P.transfer, "per.person", ADD_IC[1]], ["ex.window", P.window, "per.booking", ADD_IC[2]], ["ex.vip", P.vip, "per.booking", ADD_IC[3]]],
+    a => `<li><span class="ai">${a[3]}</span><div><b>${esc(t(a[0]))}</b><small>+${money(a[1])} ${esc(t(a[2]))}</small></div></li>`);
+  $("#kidsNote").textContent = fill(t("kids.note"));
+  renderPhotos();
+  list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
+  $("#boatArt").innerHTML = S.boatVideo
+    ? `<button type="button" class="vid" id="boatVid" aria-label="${esc(t("boat.watch"))}"><img src="${esc(S.boatPoster)}" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-l">${esc(t("boat.watch"))}</span></button>`
+    : ART("boatSide", t("boat.title"));
+  list("#incList", t("inc"), (x, i) => `<li><span class="ic">${INC_ICONS[i] || ""}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  const SP = S.showPhotos || [];
+  $("#showArt").innerHTML = SP.length
+    ? `<div class="slides" id="slides">${SP.map((n, i) => `<figure class="sl${i ? "" : " on"}"><img src="img/photos/${n}-sm.jpg" srcset="img/photos/${n}-sm.jpg 560w, img/photos/${n}.jpg 1080w" sizes="(max-width:900px) 92vw, 560px" alt="${esc(t("showPhotos")[i] || "")}" loading="lazy" decoding="async"><figcaption>${esc(t("showPhotos")[i] || "")}</figcaption></figure>`).join("")}
+      <button type="button" class="sl-nav prev" aria-label="‹">‹</button><button type="button" class="sl-nav next" aria-label="›">›</button>
+      <div class="sl-dots">${SP.map((_, i) => `<button type="button" aria-label="${i + 1}"${i ? "" : ' class="on"'}></button>`).join("")}</div></div>`
+    : ART("stage", t("show.title"));
+  initSlides();
+  list("#acts", t("acts"), x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
+  list("#gal", t("gallery").slice(0, 11), (c, i) => `<button type="button" class="gi${i === 0 ? " big" : i === 7 || i === 10 ? " wide" : ""}" data-g="${i}">${pic(GAL_PH[i], GAL[i], c, ![0, 7, 10].includes(i))}<span class="cap"><b>${esc(c)}</b>${S.demo && !PH[GAL_PH[i]] ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
+  renderReviews();
+  list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
+  list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
+  list("#faqList", t("faq"), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`);
+  $("#contactLine").innerHTML = `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> · <span>${esc(S.address)}</span>`;
+  const fc = (ic, html) => `<li class="fc"><span class="fc-i fc-${ic}">${ico("i-" + ic)}</span>${html}</li>`;
+  $("#ftContact").innerHTML = [
+    fc("wa", `<a href="#" data-wa>WhatsApp</a>`),
+    fc("tg", `<a href="#" data-tg>Telegram</a>`),
+    S.instagram ? fc("ig", `<a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a>`) : "",
+    fc("phone", `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a>`),
+    fc("mail", `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`),
+    fc("pin", `<span>${esc(S.address)}</span>`)
+  ].join("");
+  renderModal();
+  updateTotals();
+}
+
+const ADD_IC = [
+  '<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M5 17V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 13h14M7 21v-2M17 21v-2M4 17h16"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+];
+const INC_ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3v5M8 5v3M16 5v3"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M7 3h10l-1 18H8zM7.5 8h9"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M3 17h18l-3 4H6zM6 17V9h12v8M9 9V5h6v4"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>'
+];
+const GAL = ["boat", "dining", "window", "meze", "main", "dining", "dervish", "folk", "belly", "bridge", "tower", "deck"];
+const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "main-dishes", "dining-room", "dervish", "folk-dance", "belly-dance", "bridge-night", "maidens-tower"];
+
+/* ---------- photos ---------- */
+const PH = S.photos || {};
+const pic = (key, art, cap, small) => PH[key]
+  ? `<img src="img/photos/${PH[key]}${small ? "-sm" : ""}.jpg" alt="${esc(cap)}" loading="lazy" decoding="async">`
+  : ART(art, cap);
+const PK_PHOTOS = ["bosphorus-table", "mezze", "main-dishes", "window-table", "table-for-two"];
+function renderPhotos() {
+  const caps = t("pkPhotos");
+  $("#phGrid").innerHTML = PK_PHOTOS.map((k, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(k, "dining", caps[i], i !== 0).replace(' loading="lazy"', i === 0 ? "" : ' loading="lazy"')}<span>${esc(caps[i])}</span></button>`).join("");
+}
+$("#phGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-ph]"); if (!b) return;
+  const i = +b.dataset.ph, c = t("pkPhotos")[i];
+  openLb(`<figure class="lb-fig">${pic(PK_PHOTOS[i], "dining", c)}<figcaption>${esc(c)}</figcaption></figure>`);
+});
+
+/* ---------- reviews ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rv]"); if (!b) return;
+  const g = $(".rv-grid"); if (!g) return;
+  g.scrollBy({ left: +b.dataset.rv * (document.dir === "rtl" ? -1 : 1) * (g.querySelector(".rv").offsetWidth + 18), behavior: "smooth" });
+});
+const rvDate = d => { if (!/^\d{4}-\d{2}$/.test(d || "")) return d || ""; try { return new Date(d + "-15").toLocaleDateString(L === "ar" ? "ar-EG" : L, { month: "long", year: "numeric" }); } catch { return d; } };
+function renderReviews() {
+  const R = S.reviews || [];
+  if (R.length) {
+    const avg = (R.reduce((a, r) => a + r.stars, 0) / R.length).toFixed(1);
+    $("#rvBody").innerHTML = `<div class="rv-stats"><div><b>${avg}</b><span>${ico("i-star").repeat(5)}</span></div><div><b>${R.length}</b><span>${esc(t("nav.reviews"))}</span></div><div class="rv-nav"><button type="button" data-rv="-1" aria-label="‹">‹</button><button type="button" data-rv="1" aria-label="›">›</button></div></div>
+      <div class="rv-grid">${R.map(r => `<article class="rv"><div class="stars" aria-label="${r.stars}/5">${ico("i-star").repeat(Math.max(1, Math.min(5, r.stars)))}${`<span class="off">${ico("i-star")}</span>`.repeat(5 - Math.max(1, Math.min(5, r.stars)))}</div><p lang="en">${esc(r.text)}</p><footer><b>${esc(r.name)}</b><span>${esc([r.country, rvDate(r.date)].filter(Boolean).join(" · "))}</span></footer></article>`).join("")}</div>`;
+    return;
+  }
+  const links = [[S.reviewLinks.google, t("rv.google")], [S.reviewLinks.tripadvisor, t("rv.trip")]];
+  $("#rvBody").innerHTML = `<div class="rv-empty"><div class="stars big">${ico("i-star").repeat(5)}</div><p>${esc(t("rv.empty"))}</p><div class="row-btns">${links.map(([u, n]) => u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span class="btn ghost off">${esc(n)}</span>`).join("")}</div></div>`;
+}
+
+/* ---------- steppers (shared by planner and modal) ---------- */
+function syncCounters() {
+  $$(".step[data-k]").forEach(s => { s.querySelector("output").textContent = st[s.dataset.k]; });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".step[data-k] button");
+  if (!b) return;
+  const k = b.closest(".step").dataset.k, d = +b.dataset.d;
+  if (d > 0 && st.adults + st.kids + st.babies >= S.maxGuests) return;
+  st[k] = Math.max(k === "adults" ? 1 : 0, st[k] + d);
+  syncCounters(); updateTotals();
+});
+function updateTotals() {
+  syncCounters();
+  $("#q-total").textContent = money(total());
+  $("#bkTotal").textContent = money(total());
+}
+
+/* ---------- planner ---------- */
+const qDate = $("#q-date"), bDate = $("#b-date");
+function setMin() { const d = istNow().date; qDate.min = d; bDate.min = d; }
+qDate.addEventListener("change", () => { st.date = qDate.value; });
+$("#planner").addEventListener("submit", e => { e.preventDefault(); st.date = qDate.value; openBk("night"); });
+
+/* ---------- booking modal ---------- */
+const bk = $("#bk");
+let step = 0;
+function renderModal() {
+  list("#steps", t("steps"), (x, i) => `<li class="${i === step ? "on" : i < step ? "done" : ""}"><span>${i + 1}</span>${esc(x)}</li>`);
+  const tb = t("tables"), dr = t("drinks");
+  const tPrice = k => st.product === "nye" ? `${money(N[k])} ${t("per.person")}` : (k === "std" ? "" : "+" + money(k === "win" ? P.window : P.vip));
+  list("#tableOpts", ["std", "win", "vip"], k => `<button type="button" class="opt${st.table === k ? " on" : ""}" data-table-opt="${k}"><b>${esc(tb[k][0])}</b><small>${esc(tb[k][1])}</small><em>${esc(tPrice(k))}</em></button>`);
+  list("#drinkOpts", ["soft", "alc"], k => `<button type="button" class="opt${st.drinks === k ? " on" : ""}" data-drink-opt="${k}"><b>${esc(dr[k][0])}</b><small>${esc(dr[k][1])}</small><em>${k === "alc" ? "+" + money(P.drinks) + " " + esc(t("per.adult")) : ""}</em></button>`);
+  $("#drinkBox").hidden = st.product === "nye";
+  $$("#product button").forEach(b => b.classList.toggle("on", b.dataset.v === st.product));
+  $$("#transfer button").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === st.transfer));
+  $("#areaBox").hidden = !st.transfer;
+  $("#b-area").innerHTML = S.transferAreas.map(a => `<option${a === st.area ? " selected" : ""}>${esc(a)}</option>`).join("");
+  $("#cakeP").textContent = "+" + money(P.cake);
+  $("#b-cake").checked = st.cake;
+  bDate.value = st.date; bDate.disabled = st.product === "nye";
+  $$(".pane").forEach(p => { p.hidden = +p.dataset.pane !== step; });
+  $("#back").style.visibility = step ? "visible" : "hidden";
+  $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
+  if (step === 3) renderSummary();
+}
+function openBk(product, table) {
+  st.product = product;
+  if (product === "nye") { st.date = N.date; st.drinks = "soft"; }
+  else if (st.date === N.date) st.date = qDate.value || "";
+  if (table) st.table = table;
+  step = 0; $("#bkErr").hidden = true;
+  renderModal(); updateTotals();
+  if (typeof bk.showModal === "function") bk.showModal(); else bk.setAttribute("open", "");
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if (o) { e.preventDefault(); openBk(o.dataset.open, o.dataset.table); }
+});
+const closeBk = () => bk.close ? bk.close() : bk.removeAttribute("open");
+$("#bkClose").onclick = closeBk;
+bk.addEventListener("click", e => { if (e.target === bk) closeBk(); });
+$("#product").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { openBk(b.dataset.v); } });
+$("#tableOpts").addEventListener("click", e => { const b = e.target.closest("[data-table-opt]"); if (b) { st.table = b.dataset.tableOpt; renderModal(); updateTotals(); } });
+$("#drinkOpts").addEventListener("click", e => { const b = e.target.closest("[data-drink-opt]"); if (b) { st.drinks = b.dataset.drinkOpt; renderModal(); updateTotals(); } });
+$("#transfer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.transfer = b.dataset.v === "1"; renderModal(); updateTotals(); } });
+$("#b-area").addEventListener("change", e => { st.area = e.target.value; });
+$("#b-cake").addEventListener("change", e => { st.cake = e.target.checked; updateTotals(); });
+bDate.addEventListener("change", () => { st.date = bDate.value; qDate.value = bDate.value; });
+
+function check() {
+  const now = istNow();
+  if (step === 0) {
+    if (!st.date) return t("err.date");
+    if (st.date < now.date) return t("err.past");
+    if (st.date === now.date && now.hour >= S.sameDayCutoff) return t("err.cutoff");
+  }
+  if (step === 1 && st.transfer && st.date === now.date && now.hour >= S.transferCutoff) return t("err.transfer");
+  if (step === 2) {
+    if (!$("#b-name").value.trim()) return t("err.name");
+    if ($("#b-phone").value.replace(/\D/g, "").length < 7) return t("err.phone");
+  }
+  return "";
+}
+$("#next").onclick = () => {
+  const err = check();
+  $("#bkErr").textContent = err; $("#bkErr").hidden = !err;
+  if (err) return;
+  step++; renderModal();
+};
+$("#back").onclick = () => { step = Math.max(0, step - 1); $("#bkErr").hidden = true; renderModal(); };
+
+function rows() {
+  const m = t("msg"), tb = t("tables"), dr = t("drinks");
+  const r = [
+    [m.product, t(st.product === "nye" ? "bk.nye" : "bk.night")],
+    [m.date, st.date],
+    [m.adults, st.adults],
+    st.kids ? [m.kids, st.kids] : null,
+    st.babies ? [m.babies, st.babies] : null,
+    [m.table, tb[st.table][0]],
+    st.product === "night" ? [m.drinks, dr[st.drinks][0]] : null,
+    [m.transfer, st.transfer ? `${t("yes")} · ${st.area}` : t("no")],
+    st.cake ? [m.cake, t("yes")] : null,
+    [m.name, $("#b-name").value.trim()],
+    [m.phone, $("#b-phone").value.trim()],
+    $("#b-hotel").value.trim() ? [m.hotel, $("#b-hotel").value.trim()] : null,
+    $("#b-note").value.trim() ? [m.note, $("#b-note").value.trim()] : null
+  ];
+  return r.filter(Boolean);
+}
+function renderSummary() {
+  $("#sum").innerHTML = rows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `<div class="grand"><dt>${esc(t("msg").total)}</dt><dd>${money(total())}${CUR !== "EUR" ? ` <small>(€${total()})</small>` : ""}</dd></div>`;
+}
+function message() {
+  const m = t("msg");
+  return [m.hello, "", ...rows().map(([k, v]) => `${k}: ${v}`), `${m.total}: ${money(total())}${CUR !== "EUR" ? ` (€${total()})` : ""}`].join("\n");
+}
+
+/* ---------- WhatsApp / Telegram ---------- */
+const waUrl = text => `https://wa.me/${S.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+const tgUrl = () => `https://t.me/${S.telegram}`;
+function go(url) {
+  let w = null;
+  try { w = window.open(url, "_blank", "noopener"); } catch (e) {}
+  if (!w) location.href = url;
+}
+$("#sendWa").onclick = () => go(waUrl(message()));
+$("#sendTg").onclick = async () => {
+  try { await navigator.clipboard.writeText(message()); } catch (e) {}
+  go(tgUrl());
+};
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-wa]"), g = e.target.closest("[data-tg]");
+  if (w) { e.preventDefault(); go(waUrl(t("msg").ask)); }
+  if (g) { e.preventDefault(); go(tgUrl()); }
+});
+
+/* ---------- lightbox & policies ---------- */
+const lb = $("#lb");
+const openLb = html => { $("#lbBody").innerHTML = html; lb.showModal ? lb.showModal() : lb.setAttribute("open", ""); };
+lb.addEventListener("click", e => { if (e.target === lb || e.target.closest("[data-close]")) lb.close(); });
+$("#gal").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  const i = +b.dataset.g, c = t("gallery")[i];
+  openLb(`<figure class="lb-fig">${pic(GAL_PH[i], GAL[i], c)}<figcaption>${esc(c)}</figcaption></figure>`);
+});
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-policy]"); if (!p) return;
+  e.preventDefault();
+  const k = p.dataset.policy, name = t({ privacy: "lg.privacy", terms: "lg.terms", cancel: "lg.cancel" }[k]);
+  openLb(`<div class="policy"><h2>${esc(name)}</h2>${(t("policy")[k] || []).map(x => `<p>${esc(x)}</p>`).join("")}</div>`);
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#boatVid, [data-video]")) return;
+  openLb(`<video class="lb-video" src="${esc(S.boatVideo)}" poster="${esc(S.boatPoster)}" controls autoplay playsinline preload="auto"></video>`);
+  const v = $("#lbBody video"); if (v) v.play().catch(() => {});
+});
+lb.addEventListener("close", () => { const v = $("#lbBody video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } $("#lbBody").innerHTML = ""; });
+
+/* ---------- header, chat, sticky ---------- */
+const burger = $("#burger"), nav = $("#nav");
+burger.onclick = () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+const chat = $("#chat"), chatBtn = $("#chatBtn");
+const toggleChat = open => { chat.hidden = !open; chatBtn.setAttribute("aria-expanded", open); };
+chatBtn.onclick = () => toggleChat(chat.hidden);
+$("#chatX").onclick = () => toggleChat(false);
+const onScroll = () => {
+  const y = scrollY;
+  $("#top").classList.toggle("solid", y > 30);
+  document.body.classList.toggle("past-hero", y > $(".hero").offsetHeight - 80);
+};
+addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- currency & language ---------- */
+$("#cur").innerHTML = Object.entries(S.currencies).map(([k, c]) => `<option value="${k}">${k}</option>`).join("");
+$("#cur").value = CUR;
+$("#cur").addEventListener("change", e => { CUR = e.target.value; store.set("idc-cur", CUR); renderAll(); });
+function setLang(l, auto) {
+  L = D[l] ? l : "en"; T = D[L];
+  document.documentElement.lang = L;
+  document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("#lang").value = L;
+  if (!auto) store.set("idc-lang", L);
+  renderAll();
+}
+$("#lang").addEventListener("change", e => setLang(e.target.value));
+
+/* ---------- hero video ---------- */
+(() => {
+  if (!S.heroVideo) return;
+  const box = $("#heroVideo"), v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("preload", "metadata");
+  if (S.heroPoster) v.poster = S.heroPoster;
+  if (S.heroVideoWebm) { const w = document.createElement("source"); w.src = S.heroVideoWebm; w.type = "video/webm"; v.append(w); }
+  const m = document.createElement("source"); m.src = S.heroVideo; m.type = "video/mp4"; v.append(m);
+  box.append(v);
+  const show = () => { box.hidden = false; document.querySelector(".hero").classList.add("has-video"); };
+  v.addEventListener("loadeddata", show, { once: true });
+  if (S.heroPoster) show();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.autoplay = false; else v.play().catch(() => {});
+})();
+
+/* scale sections proportionally so they line up with the trust strip (max 1760px) */
+const setZoom = () => { const pad = Math.max(innerWidth * .015, 12), w = Math.min(1760, innerWidth - 2 * pad); document.documentElement.style.setProperty("--wz", Math.max(1, w / 1200).toFixed(4)); };
+setZoom(); addEventListener("resize", setZoom);
+
+$("#yr").textContent = new Date().getFullYear();
+$("#demo").hidden = !S.demo;
+setMin();
+const saved = store.get("idc-lang");
+setLang(GEO.initial(saved), true);
+if (!saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
+onScroll();
+
+/* show slideshow: fades every 5 s while visible, pauses on hover */
+function initSlides() {
+  clearInterval(slTimer); slTimer = null;
+  const box = $("#slides"); if (!box) return;
+  const figs = [...box.querySelectorAll(".sl")], dots = [...box.querySelectorAll(".sl-dots button")];
+  const go = i => { slIdx = (i + figs.length) % figs.length; figs.forEach((f, k) => f.classList.toggle("on", k === slIdx)); dots.forEach((d, k) => d.classList.toggle("on", k === slIdx)); };
+  go(slIdx);
+  const stop = () => { clearInterval(slTimer); slTimer = null; };
+  const start = () => { stop(); if (slSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches) slTimer = setInterval(() => go(slIdx + 1), 5000); };
+  box.querySelector(".prev").onclick = () => { go(slIdx - 1); start(); };
+  box.querySelector(".next").onclick = () => { go(slIdx + 1); start(); };
+  dots.forEach((d, k) => d.onclick = () => { go(k); start(); });
+  box.onmouseenter = stop; box.onmouseleave = start;
+  let x0 = null;
+  box.ontouchstart = e => { x0 = e.touches[0].clientX; };
+  box.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(slIdx + (dx < 0 ? 1 : -1) * (document.dir === "rtl" ? -1 : 1)); start(); } x0 = null; };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { slSeen = e.isIntersecting; slSeen ? start() : stop(); }), { threshold: .3 }).observe(box);
+  else { slSeen = true; start(); }
+}
+}
