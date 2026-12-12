@@ -445,8 +445,8 @@ $("#lang").addEventListener("change", e => setLang(e.target.value));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.autoplay = false; else v.play().catch(() => {});
 })();
 
-/* scale sections proportionally so they line up with the trust strip (max 1760px) */
-const setZoom = () => { const pad = Math.max(innerWidth * .015, 12), w = Math.min(1760, innerWidth - 2 * pad); document.documentElement.style.setProperty("--wz", Math.max(1, w / 1200).toFixed(4)); };
+/* scale sections proportionally so they line up with the trust strip (max 1380px, so the page never looks oversized) */
+const setZoom = () => { const pad = Math.max(innerWidth * .015, 12), w = Math.min(1380, innerWidth - 2 * pad); document.documentElement.style.setProperty("--wz", Math.max(1, w / 1200).toFixed(4)); };
 setZoom(); addEventListener("resize", setZoom);
 
 $("#yr").textContent = new Date().getFullYear();
