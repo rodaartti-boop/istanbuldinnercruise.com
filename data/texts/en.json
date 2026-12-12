@@ -1,0 +1,168 @@
+{
+  "heroLead": "A full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
+  "heroInfo": [
+    {
+      "b": "21:00 – 23:45",
+      "s": "Boarding from 20:00"
+    },
+    {
+      "b": "Pay on Board",
+      "s": "Card or cash, no deposit"
+    },
+    {
+      "b": "Free Cancellation",
+      "s": "Up to 24 hours before"
+    }
+  ],
+  "trust": [
+    {
+      "b": "Turkish Cuisine",
+      "s": "Vegetarian on request"
+    },
+    {
+      "b": "Family Friendly",
+      "s": "Babies 0–3 years free"
+    },
+    {
+      "b": "Pay on Board",
+      "s": "Cash or card · no deposit"
+    },
+    {
+      "b": "Free Cancellation",
+      "s": "Up to 24 h before"
+    },
+    {
+      "b": "Fast Replies",
+      "s": "WhatsApp · Every language"
+    }
+  ],
+  "menu": [
+    {
+      "n": "Starter",
+      "d": "Turkish Appetizer Mezze Plate"
+    },
+    {
+      "n": "Hot Appetizers",
+      "d": "The Speciality of the Day"
+    },
+    {
+      "n": "Main Dishes",
+      "d": "Grilled Chicken Breast, Grilled Seasonal Fish Fillet or Grilled Meatballs, Served with Vegetables and Rice"
+    },
+    {
+      "n": "Salad",
+      "d": "Salad from Our Garden"
+    },
+    {
+      "n": "Fruit",
+      "d": "Seasonal Fresh Fruits"
+    },
+    {
+      "n": "Drinks",
+      "d": "Unlimited Soft Drinks"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "19:15",
+      "h": "Hotel Pick-Up",
+      "d": "For transfer guests, from the central districts."
+    },
+    {
+      "t": "20:00",
+      "h": "Boarding",
+      "d": "At Kabataş or Eminönü pier. Show your WhatsApp confirmation and take your table, the mezze is already served."
+    },
+    {
+      "t": "21:00",
+      "h": "Departure and Dinner",
+      "d": "We sail past Dolmabahçe Palace. The main dish arrives as the lit Bosphorus Bridge comes into view."
+    },
+    {
+      "t": "22:00",
+      "h": "Live Show",
+      "d": "Whirling dervish, Anatolian folk dances and belly dance, then the DJ."
+    },
+    {
+      "t": "23:45",
+      "h": "Back at the Pier",
+      "d": "We return to the same pier between 23:45 and 00:00. Transfer guests are taken to their hotel."
+    }
+  ],
+  "inc": [
+    {
+      "h": "Dinner Menu",
+      "d": "Mezze plate, hot appetizer, main dish, garden salad and fresh fruit."
+    },
+    {
+      "h": "Live Turkish Night Show",
+      "d": "Folk dances, whirling dervish and belly dance."
+    },
+    {
+      "h": "Unlimited Soft Drinks",
+      "d": "Water, juice and soft drinks all evening."
+    },
+    {
+      "h": "Three-Hour Route",
+      "d": "From the old city to Rumeli Fortress and back."
+    },
+    {
+      "h": "DJ and Dance Floor",
+      "d": "After the show the floor is yours."
+    },
+    {
+      "h": "Friendly Crew",
+      "d": "Hosts who speak English, Spanish, Russian, German and Arabic."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I pay in advance?",
+      "a": "No. You book by WhatsApp or Telegram and pay on board, in cash (euro, dollar or lira) or by card."
+    },
+    {
+      "q": "Where do we board?",
+      "a": "Usually at Kabataş or Eminönü pier. The exact pier and a map pin come with your WhatsApp confirmation. Please arrive by 20:00."
+    },
+    {
+      "q": "Can I cancel or change the date?",
+      "a": "Yes, free of charge up to 24 hours before departure. Just send us a message."
+    },
+    {
+      "q": "Is hotel pick-up available?",
+      "a": "Yes, from central districts such as Sultanahmet, Sirkeci, Taksim and Beşiktaş. Same-day pick-up must be booked before 17:00."
+    },
+    {
+      "q": "Can I book for tonight?",
+      "a": "Yes, until 19:00. After that, message us on WhatsApp and we will check availability."
+    },
+    {
+      "q": "Is it suitable for children?",
+      "a": "Yes. Babies up to 3 are free, children from 4 to 11 pay a reduced price. Child menus are available."
+    },
+    {
+      "q": "Is the food halal? Vegetarian?",
+      "a": "All meat is halal. Vegetarian, vegan and gluten-free menus are prepared if you tell us when booking."
+    },
+    {
+      "q": "Are drinks included?",
+      "a": "Unlimited soft drinks are included. Alcohol is available as a package or from the bar."
+    },
+    {
+      "q": "Is there a dress code?",
+      "a": "Smart casual. Evenings on the water can be cool, so bring a light jacket."
+    },
+    {
+      "q": "What if the weather is bad?",
+      "a": "The dining room is enclosed and heated. If the port authority stops boats, we move your booking or cancel at no cost."
+    },
+    {
+      "q": "Can you help with a birthday or proposal?",
+      "a": "Yes. Tell us in the booking note: we prepare a cake, a window table and an announcement."
+    },
+    {
+      "q": "Is the boat accessible?",
+      "a": "The dining deck is on the main level. Tell us in advance and the crew will help with boarding."
+    }
+  ]
+}

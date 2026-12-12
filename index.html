@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261212c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -148,24 +148,7 @@
   <div class="wrap">
     <p class="eyebrow" data-i18n="pk.eyebrow"></p>
     <h2 class="h" data-i18n="pk.title"></h2>
-    <div class="pkg">
-      <div class="pk-photos">
-        <div class="pk-top"><span class="badge" data-i18n="pk.popular"></span><span class="badge alt" data-i18n="pk.when"></span></div>
-        <div class="ph-grid" id="phGrid"></div>
-      </div>
-      <div class="pkg-card" id="menu">
-        <div class="pk-head">
-          <div><h3 data-i18n="pk.name"></h3><p class="pn" data-i18n="pk.sub"></p></div>
-          <p class="price"><b data-price="adult"></b><span data-i18n="per.person"></span></p>
-        </div>
-        <ul class="feat" id="pkFeat"></ul>
-        <div class="pk-cols">
-          <div><h4 data-i18n="pk.menu"></h4><ul class="menu-list" id="menuList"></ul></div>
-          <div><h4 data-i18n="pk.addons"></h4><ul class="addons" id="addons"></ul><p class="kids-note" id="kidsNote"></p></div>
-        </div>
-        <div class="row-btns pk-btns"><button class="btn big" type="button" data-open="night" data-i18n="cta.book"></button><a class="btn big ghost" href="#" data-wa data-i18n="cta.question"></a></div>
-      </div>
-    </div>
+    <div id="pkgs"></div>
   </div>
 </section>
 
@@ -326,7 +309,7 @@
     <ol class="steps" id="steps"></ol>
 
     <section class="pane" data-pane="0">
-      <div class="seg" id="product"><button type="button" data-v="night" data-i18n="bk.night"></button><button type="button" data-v="nye" data-i18n="bk.nye"></button></div>
+      <div class="seg" id="product"></div>
       <label class="f"><span data-i18n="f.date"></span><input type="date" id="b-date"></label>
       <div class="ctrs">
         <div class="ctr"><span><b data-i18n="f.adults"></b><small data-i18n="f.adults.n"></small></span><div class="step" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
@@ -348,13 +331,14 @@
     <section class="pane" data-pane="2" hidden>
       <label class="f"><span data-i18n="f.name"></span><input type="text" id="b-name" autocomplete="name"></label>
       <label class="f"><span data-i18n="f.phone"></span><input type="tel" id="b-phone" autocomplete="tel" placeholder="+44 7700 900000"></label>
+      <label class="f" id="emailBox" hidden><span data-i18n="f.email"></span><input type="email" id="b-email" autocomplete="email" placeholder="name@example.com"></label>
       <label class="f"><span data-i18n="f.hotel"></span><input type="text" id="b-hotel"></label>
       <label class="f"><span data-i18n="f.note"></span><textarea id="b-note" rows="2"></textarea></label>
     </section>
 
     <section class="pane" data-pane="3" hidden>
       <dl class="sum" id="sum"></dl>
-      <p class="fine" data-i18n="bk.payinfo"></p>
+      <p class="fine" id="payInfo" data-i18n="bk.payinfo"></p>
     </section>
 
     <p class="err" id="bkErr" role="alert" hidden></p>
@@ -363,6 +347,7 @@
       <button type="button" class="btn ghost" id="back" data-i18n="bk.back"></button>
       <button type="button" class="btn" id="next" data-i18n="bk.next"></button>
       <div class="send" id="send" hidden>
+        <button type="button" class="btn card" id="sendCard" hidden><svg><use href="#i-card"/></svg><span data-i18n="bk.card"></span></button>
         <button type="button" class="btn wa" id="sendWa"><svg><use href="#i-wa"/></svg>WhatsApp</button>
         <button type="button" class="btn tg" id="sendTg"><svg><use href="#i-tg"/></svg>Telegram</button>
       </div>
@@ -370,15 +355,17 @@
   </form>
 </dialog>
 
+<dialog class="modal pay" id="payRes" aria-labelledby="payResT"><div class="pay-b"><h2 id="payResT"></h2><p id="payResP"></p><button type="button" class="btn" data-close-pay>OK</button></div></dialog>
 <dialog class="modal lb" id="lb"><button type="button" class="x" data-close aria-label="Close">×</button><div id="lbBody"></div></dialog>
 
-<script src="js/config.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/i18n-more.js"></script>
-<script src="js/i18n-es.js"></script>
-<script src="js/content.js"></script>
-<script src="js/geo.js"></script>
-<script src="js/art.js"></script>
-<script src="js/main.js"></script>
+<script src="js/config.js?v=20261212c"></script>
+<script src="js/i18n.js?v=20261212c"></script>
+<script src="js/i18n-more.js?v=20261212c"></script>
+<script src="js/i18n-es.js?v=20261212c"></script>
+<script src="js/content.js?v=20261212c"></script>
+<script src="js/price.js?v=20261212c"></script>
+<script src="js/geo.js?v=20261212c"></script>
+<script src="js/art.js?v=20261212c"></script>
+<script src="js/data.js?v=20261212c"></script>
 </body>
 </html>

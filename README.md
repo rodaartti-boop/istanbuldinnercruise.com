@@ -2,6 +2,22 @@
 
 Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML, CSS and JavaScript.
 
+## Hosting: cPanel (PHP)
+Built for shared cPanel hosting (ShockHosting). No build step, no Node on the server.
+- `admin/` – admin panel: `index.html` + `admin.js` (forms built from `schema.json`), `api.php` (password login, save `data/*.json`, photo upload with resize to WebP). Each save backs up the old file.
+- `api/odeme-baslat.php`, `api/odeme-sonuc.php` – iyzico card payment (Checkout Form). The price is recomputed on the server (`api/lib/price.php`, a PHP copy of `js/price.js`). `api/lib/` is not web-accessible (`.htaccess`).
+- Secrets live outside the web root in `~/idc-private/config.php` (template: `tools/cpanel/config.php`): admin password, iyzico keys, sheet key. Card bookings: `~/idc-private/odemeler/`, panel backups: `~/idc-private/yedek/`.
+- `tools/build-cpanel-zip.sh` builds the upload zip (`public_html/` + `idc-private/`). Owner guide in Turkish: `admin/REHBER.md`.
+- Tests: `php tests/payment-test.php` (payment flow with fake iyzico), `node tests/price-parity.mjs` (page and server prices agree).
+
+## Content
+- `data/products.json` – tour packages (panel → Ürünler): name, texts, photos, prices, table options, alcohol package, transfer; `nye` renders in the gala section. Price formula: `js/price.js`
+- `data/settings.json` – extras shared by all tours (transfer, cake), currency rates, contact, transfer areas, trust numbers, real reviews, `reservationsUrl`, `payment`
+- `data/photos.json` – show slideshow, gallery (image + caption in every language + size)
+- `data/texts/<lang>.json` – hero, menu, evening programme, trust strip, included items, FAQ for each language
+- `js/data.js` loads these over the defaults in `config.js` / `content.js`, then starts `main.js`. **Edit content in `data/` (or the panel), not in `config.js` / `content.js`, or the panel values will win.**
+- Booking requests can also be copied to a Google Sheet: `admin/rezervasyon-apps-script.gs`.
+
 ## Files
 - `index.html` – page structure
 - `css/style.css` – design
@@ -22,4 +38,4 @@ Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML
 Open `index.html` in a browser, or `python3 -m http.server` in this folder.
 
 ## Hosting
-Works on any static host (GitHub Pages, Netlify, Cloudflare Pages).
+cPanel shared hosting with PHP (see "Hosting: cPanel" above). The static pages alone also work on any static host, without the panel and card payment.
