@@ -5,9 +5,36 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yönetim Paneli · Istanbul Dinner Cruise</title>
-  <link rel="icon" href="../img/favicon.svg">
+  <link rel="icon" href="../img/favicon-32.png">
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <div id="login" class="login" hidden>
+    <form id="loginForm" class="card">
+      <img src="../img/logo-96.png" alt="" width="64" height="64">
+      <h1>Yönetim Paneli</h1>
+      <label>Şifre<input type="password" id="pw" autocomplete="current-password" required></label>
+      <button type="submit" class="btn">Giriş yap</button>
+      <p class="msg" id="loginMsg" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <div class="brand"><img src="../img/logo-96.png" alt="" width="36" height="36"><b>Yönetim Paneli</b></div>
+      <nav id="nav"></nav>
+      <div class="side-foot"><a href="../" target="_blank" rel="noopener">Siteyi aç ↗</a><button type="button" id="logout" class="link">Çıkış</button></div>
+    </aside>
+    <main>
+      <header class="bar">
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Menü">☰</button>
+        <h2 id="title"></h2>
+        <span class="msg" id="saveMsg" role="status"></span>
+        <button type="button" id="save" class="btn" disabled>Kaydet</button>
+      </header>
+      <div id="form" class="form"></div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
 </body>
 </html>

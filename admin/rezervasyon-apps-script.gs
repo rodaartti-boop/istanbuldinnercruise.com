@@ -8,7 +8,7 @@
 // Yeni talepte e-posta almak isterseniz adresinizi yazın (boş bırakırsanız e-posta gönderilmez).
 const BILDIRIM_EPOSTA = "";
 
-// Kartla ödeme: Netlify'daki TABLO_ANAHTARI ile aynı uzun rastgele yazı (rehber: "Online kartla ödeme").
+// Kartla ödeme: idc-private/config.php içindeki tablo_anahtari ile aynı uzun rastgele yazı (rehber: "Online kartla ödeme").
 // Sadece bu anahtarı bilen sunucu satırı "Ödendi" diye yazabilir; başkası sahte ödeme satırı ekleyemez.
 const ODEME_ANAHTARI = "";
 

@@ -35,7 +35,7 @@ window.SITE = {
   maxGuests: 30,
 
   /* Online card payment (iyzico). Turned on in the panel (data/settings.json → payment) once the
-     iyzico keys are set on Netlify. See admin/REHBER.md → "Online kartla ödeme". */
+     iyzico keys are in ~/idc-private/config.php. See admin/REHBER.md → "Online kartla ödeme". */
   payment: { enabled: false, currency: "EUR" },
 
   /* Opening language. By default it is chosen from the visitor's time zone and browser language.

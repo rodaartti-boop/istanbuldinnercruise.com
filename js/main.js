@@ -18,7 +18,7 @@ const t = k => T[k] ?? EN[k] ?? "";
 const money = eur => { const c = S.currencies[CUR]; return c.s + Math.round(eur * c.r).toLocaleString("en-US"); };
 const lt = o => typeof o === "string" ? o : (o && (o[L] || o.en || o.tr)) || "";   // text in the current language
 const PRICE = { adult: MAIN.adult, child: MAIN.child, baby: MAIN.baby, drinks: MAIN.drinks, window: MAIN.win, vip: MAIN.vip, transfer: P.transfer, cake: P.cake, nye: NYE && NYE.adult, nyeChild: NYE && NYE.child };
-const PAY = !!(S.payment && S.payment.enabled);   // online card payment (iyzico, netlify/functions)
+const PAY = !!(S.payment && S.payment.enabled);   // online card payment (iyzico, api/odeme-*.php)
 const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => PRICE[k] != null ? money(PRICE[k]) : "");
 
 /* ---------- Istanbul time ---------- */
@@ -342,7 +342,7 @@ $("#sendCard").onclick = async () => {
   showErr("");
   btn.setAttribute("aria-busy", "true");
   try {
-    const r = await fetch("/api/odeme/baslat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    const r = await fetch("api/odeme-baslat.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
       product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table, drinks: st.drinks,
       transfer: st.transfer, area: st.area, cake: st.cake, name: v("#b-name"), phone: v("#b-phone"), email: v("#b-email"),
       hotel: v("#b-hotel"), note: v("#b-note"), lang: L }) });

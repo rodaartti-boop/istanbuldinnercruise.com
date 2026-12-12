@@ -1,5 +1,5 @@
 /* Products (tour packages) and the price formula, shared by the page (js/main.js)
-   and the payment server (netlify/lib/fiyat.mjs imports this same file).
+   and, as a PHP copy, the payment server (api/lib/price.php; tests/price-parity.mjs checks they agree).
    Products come from data/products.json (panel → Ürünler). Without that file they are
    built from prices / nye in config.js or data/settings.json. */
 (function (root) {

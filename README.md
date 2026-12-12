@@ -2,24 +2,21 @@
 
 Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML, CSS and JavaScript.
 
-## Admin panel
-`/admin` (Sveltia CMS, free, GitHub sign-in) edits the JSON files in `data/`; each save is a commit and the host republishes.
-- `data/products.json` – tour packages (panel → Ürünler): name, texts, photos, prices, table options, alcohol package, transfer; `nye` renders in the gala section. Price formula: `js/price.js`, shared with the payment server
-- `data/settings.json` – extras shared by all tours (transfer, cake), currency rates, contact, transfer areas, trust numbers, real reviews, `reservationsUrl`
+## Hosting: cPanel (PHP)
+Built for shared cPanel hosting (ShockHosting). No build step, no Node on the server.
+- `admin/` – admin panel: `index.html` + `admin.js` (forms built from `schema.json`), `api.php` (password login, save `data/*.json`, photo upload with resize to WebP). Each save backs up the old file.
+- `api/odeme-baslat.php`, `api/odeme-sonuc.php` – iyzico card payment (Checkout Form). The price is recomputed on the server (`api/lib/price.php`, a PHP copy of `js/price.js`). `api/lib/` is not web-accessible (`.htaccess`).
+- Secrets live outside the web root in `~/idc-private/config.php` (template: `tools/cpanel/config.php`): admin password, iyzico keys, sheet key. Card bookings: `~/idc-private/odemeler/`, panel backups: `~/idc-private/yedek/`.
+- `tools/build-cpanel-zip.sh` builds the upload zip (`public_html/` + `idc-private/`). Owner guide in Turkish: `admin/REHBER.md`.
+- Tests: `php tests/payment-test.php` (payment flow with fake iyzico), `node tests/price-parity.mjs` (page and server prices agree).
+
+## Content
+- `data/products.json` – tour packages (panel → Ürünler): name, texts, photos, prices, table options, alcohol package, transfer; `nye` renders in the gala section. Price formula: `js/price.js`
+- `data/settings.json` – extras shared by all tours (transfer, cake), currency rates, contact, transfer areas, trust numbers, real reviews, `reservationsUrl`, `payment`
 - `data/photos.json` – show slideshow, gallery (image + caption in every language + size)
 - `data/texts/<lang>.json` – hero, menu, evening programme, trust strip, included items, FAQ for each language
 - `js/data.js` loads these over the defaults in `config.js` / `content.js`, then starts `main.js`. **Edit content in `data/` (or the panel), not in `config.js` / `content.js`, or the panel values will win.**
-- Uploads go to `img/uploads/` (converted to WebP, max 1800 px).
 - Booking requests can also be copied to a Google Sheet: `admin/rezervasyon-apps-script.gs`.
-- Owner guide (Turkish): `admin/REHBER.md`.
-
-## Online card payment (iyzico)
-Off by default. When `payment.enabled` is true in `data/settings.json` (panel: *Online kartla ödeme*), the booking summary shows **Pay by card**.
-- `netlify/functions/odeme-baslat.mjs` – `POST /api/odeme/baslat`: re-computes the price from `data/settings.json` (`netlify/lib/fiyat.mjs`, same formula as `total()` in `js/main.js`), stores the booking in Netlify Blobs, opens an iyzico Checkout Form and returns its `paymentPageUrl`.
-- `netlify/functions/odeme-sonuc.mjs` – `POST /api/odeme/sonuc?ref=…`: iyzico's callback. Retrieves the result with the secret key, checks status, basket, currency and amount, marks the booking paid, copies it to the Google Sheet and redirects to `/?odeme=ok&ref=…` or `/?odeme=hata`.
-- Environment variables on Netlify: `IYZICO_API_KEY`, `IYZICO_SECRET_KEY`, `TABLO_ANAHTARI` (shared with the Apps Script), optional `IYZICO_BASE_URL` (default sandbox; live `https://api.iyzipay.com`).
-- Tests (no network): `npm install && npm test`.
-- Needs Netlify (or another host with functions); GitHub Pages can only serve the static part.
 
 ## Files
 - `index.html` – page structure
@@ -41,4 +38,4 @@ Off by default. When `payment.enabled` is true in `data/settings.json` (panel: *
 Open `index.html` in a browser, or `python3 -m http.server` in this folder.
 
 ## Hosting
-Works on any static host (GitHub Pages, Netlify, Cloudflare Pages). Online card payment needs Netlify (`netlify.toml`).
+cPanel shared hosting with PHP (see "Hosting: cPanel" above). The static pages alone also work on any static host, without the panel and card payment.

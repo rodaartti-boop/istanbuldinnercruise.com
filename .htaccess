@@ -1,0 +1,16 @@
+# cPanel / Apache / LiteSpeed
+Options -Indexes
+DirectoryIndex index.html
+
+# notes and scripts are not served
+<FilesMatch "\.(md|gs|sh|mjs)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(tests|tools|\.git)(/|$)
+
+# content saved by the panel must show at once
+<IfModule mod_headers.c>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
