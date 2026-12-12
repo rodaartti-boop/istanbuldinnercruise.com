@@ -1,5 +1,11 @@
 {
-const S = window.SITE, P = S.prices, N = S.nye, D = window.I18N, EN = D.en;
+const S = window.SITE, P = S.prices, D = window.I18N, EN = D.en;
+/* Products (tour packages) from data/products.json, see js/price.js */
+const PR = window.IDC_PRICE;
+let PRODS = PR.products(window.PRODUCT_LIST, S);
+if (!PRODS.length) PRODS = PR.products(null, S);
+const prod = id => PRODS.find(p => p.id === id) || PRODS[0];
+const MAIN = PRODS.find(p => p.type === "daily") || PRODS[0], NYE = PRODS.find(p => p.id === "nye");
 let slIdx = 0, slTimer = null, slSeen = false;   // show slideshow state
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -10,7 +16,8 @@ let L = "en", T = EN, CUR = store.get("idc-cur") || "EUR";
 if (!S.currencies[CUR]) CUR = "EUR";
 const t = k => T[k] ?? EN[k] ?? "";
 const money = eur => { const c = S.currencies[CUR]; return c.s + Math.round(eur * c.r).toLocaleString("en-US"); };
-const PRICE = { ...P, nye: N.std, nyeChild: N.child };
+const lt = o => typeof o === "string" ? o : (o && (o[L] || o.en || o.tr)) || "";   // text in the current language
+const PRICE = { adult: MAIN.adult, child: MAIN.child, baby: MAIN.baby, drinks: MAIN.drinks, window: MAIN.win, vip: MAIN.vip, transfer: P.transfer, cake: P.cake, nye: NYE && NYE.adult, nyeChild: NYE && NYE.child };
 const PAY = !!(S.payment && S.payment.enabled);   // online card payment (iyzico, netlify/functions)
 const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => PRICE[k] != null ? money(PRICE[k]) : "");
 
@@ -21,18 +28,9 @@ function istNow() {
 }
 
 /* ---------- booking state ---------- */
-const st = { product: "night", date: "", adults: 2, kids: 0, babies: 0, table: "std", drinks: "soft", transfer: false, area: S.transferAreas[0], cake: false };
-function total(s = st) {
-  const pax = s.adults + s.kids;
-  let x = s.transfer ? pax * P.transfer : 0;
-  if (s.cake) x += P.cake;
-  if (s.product === "nye") return x + s.adults * N[s.table] + s.kids * N.child;
-  x += s.adults * P.adult + s.kids * P.child + s.babies * P.baby;
-  if (s.drinks === "alc") x += s.adults * P.drinks;
-  if (s.table === "win") x += P.window;
-  if (s.table === "vip") x += P.vip;
-  return x;
-}
+const st = { product: MAIN.id, date: "", adults: 2, kids: 0, babies: 0, table: "std", drinks: "soft", transfer: false, area: S.transferAreas[0], cake: false };
+const total = (s = st) => PR.total(s, PRODS, S);
+const pName = p => lt(p.name) || t(p.id === "nye" ? "bk.nye" : "bk.night");
 
 /* ---------- render text ---------- */
 function applyText() {
@@ -49,12 +47,7 @@ function renderAll() {
   if (S.license) tr[0] = sub(t("trustLicense"), { no: S.license });          // only real numbers from config.js
   if (S.guests) tr[1] = sub(t(S.since ? "trustGuests" : "trustGuestsNoYear"), { n: (+String(S.guests).replace(/\D/g, "")).toLocaleString(L === "ar" ? "en" : L), y: S.since });
   list("#trust", tr, (x, i) => `<li>${ico([S.license ? "i-shield" : "i-dish", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
-  list("#pkFeat", t("pkFeat"), x => `<li>${ico("i-check")}${esc(x)}</li>`);
-  list("#menuList", t("menu"), x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`);
-  list("#addons", [["ex.drinks", P.drinks, "per.adult", ADD_IC[0]], ["ex.transfer", P.transfer, "per.person", ADD_IC[1]], ["ex.window", P.window, "per.booking", ADD_IC[2]], ["ex.vip", P.vip, "per.booking", ADD_IC[3]]],
-    a => `<li><span class="ai">${a[3]}</span><div><b>${esc(t(a[0]))}</b><small>+${money(a[1])} ${esc(t(a[2]))}</small></div></li>`);
-  $("#kidsNote").textContent = fill(t("kids.note"));
-  renderPhotos();
+  renderPackages();
   list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
@@ -73,7 +66,9 @@ function renderAll() {
   list("#gal", galList(), (it, i) => `<button type="button" class="gi${it.size === "big" || it.size === "wide" ? " " + it.size : ""}" data-g="${i}">${pic(it, it.size !== "big" && it.size !== "wide")}<span class="cap"><b>${esc(capOf(it.caption))}</b>${S.demo && !it.image ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
   renderReviews();
   list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
-  list("#tiers", t("tiers"), (x, i) => { const k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(N[k])}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
+  $("#nye").hidden = !NYE; $$('a[href="#nye"]').forEach(a => { a.hidden = !NYE; });
+  if (NYE && /^\d{4}-\d{2}-\d{2}$/.test(NYE.date)) { try { $('#nye [data-i18n="nye.eyebrow"]').textContent = new Date(NYE.date + "T12:00:00").toLocaleDateString(L === "ar" ? "ar-EG" : L, { day: "numeric", month: "long", year: "numeric" }); } catch (e) {} }
+  list("#tiers", NYE ? t("tiers").filter((x, i) => PR.tables(NYE).includes(["std", "win", "vip"][i])) : [], x => { const i = t("tiers").indexOf(x), k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(NYE.tableMode === "perAdult" ? PR.tablePrice(NYE, k) : NYE.adult + PR.tablePrice(NYE, k))}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
   list("#faqList", t("faq"), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`);
   $("#contactLine").innerHTML = `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}">${esc(S.phone)}</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> · <span>${esc(S.address)}</span>`;
   const fc = (ic, html) => `<li class="fc"><span class="fc-i fc-${ic}">${ico("i-" + ic)}</span>${html}</li>`;
@@ -112,22 +107,55 @@ const GAL_PH = ["bosphorus-table", "table-for-two", "window-table", "mezze", "ma
 const PH = S.photos || {}, PHOTOS = window.PHOTOS || {};
 const src = s => String(s || "").replace(/^\/+/, "");
 const small = s => /^img\/photos\/[^/]+\.jpg$/.test(s) && !/-sm\.jpg$/.test(s) ? s.replace(/\.jpg$/, "-sm.jpg") : s;   // img/photos/NAME.jpg has a NAME-sm.jpg
-const capOf = c => typeof c === "string" ? c : (c && (c[L] || c.en)) || "";
+const capOf = lt;
 const phImg = k => PH[k] ? `img/photos/${PH[k]}.jpg` : "";
 const PK_PHOTOS = ["bosphorus-table", "mezze", "main-dishes", "window-table", "table-for-two"];
-const pkList = () => Array.isArray(PHOTOS.package) ? PHOTOS.package : PK_PHOTOS.map((k, i) => ({ image: phImg(k), caption: t("pkPhotos")[i] || "" }));
+const pkList = p => Array.isArray(p.photos) ? p.photos.filter(x => x && x.image) : p === MAIN && !window.PRODUCT_LIST ? PK_PHOTOS.map((k, i) => ({ image: phImg(k), art: "dining", caption: t("pkPhotos")[i] || "" })) : [];
 const showList = () => Array.isArray(PHOTOS.show) ? PHOTOS.show.filter(x => x && x.image) : (S.showPhotos || []).map((n, i) => ({ image: `img/photos/${n}.jpg`, caption: t("showPhotos")[i] || "" }));
 const galList = () => Array.isArray(PHOTOS.gallery) ? PHOTOS.gallery.map((x, i) => ({ art: GAL[i % GAL.length], ...x }))
   : t("gallery").slice(0, 11).map((c, i) => ({ image: phImg(GAL_PH[i]), art: GAL[i], size: i === 0 ? "big" : i === 7 || i === 10 ? "wide" : "", caption: c }));
 const pic = (it, sm, eager) => it.image
   ? `<img src="${esc(sm ? small(src(it.image)) : src(it.image))}" alt="${esc(capOf(it.caption))}"${eager ? "" : ' loading="lazy"'} decoding="async">`
   : ART(it.art || "dining", capOf(it.caption));
-function renderPhotos() {
-  $("#phGrid").innerHTML = pkList().map((it, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(it, i !== 0, i === 0)}<span>${esc(capOf(it.caption))}</span></button>`).join("");
+
+/* ---------- package cards: one per product (the New Year's gala "nye" has its own section) ---------- */
+function renderPackages() {
+  const cards = PRODS.filter(p => p !== NYE);
+  $("#pkgs").innerHTML = cards.map((p, n) => {
+    const old = !window.PRODUCT_LIST && p === MAIN;   // no data/products.json: texts from the language files
+    const ph = pkList(p), feats = old ? t("pkFeat") : (p.features || []).map(f => lt(f && f.text !== undefined ? f.text : f)).filter(Boolean);
+    if (old) p = { ...p, name: t("pk.name"), badge: t("pk.popular"), when: t("pk.when"), description: t("pk.sub") };
+    const fixed = p.type === "date" && p.date ? (() => { try { return new Date(p.date + "T12:00:00").toLocaleDateString(L === "ar" ? "ar-EG" : L, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return p.date; } })() : "";
+    const per = p.tableMode === "perAdult" ? "per.person" : "per.booking";
+    const adds = [
+      p.drinks ? ["ex.drinks", p.drinks, "per.adult", ADD_IC[0]] : null,
+      p.transfer && P.transfer ? ["ex.transfer", P.transfer, "per.person", ADD_IC[1]] : null,
+      p.win != null ? ["ex.window", p.tableMode === "perAdult" ? p.win - p.adult : p.win, p.tableMode === "perAdult" ? "per.adult" : per, ADD_IC[2]] : null,
+      p.vip != null ? ["ex.vip", p.tableMode === "perAdult" ? p.vip - p.adult : p.vip, p.tableMode === "perAdult" ? "per.adult" : per, ADD_IC[3]] : null
+    ].filter(a => a && a[1] > 0);
+    const badges = [lt(p.badge), lt(p.when) || fixed].filter(Boolean);
+    const menu = p.showMenu ? `<div><h4>${esc(t("pk.menu"))}</h4><ul class="menu-list">${t("menu").map(x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`).join("")}</ul></div>` : "";
+    const addHtml = `<div><h4>${esc(t("pk.addons"))}</h4><ul class="addons">${adds.map(a => `<li><span class="ai">${a[3]}</span><div><b>${esc(t(a[0]))}</b><small>+${money(a[1])} ${esc(t(a[2]))}</small></div></li>`).join("")}</ul><p class="kids-note">${esc(String(t("kids.note")).replace(/\{child\}/g, money(p.child)))}</p></div>`;
+    return `<div class="pkg" data-pid="${esc(p.id)}">
+      <div class="pk-photos">
+        ${badges.length ? `<div class="pk-top">${badges.map((b, i) => `<span class="badge${i || !lt(p.badge) ? " alt" : ""}">${esc(b)}</span>`).join("")}</div>` : ""}
+        <div class="ph-grid">${ph.length ? ph.map((it, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(it, i !== 0, i === 0 && n === 0)}<span>${esc(capOf(it.caption))}</span></button>`).join("") : `<div class="ph wide">${ART("dining", pName(p))}</div>`}</div>
+      </div>
+      <div class="pkg-card"${n === 0 ? ' id="menu"' : ""}>
+        <div class="pk-head">
+          <div><h3>${esc(pName(p))}</h3><p class="pn">${esc(lt(p.description))}</p></div>
+          <p class="price"><b>${money(p.adult)}</b><span>${esc(t("per.person"))}</span></p>
+        </div>
+        ${feats.length ? `<ul class="feat">${feats.map(x => `<li>${ico("i-check")}${esc(x)}</li>`).join("")}</ul>` : ""}
+        <div class="pk-cols">${menu}${addHtml}</div>
+        <div class="row-btns pk-btns"><button class="btn big" type="button" data-open="${esc(p.id)}">${esc(t("cta.book"))}</button><a class="btn big ghost" href="#" data-wa>${esc(t("cta.question"))}</a></div>
+      </div>
+    </div>`;
+  }).join("");
 }
-$("#phGrid").addEventListener("click", e => {
+$("#pkgs").addEventListener("click", e => {
   const b = e.target.closest("[data-ph]"); if (!b) return;
-  const it = pkList()[+b.dataset.ph]; if (!it) return;
+  const p = prod(b.closest("[data-pid]").dataset.pid), it = pkList(p)[+b.dataset.ph]; if (!it) return;
   openLb(`<figure class="lb-fig">${pic(it)}<figcaption>${esc(capOf(it.caption))}</figcaption></figure>`);
 });
 
@@ -172,7 +200,7 @@ function updateTotals() {
 const qDate = $("#q-date"), bDate = $("#b-date");
 function setMin() { const d = istNow().date; qDate.min = d; bDate.min = d; }
 qDate.addEventListener("change", () => { st.date = qDate.value; });
-$("#planner").addEventListener("submit", e => { e.preventDefault(); st.date = qDate.value; openBk("night"); });
+$("#planner").addEventListener("submit", e => { e.preventDefault(); st.date = qDate.value; openBk(MAIN.id); });
 
 /* ---------- booking modal ---------- */
 const bk = $("#bk");
@@ -180,17 +208,20 @@ let step = 0;
 function renderModal() {
   list("#steps", t("steps"), (x, i) => `<li class="${i === step ? "on" : i < step ? "done" : ""}"><span>${i + 1}</span>${esc(x)}</li>`);
   const tb = t("tables"), dr = t("drinks");
-  const tPrice = k => st.product === "nye" ? `${money(N[k])} ${t("per.person")}` : (k === "std" ? "" : "+" + money(k === "win" ? P.window : P.vip));
-  list("#tableOpts", ["std", "win", "vip"], k => `<button type="button" class="opt${st.table === k ? " on" : ""}" data-table-opt="${k}"><b>${esc(tb[k][0])}</b><small>${esc(tb[k][1])}</small><em>${esc(tPrice(k))}</em></button>`);
-  list("#drinkOpts", ["soft", "alc"], k => `<button type="button" class="opt${st.drinks === k ? " on" : ""}" data-drink-opt="${k}"><b>${esc(dr[k][0])}</b><small>${esc(dr[k][1])}</small><em>${k === "alc" ? "+" + money(P.drinks) + " " + esc(t("per.adult")) : ""}</em></button>`);
-  $("#drinkBox").hidden = st.product === "nye";
-  $$("#product button").forEach(b => b.classList.toggle("on", b.dataset.v === st.product));
+  const p = prod(st.product);
+  const tPrice = k => p.tableMode === "perAdult" ? `${money(PR.tablePrice(p, k))} ${t("per.person")}` : (k === "std" ? "" : "+" + money(PR.tablePrice(p, k)));
+  list("#product", PRODS.length > 1 ? PRODS : [], x => `<button type="button" data-v="${esc(x.id)}" class="${x.id === st.product ? "on" : ""}">${esc(pName(x))}</button>`);
+  $("#product").hidden = PRODS.length < 2;
+  list("#tableOpts", PR.tables(p), k => `<button type="button" class="opt${st.table === k ? " on" : ""}" data-table-opt="${k}"><b>${esc(tb[k][0])}</b><small>${esc(tb[k][1])}</small><em>${esc(tPrice(k))}</em></button>`);
+  list("#drinkOpts", ["soft", "alc"], k => `<button type="button" class="opt${st.drinks === k ? " on" : ""}" data-drink-opt="${k}"><b>${esc(dr[k][0])}</b><small>${esc(dr[k][1])}</small><em>${k === "alc" ? "+" + money(p.drinks || 0) + " " + esc(t("per.adult")) : ""}</em></button>`);
+  $("#drinkBox").hidden = !p.drinks;
+  $("#transfer").hidden = !p.transfer; $("#transfer").previousElementSibling.hidden = !p.transfer;
   $$("#transfer button").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === st.transfer));
-  $("#areaBox").hidden = !st.transfer;
+  $("#areaBox").hidden = !st.transfer || !p.transfer;
   $("#b-area").innerHTML = S.transferAreas.map(a => `<option${a === st.area ? " selected" : ""}>${esc(a)}</option>`).join("");
   $("#cakeP").textContent = "+" + money(P.cake);
   $("#b-cake").checked = st.cake;
-  bDate.value = st.date; bDate.disabled = st.product === "nye";
+  bDate.value = st.date; bDate.disabled = p.type === "date";
   $$(".pane").forEach(p => { p.hidden = +p.dataset.pane !== step; });
   $("#back").style.visibility = step ? "visible" : "hidden";
   $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
@@ -198,11 +229,18 @@ function renderModal() {
   $("#payInfo").textContent = t(PAY ? "bk.payinfo2" : "bk.payinfo");
   if (step === 3) renderSummary();
 }
+function setProduct(id) {
+  const prev = prod(st.product), p = prod(id);
+  st.product = p.id;
+  if (p.type === "date") st.date = p.date;
+  else if (prev.type === "date" && st.date === prev.date) st.date = qDate.value || "";
+  if (!p.drinks) st.drinks = "soft";
+  if (!p.transfer) st.transfer = false;
+  if (!PR.tables(p).includes(st.table)) st.table = "std";
+}
 function openBk(product, table) {
-  st.product = product;
-  if (product === "nye") { st.date = N.date; st.drinks = "soft"; }
-  else if (st.date === N.date) st.date = qDate.value || "";
-  if (table) st.table = table;
+  setProduct(product);
+  if (table && PR.tables(prod(st.product)).includes(table)) st.table = table;
   step = 0; $("#bkErr").hidden = true;
   renderModal(); updateTotals();
   if (typeof bk.showModal === "function") bk.showModal(); else bk.setAttribute("open", "");
@@ -214,7 +252,7 @@ document.addEventListener("click", e => {
 const closeBk = () => bk.close ? bk.close() : bk.removeAttribute("open");
 $("#bkClose").onclick = closeBk;
 bk.addEventListener("click", e => { if (e.target === bk) closeBk(); });
-$("#product").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { openBk(b.dataset.v); } });
+$("#product").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setProduct(b.dataset.v); renderModal(); updateTotals(); } });
 $("#tableOpts").addEventListener("click", e => { const b = e.target.closest("[data-table-opt]"); if (b) { st.table = b.dataset.tableOpt; renderModal(); updateTotals(); } });
 $("#drinkOpts").addEventListener("click", e => { const b = e.target.closest("[data-drink-opt]"); if (b) { st.drinks = b.dataset.drinkOpt; renderModal(); updateTotals(); } });
 $("#transfer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.transfer = b.dataset.v === "1"; renderModal(); updateTotals(); } });
@@ -250,14 +288,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function rows() {
   const m = t("msg"), tb = t("tables"), dr = t("drinks");
   const r = [
-    [m.product, t(st.product === "nye" ? "bk.nye" : "bk.night")],
+    [m.product, pName(prod(st.product))],
     [m.date, st.date],
     [m.adults, st.adults],
     st.kids ? [m.kids, st.kids] : null,
     st.babies ? [m.babies, st.babies] : null,
     [m.table, tb[st.table][0]],
-    st.product === "night" ? [m.drinks, dr[st.drinks][0]] : null,
-    [m.transfer, st.transfer ? `${t("yes")} · ${st.area}` : t("no")],
+    prod(st.product).drinks ? [m.drinks, dr[st.drinks][0]] : null,
+    prod(st.product).transfer ? [m.transfer, st.transfer ? `${t("yes")} · ${st.area}` : t("no")] : null,
     st.cake ? [m.cake, t("yes")] : null,
     [m.name, $("#b-name").value.trim()],
     [m.phone, $("#b-phone").value.trim()],
@@ -288,7 +326,7 @@ function logBooking(channel) {
   if (!/^https:\/\/script\.google\.com\//.test(S.reservationsUrl || "")) return;
   const v = id => $(id).value.trim();
   const data = { channel, product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table,
-    drinks: st.product === "night" ? st.drinks : "", transfer: st.transfer ? st.area : "", cake: st.cake,
+    productName: (prod(st.product).name || {}).tr || pName(prod(st.product)), drinks: prod(st.product).drinks ? st.drinks : "", transfer: st.transfer ? st.area : "", cake: st.cake,
     name: v("#b-name"), phone: v("#b-phone"), hotel: v("#b-hotel"), note: v("#b-note"), totalEur: total(), currency: CUR, lang: L };
   try { fetch(S.reservationsUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).catch(() => {}); } catch (e) {}
 }

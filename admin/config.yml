@@ -25,19 +25,29 @@ media_libraries:
 site_url: https://istanbuldinnercruise.com
 display_url: https://istanbuldinnercruise.com
 
+x-langs: &langs
+  - { name: tr, label: Türkçe, widget: string, required: false }
+  - { name: en, label: English, widget: string, required: false }
+  - { name: de, label: Deutsch, widget: string, required: false }
+  - { name: ru, label: Русский, widget: string, required: false }
+  - { name: es, label: Español, widget: string, required: false }
+  - { name: ar, label: العربية, widget: string, required: false }
+
+x-langs-long: &langsLong
+  - { name: tr, label: Türkçe, widget: text, required: false }
+  - { name: en, label: English, widget: text, required: false }
+  - { name: de, label: Deutsch, widget: text, required: false }
+  - { name: ru, label: Русский, widget: text, required: false }
+  - { name: es, label: Español, widget: text, required: false }
+  - { name: ar, label: العربية, widget: text, required: false }
+
 x-caption: &caption
   name: caption
   label: Açıklama (her dilde)
   widget: object
   collapsed: true
   summary: "{{fields.tr}}"
-  fields:
-    - { name: tr, label: Türkçe, widget: string, required: false }
-    - { name: en, label: English, widget: string, required: false }
-    - { name: de, label: Deutsch, widget: string, required: false }
-    - { name: ru, label: Русский, widget: string, required: false }
-    - { name: es, label: Español, widget: string, required: false }
-    - { name: ar, label: العربية, widget: string, required: false }
+  fields: *langs
 
 x-text-fields: &textFields
   - { name: heroLead, label: Üst bölüm açıklaması, widget: text }
@@ -57,9 +67,6 @@ x-text-fields: &textFields
     fields:
       - { name: b, label: Başlık, widget: string }
       - { name: s, label: Alt yazı, widget: string }
-  - { name: pkWhen, label: Tur süresi / saati (paket kartında), widget: string }
-  - { name: pkSub, label: Paket açıklaması, widget: text }
-  - { name: pkFeat, label: Paket öne çıkanlar, widget: list, field: { name: item, label: Madde, widget: string } }
   - name: menu
     label: Menü
     widget: list
@@ -92,6 +99,77 @@ x-text-fields: &textFields
       - { name: a, label: Cevap, widget: text }
 
 collections:
+  - name: products
+    label: Ürünler (turlar)
+    icon: sailing
+    files:
+      - name: products
+        label: Turlar ve fiyatları
+        file: data/products.json
+        format: json
+        fields:
+          - name: products
+            label: Turlar
+            hint: "Sürükleyerek sırasını değiştirin. İlk günlük tur sitede en üstte ve 'den itibaren' fiyatında gösterilir. Kodu 'nye' olan tur yılbaşı bölümünde gösterilir."
+            widget: list
+            collapsed: true
+            summary: "{{fields.name.tr}} ({{fields.prices.adult}} €)"
+            fields:
+              - { name: id, label: "Kısa kod (ör. aksam-turu)", widget: string, pattern: ['^[a-z0-9-]{1,40}$', "Sadece küçük harf, rakam ve tire"], hint: "Rezervasyonlarda ve ödemede kullanılır. Kaydettikten sonra değiştirmeyin." }
+              - { name: active, label: Sitede göster, widget: boolean, default: true }
+              - name: type
+                label: Ne zaman?
+                widget: select
+                default: daily
+                options:
+                  - { label: Her gün, value: daily }
+                  - { label: Belli bir tarihte (ör. yılbaşı), value: date }
+              - { name: date, label: "Tarih (sadece 'belli bir tarihte' ise)", widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false }
+              - { name: name, label: Tur adı, widget: object, summary: "{{fields.tr}}", fields: *langs }
+              - { name: badge, label: "Etiket (ör. En çok tercih edilen)", widget: object, collapsed: true, required: false, fields: *langs }
+              - { name: when, label: "Süre / saat (ör. 3 saat · her gün 21:00)", widget: object, collapsed: true, required: false, fields: *langs }
+              - { name: description, label: Açıklama, widget: object, collapsed: true, required: false, fields: *langsLong }
+              - name: features
+                label: Öne çıkanlar / dahil olanlar
+                widget: list
+                required: false
+                summary: "{{fields.text.tr}}"
+                fields:
+                  - { name: text, label: Madde, widget: object, summary: "{{fields.tr}}", fields: *langs }
+              - name: photos
+                label: Fotoğraflar (ilki büyük)
+                widget: list
+                required: false
+                summary: "{{fields.caption.tr}}"
+                fields:
+                  - { name: image, label: Fotoğraf, widget: image }
+                  - *caption
+              - { name: showMenu, label: Menüyü bu turun kartında göster, widget: boolean, default: false, hint: "Menü, Metinler bölümünden gelir." }
+              - name: prices
+                label: Fiyat (EUR, kişi başı)
+                widget: object
+                fields:
+                  - { name: adult, label: Yetişkin, widget: number, value_type: float, min: 0 }
+                  - { name: child, label: Çocuk (4–11 yaş), widget: number, value_type: float, min: 0, required: false }
+                  - { name: baby, label: Bebek (0–3 yaş), widget: number, value_type: float, min: 0, required: false }
+              - name: tables
+                label: Masa seçenekleri
+                widget: object
+                collapsed: true
+                hint: "Boş bırakılan masa seçeneği bu turda gösterilmez."
+                fields:
+                  - name: mode
+                    label: Masa fiyatı nasıl?
+                    widget: select
+                    default: booking
+                    options:
+                      - { label: "Rezervasyon başına ek ücret (ör. +10 €)", value: booking }
+                      - { label: "Yetişkin başına tam fiyat (ör. 195 €)", value: perAdult }
+                  - { name: win, label: Cam kenarı masa, widget: number, value_type: float, min: 0, required: false }
+                  - { name: vip, label: VIP masa, widget: number, value_type: float, min: 0, required: false }
+              - { name: drinks, label: "Alkol paketi (yetişkin başı, EUR)", widget: number, value_type: float, min: 0, required: false, hint: "Boşsa bu turda alkol paketi sunulmaz." }
+              - { name: transfer, label: Otel transferi sunulsun, widget: boolean, default: true }
+
   - name: settings
     label: Fiyatlar ve ayarlar
     icon: payments
@@ -102,26 +180,12 @@ collections:
         format: json
         fields:
           - name: prices
-            label: Gece turu fiyatları (EUR)
+            label: Tüm turlar için ekstralar (EUR)
+            hint: "Tur fiyatları Ürünler bölümünde."
             widget: object
             fields:
-              - { name: adult, label: Yetişkin (kişi başı), widget: number, value_type: float, min: 0 }
-              - { name: child, label: Çocuk (kişi başı), widget: number, value_type: float, min: 0 }
-              - { name: baby, label: Bebek 0–3 yaş (kişi başı), widget: number, value_type: float, min: 0 }
-              - { name: drinks, label: Alkol paketi (yetişkin başı), widget: number, value_type: float, min: 0 }
               - { name: transfer, label: Otel transferi (kişi başı), widget: number, value_type: float, min: 0 }
-              - { name: window, label: Cam kenarı masa (rezervasyon başı), widget: number, value_type: float, min: 0 }
-              - { name: vip, label: VIP masa (rezervasyon başı), widget: number, value_type: float, min: 0 }
               - { name: cake, label: Kutlama pastası (rezervasyon başı), widget: number, value_type: float, min: 0 }
-          - name: nye
-            label: Yılbaşı galası (EUR, kişi başı)
-            widget: object
-            fields:
-              - { name: date, label: Tarih, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
-              - { name: std, label: Standart masa, widget: number, value_type: float, min: 0 }
-              - { name: win, label: Cam kenarı masa, widget: number, value_type: float, min: 0 }
-              - { name: vip, label: VIP masa, widget: number, value_type: float, min: 0 }
-              - { name: child, label: Çocuk, widget: number, value_type: float, min: 0 }
           - name: rates
             label: Döviz kurları (1 EUR = ?)
             widget: object
@@ -191,13 +255,6 @@ collections:
         file: data/photos.json
         format: json
         fields:
-          - name: package
-            label: Paket bölümü fotoğrafları (ilki büyük gösterilir)
-            widget: list
-            summary: "{{fields.caption.tr}}"
-            fields:
-              - { name: image, label: Fotoğraf, widget: image }
-              - *caption
           - name: show
             label: Gösteri slaytı
             widget: list

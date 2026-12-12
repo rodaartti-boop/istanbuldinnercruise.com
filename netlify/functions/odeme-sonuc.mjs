@@ -5,6 +5,7 @@
    back to the site with ?odeme=ok or ?odeme=hata. */
 import { keys, retrieve } from "../lib/iyzico.mjs";
 import { loadSettings, store, logToSheet } from "../lib/ortak.mjs";
+import { productOf } from "../lib/fiyat.mjs";
 
 const back = (origin, q) => new Response(null, { status: 303, headers: { Location: `${origin}/?${q}`, "Cache-Control": "no-store" } });
 
@@ -42,7 +43,7 @@ export async function handle(req, deps = {}) {
     const b = rec.booking;
     await logToSheet(S, {
       channel: "Kart ödeme", product: b.product, date: b.date, adults: b.adults, kids: b.kids, babies: b.babies, table: b.table,
-      drinks: b.product === "night" ? b.drinks : "", transfer: b.transfer ? b.area : "", cake: b.cake,
+      productName: (productOf(b.product, S)?.name || {}).tr || "", drinks: productOf(b.product, S)?.drinks ? b.drinks : "", transfer: b.transfer ? b.area : "", cake: b.cake,
       name: b.name, phone: b.phone, hotel: b.hotel, note: b.note, totalEur: rec.totalEur, currency: rec.currency, lang: b.lang,
       email: b.email, paid: `${paid.paidPrice} ${rec.currency}`, ref, paymentId: r.paymentId, key: env.TABLO_ANAHTARI || ""
     }, fetchFn);

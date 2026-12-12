@@ -1,0 +1,197 @@
+{
+  "products": [
+    {
+      "id": "night",
+      "active": true,
+      "type": "daily",
+      "date": "",
+      "name": {
+        "tr": "Boğaz'da Yemek ve Gösteri",
+        "en": "Bosphorus Dinner & Show",
+        "de": "Bosporus Dinner & Show",
+        "ru": "Ужин и шоу на Босфоре",
+        "es": "Cena y espectáculo en el Bósforo",
+        "ar": "عشاء وعرض على البوسفور"
+      },
+      "badge": {
+        "tr": "En çok tercih edilen",
+        "en": "Most Booked",
+        "de": "Am häufigsten gebucht",
+        "ru": "Выбирают чаще всего",
+        "es": "El más reservado",
+        "ar": "الأكثر حجزاً"
+      },
+      "when": {
+        "tr": "≈3 saat · her gün 21:00",
+        "en": "≈3 Hours · Daily 21:00",
+        "de": "≈3 Std · täglich 21:00",
+        "ru": "≈3 ч · ежедневно 21:00",
+        "es": "≈3 h · cada día 21:00",
+        "ar": "≈3 ساعات · يومياً 21:00"
+      },
+      "description": {
+        "tr": "Akşam yemeği, canlı gösteri ve sınırsız meşrubat dahil. Alkol ve otel transferi isteğe bağlı ekstradır.",
+        "en": "Dinner, the live show and unlimited soft drinks are included. Alcohol and hotel transfer are optional extras.",
+        "de": "Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.",
+        "ru": "Ужин, живое шоу и безлимитные безалкогольные напитки включены. Алкоголь и трансфер оплачиваются отдельно по желанию.",
+        "es": "La cena, el espectáculo y los refrescos ilimitados están incluidos. El alcohol y el traslado son extras opcionales.",
+        "ar": "العشاء والعرض الحي والمشروبات الغازية بلا حدود مشمولة. الكحول والنقل من الفندق إضافات اختيارية."
+      },
+      "features": [
+        {
+          "text": {
+            "tr": "Akşam yemeği menüsü",
+            "en": "Dinner Menu",
+            "de": "Abendmenü",
+            "ru": "Ужин",
+            "es": "Menú de cena",
+            "ar": "قائمة العشاء"
+          }
+        },
+        {
+          "text": {
+            "tr": "Canlı gösteri ve DJ",
+            "en": "Live Show and DJ",
+            "de": "Live-Show und DJ",
+            "ru": "Живое шоу и DJ",
+            "es": "Espectáculo y DJ",
+            "ar": "عرض حي ودي جي"
+          }
+        },
+        {
+          "text": {
+            "tr": "Sınırsız meşrubat",
+            "en": "Unlimited Soft Drinks",
+            "de": "Softdrinks unbegrenzt",
+            "ru": "Безлимитные напитки",
+            "es": "Refrescos ilimitados",
+            "ar": "مشروبات غازية بلا حدود"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "image": "img/photos/bosphorus-table.jpg",
+          "caption": {
+            "tr": "Boğaz manzaralı akşam yemeği",
+            "en": "Dinner with a Bosphorus View",
+            "de": "Abendessen mit Bosporus-Blick",
+            "ru": "Ужин с видом на Босфор",
+            "es": "Cena con vistas al Bósforo",
+            "ar": "عشاء بإطلالة على البوسفور"
+          }
+        },
+        {
+          "image": "img/photos/mezze.jpg",
+          "caption": {
+            "tr": "Türk meze tabağı",
+            "en": "Turkish Mezze Plate",
+            "de": "Türkischer Meze-Teller",
+            "ru": "Турецкое ассорти мезе",
+            "es": "Plato de meze turco",
+            "ar": "طبق مزة تركية"
+          }
+        },
+        {
+          "image": "img/photos/main-dishes.jpg",
+          "caption": {
+            "tr": "Ana yemekler: tavuk, balık veya köfte",
+            "en": "Main Dishes: Chicken, Fish or Meatballs",
+            "de": "Hauptgerichte: Hähnchen, Fisch oder Köfte",
+            "ru": "Основные блюда: курица, рыба или кёфте",
+            "es": "Platos principales: pollo, pescado o albóndigas",
+            "ar": "الأطباق الرئيسية: دجاج أو سمك أو كفتة"
+          }
+        },
+        {
+          "image": "img/photos/window-table.jpg",
+          "caption": {
+            "tr": "Mum ışığında cam kenarı masa",
+            "en": "Candlelit Window Table",
+            "de": "Fenstertisch bei Kerzenlicht",
+            "ru": "Столик у окна при свечах",
+            "es": "Mesa junto a la ventana con velas",
+            "ar": "طاولة بجانب النافذة على ضوء الشموع"
+          }
+        },
+        {
+          "image": "img/photos/table-for-two.jpg",
+          "caption": {
+            "tr": "İki kişilik masa",
+            "en": "Table for Two",
+            "de": "Tisch für zwei",
+            "ru": "Столик на двоих",
+            "es": "Mesa para dos",
+            "ar": "طاولة لشخصين"
+          }
+        }
+      ],
+      "showMenu": true,
+      "prices": {
+        "adult": 30,
+        "child": 15,
+        "baby": 0
+      },
+      "tables": {
+        "mode": "booking",
+        "win": 10,
+        "vip": 30
+      },
+      "drinks": 15,
+      "transfer": true
+    },
+    {
+      "id": "nye",
+      "active": true,
+      "type": "date",
+      "date": "2026-12-31",
+      "name": {
+        "tr": "Yılbaşı galası",
+        "en": "New Year's Eve Gala",
+        "de": "Silvester-Gala",
+        "ru": "Новогодний гала",
+        "es": "Gala de Nochevieja",
+        "ar": "حفل رأس السنة"
+      },
+      "badge": {
+        "tr": "",
+        "en": "",
+        "de": "",
+        "ru": "",
+        "es": "",
+        "ar": ""
+      },
+      "when": {
+        "tr": "",
+        "en": "",
+        "de": "",
+        "ru": "",
+        "es": "",
+        "ar": ""
+      },
+      "description": {
+        "tr": "Gala yemeği, açık bar, canlı gösteri ve DJ, gece yarısı havai fişekleri denizden.",
+        "en": "Gala dinner, open bar, live show and DJ, and midnight fireworks seen from the water.",
+        "de": "Gala-Dinner, offene Bar, Live-Show und DJ, und das Mitternachtsfeuerwerk vom Wasser aus.",
+        "ru": "Гала-ужин, открытый бар, живое шоу и DJ, а в полночь салют прямо с воды.",
+        "es": "Cena de gala, barra libre, espectáculo y DJ, y los fuegos artificiales de medianoche desde el agua.",
+        "ar": "عشاء احتفالي وبار مفتوح وعرض حي ودي جي، وألعاب نارية عند منتصف الليل من على الماء."
+      },
+      "features": [],
+      "photos": [],
+      "showMenu": false,
+      "prices": {
+        "adult": 165,
+        "child": 80,
+        "baby": 0
+      },
+      "tables": {
+        "mode": "perAdult",
+        "win": 195,
+        "vip": 250
+      },
+      "drinks": null,
+      "transfer": true
+    }
+  ]
+}

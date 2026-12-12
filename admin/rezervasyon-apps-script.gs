@@ -31,14 +31,14 @@ function doPost(e) {
     const sh = sayfa();
     const odendi = !!ODEME_ANAHTARI && d.key === ODEME_ANAHTARI && !!s(d.paid).trim();
     if (!odendi) { d.paid = ""; d.paymentId = ""; }
-    sh.appendRow([new Date(), odendi ? "Ödendi" : "Yeni", s(d.channel, 20), TUR[d.product] || s(d.product, 20), s(d.date, 10),
+    sh.appendRow([new Date(), odendi ? "Ödendi" : "Yeni", s(d.channel, 20), s(d.productName, 60) || TUR[d.product] || s(d.product, 20), s(d.date, 10),
       num(d.adults), num(d.kids), num(d.babies), MASA[d.table] || s(d.table, 10), ICECEK[d.drinks] || "",
       s(d.transfer, 60), d.cake ? "Evet" : "", s(d.name, 80), "'" + s(d.phone, 30), s(d.hotel, 120), s(d.note, 500),
       Number(d.totalEur) || 0, s(d.currency, 3), s(d.lang, 2),
       s(d.email, 100), s(d.paid, 30), s(d.ref, 20), s(d.paymentId, 30)]);
     if (BILDIRIM_EPOSTA) {
       MailApp.sendEmail(BILDIRIM_EPOSTA, (odendi ? "Kartla ödendi: " : "Yeni rezervasyon talebi: ") + s(d.name, 80) + " · " + s(d.date, 10),
-        [TUR[d.product] || "", "Tarih: " + s(d.date, 10), "Kişi: " + num(d.adults) + " yetişkin, " + num(d.kids) + " çocuk, " + num(d.babies) + " bebek",
+        [s(d.productName, 60) || TUR[d.product] || "", "Tarih: " + s(d.date, 10), "Kişi: " + num(d.adults) + " yetişkin, " + num(d.kids) + " çocuk, " + num(d.babies) + " bebek",
          "Telefon: " + s(d.phone, 30), "Kanal: " + s(d.channel, 20), "Toplam: €" + (Number(d.totalEur) || 0),
          odendi ? "Ödenen: " + s(d.paid, 30) + " · Rezervasyon no: " + s(d.ref, 20) : ""].join("\n"));
     }

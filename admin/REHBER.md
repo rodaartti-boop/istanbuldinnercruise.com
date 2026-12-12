@@ -4,13 +4,27 @@ Panel adresi: **https://istanbuldinnercruise.com/admin**
 
 Panelden şunları değiştirebilirsiniz:
 
-- **Fiyatlar ve ayarlar:** yetişkin, çocuk, bebek fiyatları, ekstralar (alkol, transfer, cam kenarı, VIP, pasta), yılbaşı fiyatları, döviz kurları, WhatsApp / telefon / e-posta, transfer bölgeleri, gerçek misafir yorumları.
-- **Fotoğraflar:** paket bölümü, gösteri slaytı ve galeri. Fotoğraf ekleyin, silin, sürükleyerek sırasını değiştirin, her dilde açıklama yazın.
+- **Ürünler (turlar):** her tur ayrı bir ürün. Tur ekleyin, silin, gizleyin; adı, açıklaması, dahil olanlar, fotoğrafları ve fiyatları (yetişkin, çocuk, bebek, masa seçenekleri, alkol paketi) her tur için ayrı.
+- **Fiyatlar ve ayarlar:** tüm turlar için ortak ekstralar (otel transferi, pasta), döviz kurları, WhatsApp / telefon / e-posta, transfer bölgeleri, gerçek misafir yorumları.
+- **Fotoğraflar:** gösteri slaytı ve galeri. Fotoğraf ekleyin, silin, sürükleyerek sırasını değiştirin, her dilde açıklama yazın.
 - **Metinler:** her dil için ayrı sayfa (Türkçe, English, Deutsch, Русский, Español, العربية). Üst bölüm yazısı, menü, akşam programı, dahil olanlar, sık sorulan sorular.
 
 Değişiklikleri yaptıktan sonra sağ üstteki **Kaydet (Save)** düğmesine basın. Site yaklaşık 1–2 dakika içinde kendiliğinden güncellenir. Her kayıt GitHub'da saklanır, yanlış bir şey olursa eski hâline dönülebilir.
 
 Telefondan fotoğraf yükleyebilirsiniz: büyük fotoğraflar yüklenirken otomatik küçültülür.
+
+## Ürünler (turlar)
+
+**Ürünler → Turlar ve fiyatları** sayfasında her tur bir kutudur. Kutuyu açıp değiştirin, en alttaki **Ekle** ile yeni tur ekleyin, sürükleyerek sırasını değiştirin.
+
+- **Kısa kod:** turun sistemdeki adı (ör. `gun-batimi`). Sadece küçük harf, rakam ve tire. Bir kez kaydettikten sonra değiştirmeyin, rezervasyon ve ödeme bu kodla çalışır.
+- **Sitede göster:** kapatırsanız tur siteden kalkar ama silinmez. Sezonluk turlar için kullanın.
+- **Ne zaman?** "Her gün" ya da "Belli bir tarihte". Belli tarihli turda misafir tarih seçmez, sizin yazdığınız tarih kullanılır.
+- **Fiyat:** yetişkin, çocuk (4–11), bebek (0–3), kişi başı EUR. Sitede ve kartla ödemede bu fiyat kullanılır.
+- **Masa seçenekleri:** cam kenarı ve VIP. Boş bırakırsanız o masa bu turda sunulmaz. "Rezervasyon başına ek ücret" (gece turu gibi, +10 €) ya da "Yetişkin başına tam fiyat" (yılbaşı gibi, 195 €) seçin.
+- **Alkol paketi:** boş bırakırsanız bu turda alkol seçeneği çıkmaz.
+
+Kodu `nye` olan tur (yılbaşı) sitede kendi özel yılbaşı bölümünde gösterilir; tarih ve fiyatlar oradan gelir. Diğer turlar "Tur" bölümünde alt alta kart olarak çıkar. Listedeki ilk günlük turun fiyatı sitenin üstünde "…den itibaren" olarak yazar.
 
 ## İlk giriş (bir kez)
 

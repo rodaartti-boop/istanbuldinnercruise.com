@@ -9,8 +9,9 @@
   const TEXT_KEYS = { heroLead: "hero.lead", pkWhen: "pk.when", pkSub: "pk.sub" };
   const start = () => { const s = document.createElement("script"); s.src = "js/main.js"; document.body.append(s); };
   const langs = Object.keys(I);
-  Promise.all([get("data/settings.json"), get("data/photos.json"), ...langs.map(l => get(`data/texts/${l}.json`))])
-    .then(([set, photos, ...texts]) => {
+  Promise.all([get("data/settings.json"), get("data/photos.json"), get("data/products.json"), ...langs.map(l => get(`data/texts/${l}.json`))])
+    .then(([set, photos, prods, ...texts]) => {
+      if (prods && Array.isArray(prods.products) && prods.products.length) window.PRODUCT_LIST = prods.products;
       if (isObj(set)) {
         const { rates, ...rest } = set;
         for (const [k, v] of Object.entries(rest)) {

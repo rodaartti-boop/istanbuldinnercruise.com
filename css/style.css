@@ -593,3 +593,4 @@ button{font:inherit;color:inherit}
 .pay-b h2{font-size:26px}
 .pay-b p{margin:0;color:var(--mute);white-space:pre-line}
 .send:has(.card:not([hidden])) .btn{flex:1}
+#product{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}

@@ -1,24 +1,16 @@
 /* Price and booking checks on the server. The price is always worked out here
-   from data/settings.json, never taken from the browser.
-   Keep total() the same as total() in js/main.js. */
+   from data/products.json and data/settings.json, never taken from the browser.
+   The formula is js/price.js, the same file the page uses. */
+import "../../js/price.js";
+const PR = globalThis.IDC_PRICE;
 
-export const PRODUCTS = ["night", "nye"];
-export const TABLES = ["std", "win", "vip"];
 export const DRINKS = ["soft", "alc"];
 export const CURRENCIES = ["EUR", "USD", "GBP", "TRY"];
 
-export function total(b, S) {
-  const P = S.prices, N = S.nye;
-  const pax = b.adults + b.kids;
-  let x = b.transfer ? pax * P.transfer : 0;
-  if (b.cake) x += P.cake;
-  if (b.product === "nye") return x + b.adults * N[b.table] + b.kids * N.child;
-  x += b.adults * P.adult + b.kids * P.child + b.babies * P.baby;
-  if (b.drinks === "alc") x += b.adults * P.drinks;
-  if (b.table === "win") x += P.window;
-  if (b.table === "vip") x += P.vip;
-  return x;
-}
+/* Products that are switched on (S.products = the list in data/products.json, if any). */
+export const productsOf = S => { const l = PR.products(S.products, S); return l.length ? l : PR.products(null, S); };
+export const productOf = (id, S) => productsOf(S).find(p => p.id === id) || null;
+export function total(b, S) { return PR.total(b, productsOf(S), S); }
 
 /* Amount to charge, in the currency set in the panel (EUR by default), with 2 decimals. */
 export function amount(totalEur, S) {
@@ -47,8 +39,11 @@ export function clean(raw, S, now = istNow()) {
     name: str(raw.name, 80), phone: str(raw.phone, 30), email: str(raw.email, 100),
     hotel: str(raw.hotel, 120), note: str(raw.note, 500), lang: str(raw.lang, 2)
   };
-  if (!PRODUCTS.includes(b.product) || !TABLES.includes(b.table)) return { err: "bad" };
-  if (b.product === "nye") { b.date = S.nye.date; b.drinks = "soft"; }
+  const p = productOf(b.product, S);
+  if (!p || !PR.tables(p).includes(b.table)) return { err: "bad" };
+  if (p.type === "date") b.date = p.date;
+  if (!p.drinks) b.drinks = "soft";
+  if (!p.transfer) b.transfer = false;
   if (!DRINKS.includes(b.drinks)) return { err: "bad" };
   const max = S.maxGuests || 30;
   if (![b.adults, b.kids, b.babies].every(n => n >= 0 && n <= max) || b.adults < 1 || b.adults + b.kids + b.babies > max) return { err: "bad" };

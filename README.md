@@ -4,9 +4,10 @@ Static one-page website for a Bosphorus dinner cruise. No build step: plain HTML
 
 ## Admin panel
 `/admin` (Sveltia CMS, free, GitHub sign-in) edits the JSON files in `data/`; each save is a commit and the host republishes.
-- `data/settings.json` – prices, NYE prices, currency rates, contact, transfer areas, trust numbers, real reviews, `reservationsUrl`
-- `data/photos.json` – package photos, show slideshow, gallery (image + caption in every language + size)
-- `data/texts/<lang>.json` – hero, menu, evening programme, included items, FAQ for each language
+- `data/products.json` – tour packages (panel → Ürünler): name, texts, photos, prices, table options, alcohol package, transfer; `nye` renders in the gala section. Price formula: `js/price.js`, shared with the payment server
+- `data/settings.json` – extras shared by all tours (transfer, cake), currency rates, contact, transfer areas, trust numbers, real reviews, `reservationsUrl`
+- `data/photos.json` – show slideshow, gallery (image + caption in every language + size)
+- `data/texts/<lang>.json` – hero, menu, evening programme, trust strip, included items, FAQ for each language
 - `js/data.js` loads these over the defaults in `config.js` / `content.js`, then starts `main.js`. **Edit content in `data/` (or the panel), not in `config.js` / `content.js`, or the panel values will win.**
 - Uploads go to `img/uploads/` (converted to WebP, max 1800 px).
 - Booking requests can also be copied to a Google Sheet: `admin/rezervasyon-apps-script.gs`.

@@ -7,21 +7,8 @@
   "email": "info@istanbuldinnercruise.com",
   "address": "Kabataş / Eminönü Pier, Istanbul",
   "prices": {
-    "adult": 30,
-    "child": 15,
-    "baby": 0,
-    "drinks": 15,
     "transfer": 5,
-    "window": 10,
-    "vip": 30,
     "cake": 20
-  },
-  "nye": {
-    "date": "2026-12-31",
-    "std": 165,
-    "win": 195,
-    "vip": 250,
-    "child": 80
   },
   "rates": {
     "USD": 1.08,

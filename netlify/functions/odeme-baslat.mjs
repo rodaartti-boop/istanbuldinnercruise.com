@@ -2,11 +2,12 @@
    The booking window sends the booking here when the guest presses "Pay by card".
    Works out the price from data/settings.json, saves the booking, opens an iyzico payment page
    and returns its address. The guest pays on iyzico's page, then iyzico calls /api/odeme/sonuc. */
-import { clean, total, amount } from "../lib/fiyat.mjs";
+import { clean, total, amount, productOf } from "../lib/fiyat.mjs";
 import { keys, initialize, money } from "../lib/iyzico.mjs";
 import { loadSettings, store, json, newRef } from "../lib/ortak.mjs";
 
 const PRODUCT_NAME = { night: "Bosphorus dinner cruise", nye: "New Year's Eve gala cruise" };
+const nameOf = (p, id) => String((p && p.name && (p.name.en || p.name.tr)) || PRODUCT_NAME[id] || id).slice(0, 80);
 
 export async function handle(req, deps = {}) {
   const { fetchFn = fetch, db = store(), env = process.env, now } = deps;
@@ -32,7 +33,7 @@ export async function handle(req, deps = {}) {
   const parts = b.name.split(/\s+/);
   const surname = parts.length > 1 ? parts.pop() : parts[0];
   const address = b.hotel || "Istanbul";
-  const item = `${PRODUCT_NAME[b.product]} ${b.date}`;
+  const item = `${nameOf(productOf(b.product, S), b.product)} ${b.date}`;
 
   const res = await initialize(k, {
     locale: b.lang === "tr" ? "tr" : "en",

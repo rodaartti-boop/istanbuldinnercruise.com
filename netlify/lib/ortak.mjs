@@ -1,13 +1,24 @@
 /* Shared helpers for the payment functions. */
 import { getStore } from "@netlify/blobs";
+import { productsOf } from "./fiyat.mjs";
 
-/* Prices and settings as the panel saved them (data/settings.json on the live site). */
+/* Prices and settings as the panel saved them on the live site:
+   data/settings.json, plus the tours in data/products.json (S.products). */
 export async function loadSettings(origin, fetchFn = fetch) {
-  const r = await fetchFn(origin + "/data/settings.json", { headers: { "Cache-Control": "no-cache" } });
+  const get = f => fetchFn(origin + f, { headers: { "Cache-Control": "no-cache" } });
+  const r = await get("/data/settings.json");
   if (!r.ok) throw new Error("settings " + r.status);
   const S = await r.json();
-  const nums = [...Object.values(S.prices || {}), S.nye?.std, S.nye?.win, S.nye?.vip, S.nye?.child];
-  if (nums.length < 12 || !nums.every(n => typeof n === "number" && n >= 0)) throw new Error("settings prices");
+  const rp = await get("/data/products.json").catch(() => null);
+  if (rp && rp.ok) {
+    const d = await rp.json();
+    if (!Array.isArray(d.products)) throw new Error("products");
+    S.products = d.products;
+  } else if (rp && rp.status !== 404) throw new Error("products " + rp.status);
+  const ok = n => n == null || n === "" || (typeof n === "number" && n >= 0);
+  const prods = productsOf(S);
+  if (!prods.length || !prods.every(p => [p.adult, p.child, p.baby, p.win, p.vip, p.drinks].every(ok))) throw new Error("product prices");
+  if (![S.prices?.transfer, S.prices?.cake].every(ok)) throw new Error("settings prices");
   return S;
 }
 
