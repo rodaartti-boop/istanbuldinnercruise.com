@@ -585,3 +585,9 @@ button{font:inherit;color:inherit}
 @media (min-width:901px){
   #faq .narrow .faq{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:14px}
 }
+
+/* real logo (round badge) */
+.brand .logo{width:48px;height:48px;flex:none;border-radius:50%;display:block}
+.foot .brand .logo{width:72px;height:72px}
+.chat-h .logo{width:40px;height:40px;border-radius:50%}
+@media (max-width:600px){.brand .logo{width:40px;height:40px}}
