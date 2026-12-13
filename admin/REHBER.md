@@ -1,0 +1,105 @@
+# Yönetim paneli rehberi
+
+Panel adresi: **https://istanbuldinnercruise.com/admin** (şifreyle girilir)
+
+Panelden şunları değiştirebilirsiniz:
+
+- **Ürünler (turlar):** her tur ayrı bir ürün. Tur ekleyin, silin, gizleyin; adı, açıklaması, dahil olanlar, fotoğrafları ve fiyatları (yetişkin, çocuk, bebek, masa seçenekleri, alkol paketi) her tur için ayrı.
+- **Fiyatlar ve ayarlar:** tüm turlar için ortak ekstralar (otel transferi, pasta), döviz kurları, WhatsApp / telefon / e-posta, transfer bölgeleri, gerçek misafir yorumları.
+- **Fotoğraflar:** gösteri slaytı ve galeri. Fotoğraf ekleyin, silin, sürükleyerek sırasını değiştirin, her dilde açıklama yazın.
+- **Metinler:** her dil için ayrı sayfa (Türkçe, English, Deutsch, Русский, Español, العربية). Üst bölüm yazısı, menü, akşam programı, dahil olanlar, sık sorulan sorular.
+
+Değişiklikleri yaptıktan sonra sağ üstteki **Kaydet** düğmesine basın. Site **hemen** güncellenir. Her kayıttan önce eski hâli `idc-private/yedek/` klasörüne saklanır; yanlış bir şey olursa oradan geri alınabilir.
+
+Telefondan da kullanabilirsiniz. Büyük telefon fotoğrafları yüklenirken otomatik küçültülür.
+
+## Hostinge yükleme (ShockHosting / cPanel)
+
+Zip dosyasının içinde iki klasör var:
+
+- `public_html` → sitenin kendisi
+- `idc-private` → şifre ve iyzico anahtarlarının durduğu gizli klasör. **public_html'in dışında** durur, internetten açılamaz.
+
+**Adımlar:**
+
+1. ShockHosting müşteri panelinden **cPanel**'e girin → **File Manager (Dosya Yöneticisi)**'ni açın.
+2. Sol üstte ev klasörünüzde olun (`/home/kullaniciadiniz`, içinde `public_html` klasörünü görürsünüz). `public_html`'in **içine girmeyin**.
+3. Üstte **Upload (Yükle)** → zip dosyasını seçin. Yükleme bitince File Manager'a dönün.
+4. Zip dosyasına sağ tıklayın → **Extract (Çıkart)** → klasör olarak ev klasörünüz kalsın (`/home/kullaniciadiniz`) → **Extract Files**. `public_html` içindeki dosyalar sitenin dosyalarıyla değişir; `idc-private` klasörü yanına açılır. (public_html'de eski bir site varsa önce yedekleyin.)
+5. **Şifre:** `idc-private` klasörüne girin → `config.php`'ye sağ tıklayın → **Edit (Düzenle)**. `'admin_password' => ''` satırındaki tırnakların arasına panel şifrenizi yazın (ör. `'admin_password' => 'Bogaz-Gecesi-2026!'`). **Save Changes**.
+6. **SSL:** cPanel → **SSL/TLS Status** sayfasında alan adınız için **Run AutoSSL** deyin (genelde kendiliğinden açıktır). Site `https://` ile açılmalı; kartla ödeme için şart.
+7. https://istanbuldinnercruise.com/admin adresini açın, şifrenizle girin.
+
+Zip dosyasını Extract ettikten sonra silebilirsiniz.
+
+**Güncelleme gelirse:** yeni zip'i aynı şekilde yükleyip çıkartın. Dikkat: `public_html/data/` klasörü paneldeki fiyat, ürün ve metinlerinizdir. Güncellemeden önce cPanel'de bu klasörü indirip saklayın, çıkarttıktan sonra geri yükleyin. `idc-private/config.php` için de aynı şey geçerli (ya da zip'ten çıkan yeni config.php'yi kendi şifre ve anahtarlarınızla tekrar doldurun).
+
+## Ürünler (turlar)
+
+**Ürünler → Turlar ve fiyatları** sayfasında her tur bir kutudur. Kutuyu açıp değiştirin, en alttaki **Ekle** ile yeni tur ekleyin, sürükleyerek sırasını değiştirin.
+
+- **Kısa kod:** turun sistemdeki adı (ör. `gun-batimi`). Sadece küçük harf, rakam ve tire. Bir kez kaydettikten sonra değiştirmeyin, rezervasyon ve ödeme bu kodla çalışır.
+- **Sitede göster:** kapatırsanız tur siteden kalkar ama silinmez. Sezonluk turlar için kullanın.
+- **Ne zaman?** "Her gün" ya da "Belli bir tarihte". Belli tarihli turda misafir tarih seçmez, sizin yazdığınız tarih kullanılır.
+- **Fiyat:** yetişkin, çocuk (4–11), bebek (0–3), kişi başı EUR. Sitede ve kartla ödemede bu fiyat kullanılır.
+- **Masa seçenekleri:** cam kenarı ve VIP. Boş bırakırsanız o masa bu turda sunulmaz. "Rezervasyon başına ek ücret" (gece turu gibi, +10 €) ya da "Yetişkin başına tam fiyat" (yılbaşı gibi, 195 €) seçin.
+- **Alkol paketi:** boş bırakırsanız bu turda alkol seçeneği çıkmaz.
+
+Kodu `nye` olan tur (yılbaşı) sitede kendi özel yılbaşı bölümünde gösterilir; tarih ve fiyatlar oradan gelir. Diğer turlar "Tur" bölümünde alt alta kart olarak çıkar. Listedeki ilk günlük turun fiyatı sitenin üstünde "…den itibaren" olarak yazar.
+
+## Rezervasyon tablosu (Google E-Tablolar, ücretsiz)
+
+Rezervasyonlar yine WhatsApp / Telegram'a gider. Bu ayarla ek olarak her talep bir Google E-Tablo'ya da yazılır. Tabloda **Durum** sütunundan her talebi "Yeni / Arandı / Onaylandı / İptal / Geldi" olarak işaretlersiniz. Telefondaki Google E-Tablolar uygulamasından da bakabilirsiniz.
+
+1. https://sheets.new adresinde yeni bir tablo açın, adını "Rezervasyonlar" yapın.
+2. Menüden **Uzantılar → Apps Script**'i açın.
+3. İçindeki yazıyı silin, `admin/rezervasyon-apps-script.gs` dosyasının tamamını yapıştırın. Yeni talepte e-posta almak isterseniz en üstteki `BILDIRIM_EPOSTA = ""` tırnaklarının arasına adresinizi yazın. Kaydedin.
+4. Üstte işlev olarak **kurulum**'u seçip **Çalıştır**'a basın. Google izin isteyecek: hesabınızı seçin → "Gelişmiş" → "projeye git" → İzin ver.
+5. **Dağıt → Yeni dağıtım** → tür: **Web uygulaması**.
+   - Şu kullanıcı olarak çalıştır: **Ben**
+   - Erişimi olanlar: **Herkes**
+   - **Dağıt**'a basın ve çıkan `https://script.google.com/macros/s/.../exec` adresini kopyalayın.
+6. Panelde **Fiyatlar ve ayarlar → Rezervasyon tablosu adresi** alanına yapıştırıp kaydedin.
+
+Bundan sonra sitede biri WhatsApp veya Telegram düğmesine bastığında talep tabloya da düşer. Not: Müşteri düğmeye basıp mesajı göndermezse de satır oluşur, bu yüzden "Yeni" satırları WhatsApp'la karşılaştırın.
+
+## Online kartla ödeme (iyzico)
+
+Rezervasyon penceresinin son adımında WhatsApp / Telegram düğmelerinin üstüne **"Şimdi kartla öde"** düğmesi eklenir. Misafir iyzico'nun güvenli ödeme sayfasında kartıyla öder, siteye geri döner ve rezervasyon numarasını görür. Kart bilgileri hiçbir zaman sitemize gelmez, iyzico'da kalır.
+
+Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfayla oynayıp fiyatı değiştiremez. Ödeme iyzico'dan doğrulanmadan "ödendi" sayılmaz.
+
+**Gerekenler:**
+
+1. Site `https://` ile açılmalı (yukarıdaki SSL adımı).
+2. **iyzico üye işyeri hesabı.** https://www.iyzico.com adresinden başvurun (şahıs veya limited şirket, vergi levhası, IBAN istenir). Yabancı kartlardan euro/dolar/sterlin almak istiyorsanız başvuruda **yabancı para birimiyle satış** açtırın.
+3. **Test için:** https://sandbox-merchant.iyzipay.com adresinden ücretsiz test hesabı açın. Ayarlar sayfasında **API anahtarı** ve **Güvenlik anahtarı** vardır.
+
+**Kurulum:**
+
+1. cPanel → File Manager → `idc-private/config.php` → **Edit**. Şunları doldurun:
+   - `iyzico_api_key` = iyzico API anahtarı
+   - `iyzico_secret_key` = iyzico güvenlik anahtarı
+   - `tablo_anahtari` = kendi uydurduğunuz uzun rastgele bir yazı (ör. `k7Hq2-Zp91-xLm4-Ru8w`). Rezervasyon tablosuna "Ödendi" satırını sadece sitenin yazabilmesi içindir.
+   - Test anahtarlarıyla başlayın (`iyzico_base_url` test adresinde kalsın). Canlıya geçerken anahtarları canlı olanlarla değiştirin ve `iyzico_base_url` satırını `'https://api.iyzipay.com'` yapın.
+   - **Save Changes**. Bu dosya public_html dışında olduğu için anahtarlar internetten görünmez.
+2. Rezervasyon tablosu kullanıyorsanız Apps Script'e `admin/rezervasyon-apps-script.gs` dosyasının **yeni hâlini** yapıştırın, en üstteki `ODEME_ANAHTARI = ""` tırnaklarına aynı `tablo_anahtari` yazısını yazın, kaydedin. Sonra **Dağıt → Dağıtımları yönet → kalem → Sürüm: Yeni sürüm → Dağıt** (adres değişmez).
+3. Panelde **Fiyatlar ve ayarlar → Online kartla ödeme** bölümünde **"Kartla öde" düğmesini göster**'i açın, para birimini seçin (varsayılan EUR), kaydedin.
+
+**Test etmek:** Test anahtarları takılıyken sitede bir rezervasyon yapıp "Şimdi kartla öde"ye basın. iyzico test kartı: `5528 7900 0000 0008`, son kullanma ileri bir tarih (ör. 12/30), CVC `123`. 3D Secure ekranında şifre `283126`. Gerçek para çekilmez.
+
+**Ödemeleri nerede görürüm?**
+- iyzico üye işyeri panelinde (tutar, kart, iade işlemleri).
+- Rezervasyon tablosunda: kanal **"Kart ödeme"**, durum **"Ödendi"**, ödenen tutar ve rezervasyon numarası (ör. `IDC-7K3M9Q`) ile. E-posta bildirimi açıksa "Kartla ödendi" başlıklı e-posta gelir.
+- Misafire onayı yine siz WhatsApp'tan gönderirsiniz (telefon numarası tabloda).
+
+**İade:** iyzico panelinden yapılır. Sitede iptal/iade düğmesi yoktur.
+
+## Sorun olursa
+
+- Değişiklik sitede görünmüyorsa sayfayı yenileyin (telefonda sayfayı kapatıp açın).
+- Panel "Dosya yazılamadı" derse: File Manager'da `public_html/data` ve `public_html/img/uploads` klasörlerine sağ tıklayın → **Change Permissions** → 755 yapın.
+- Şifrenizi unutursanız: `idc-private/config.php` içinde yenisini yazın. 8 kez yanlış girilirse panel 15 dakika bekletir.
+- Bir kaydı geri almak için: `idc-private/yedek/` içindeki eski dosyayı (ör. `data-products.json.20261212-101500.json`) indirip adını `products.json` yapın ve `public_html/data/` içine yükleyin.
+- Bir alanı tamamen boş bırakırsanız sitede eski (varsayılan) metin görünür.
+- "Kartla ödeme şu an kullanılamıyor" yazıyorsa: `idc-private/config.php` içindeki iyzico anahtarlarını ve paneldeki "Kartla öde" düğmesinin açık olduğunu kontrol edin. Hata ayrıntıları cPanel → **Errors** (veya public_html içindeki `error_log` dosyası) bölümünde görünür.

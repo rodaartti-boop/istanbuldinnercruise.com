@@ -1,0 +1,168 @@
+{
+  "heroLead": "Ein türkisches Abendessen, Volkstanz und Bauchtanz auf der Bühne, und die Paläste und Brücken zweier Kontinente direkt vor Ihrem Tisch.",
+  "heroInfo": [
+    {
+      "b": "21:00 – 23:45",
+      "s": "Einstieg ab 20:00"
+    },
+    {
+      "b": "Zahlung an Bord",
+      "s": "Karte oder bar, keine Anzahlung"
+    },
+    {
+      "b": "Kostenlos stornieren",
+      "s": "Bis 24 Stunden vorher"
+    }
+  ],
+  "trust": [
+    {
+      "b": "Türkische Küche",
+      "s": "Vegetarisch auf Wunsch"
+    },
+    {
+      "b": "Familienfreundlich",
+      "s": "Babys 0–3 Jahre gratis"
+    },
+    {
+      "b": "Zahlung an Bord",
+      "s": "Bar oder Karte · keine Anzahlung"
+    },
+    {
+      "b": "Kostenlos stornieren",
+      "s": "Bis 24 h vorher"
+    },
+    {
+      "b": "Schnelle Antwort",
+      "s": "WhatsApp · In jeder Sprache"
+    }
+  ],
+  "menu": [
+    {
+      "n": "Vorspeise",
+      "d": "Türkischer Meze-Teller"
+    },
+    {
+      "n": "Warme Vorspeisen",
+      "d": "Spezialität des Tages"
+    },
+    {
+      "n": "Hauptgerichte",
+      "d": "gegrillte Hähnchenbrust, gegrilltes Fischfilet der Saison oder gegrillte Köfte, mit Gemüse und Reis"
+    },
+    {
+      "n": "Salat",
+      "d": "Salat aus unserem Garten"
+    },
+    {
+      "n": "Obst",
+      "d": "frisches Obst der Saison"
+    },
+    {
+      "n": "Getränke",
+      "d": "Softdrinks unbegrenzt"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "19:15",
+      "h": "Abholung im Hotel",
+      "d": "Für Transfergäste aus zentralen Vierteln."
+    },
+    {
+      "t": "20:00",
+      "h": "Einstieg",
+      "d": "Am Anleger Kabataş oder Eminönü. WhatsApp-Bestätigung zeigen, Platz nehmen, die Meze stehen bereit."
+    },
+    {
+      "t": "21:00",
+      "h": "Ablegen und Essen",
+      "d": "Vorbei am Dolmabahçe-Palast. Der Hauptgang kommt, wenn die beleuchtete Bosporus-Brücke auftaucht."
+    },
+    {
+      "t": "22:00",
+      "h": "Live-Show",
+      "d": "Tanzender Derwisch, anatolische Volkstänze und Bauchtanz, danach der DJ."
+    },
+    {
+      "t": "23:45",
+      "h": "Zurück am Anleger",
+      "d": "Rückkehr zum selben Anleger zwischen 23:45 und 00:00. Transfergäste fahren zum Hotel."
+    }
+  ],
+  "inc": [
+    {
+      "h": "Abendmenü",
+      "d": "Meze-Teller, warme Vorspeise, Hauptgericht, Gartensalat und frisches Obst."
+    },
+    {
+      "h": "Türkische Live-Show",
+      "d": "Volkstänze, tanzender Derwisch und Bauchtanz."
+    },
+    {
+      "h": "Softdrinks unbegrenzt",
+      "d": "Wasser, Saft und Softdrinks den ganzen Abend."
+    },
+    {
+      "h": "Drei Stunden Route",
+      "d": "Von der Altstadt bis zur Festung Rumeli Hisarı und zurück."
+    },
+    {
+      "h": "DJ und Tanzfläche",
+      "d": "Nach der Show gehört die Fläche Ihnen."
+    },
+    {
+      "h": "Freundliche Crew",
+      "d": "Gastgeber, die Englisch, Arabisch, Russisch und Deutsch sprechen."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss ich im Voraus zahlen?",
+      "a": "Nein. Sie buchen per WhatsApp oder Telegram und zahlen an Bord, bar (Euro, Dollar, Lira) oder mit Karte."
+    },
+    {
+      "q": "Wo steigen wir ein?",
+      "a": "Meist am Anleger Kabataş oder Eminönü. Genauer Anleger und Kartenpunkt kommen mit der WhatsApp-Bestätigung. Bitte bis 20:00 da sein."
+    },
+    {
+      "q": "Kann ich stornieren oder umbuchen?",
+      "a": "Ja, kostenlos bis 24 Stunden vor Abfahrt. Eine Nachricht genügt."
+    },
+    {
+      "q": "Gibt es eine Hotelabholung?",
+      "a": "Ja, aus zentralen Vierteln wie Sultanahmet, Sirkeci, Taksim und Beşiktaş. Für denselben Tag bis 17:00 buchen."
+    },
+    {
+      "q": "Kann ich für heute Abend buchen?",
+      "a": "Ja, bis 19:00. Danach schreiben Sie uns auf WhatsApp."
+    },
+    {
+      "q": "Ist es für Kinder geeignet?",
+      "a": "Ja. Babys bis 3 Jahre frei, Kinder 4–11 ermäßigt. Kindermenüs gibt es."
+    },
+    {
+      "q": "Ist das Essen halal? Vegetarisch?",
+      "a": "Alles Fleisch ist halal. Vegetarisch, vegan und glutenfrei bei Angabe in der Buchung."
+    },
+    {
+      "q": "Sind Getränke inklusive?",
+      "a": "Softdrinks unbegrenzt. Alkohol als Paket oder an der Bar."
+    },
+    {
+      "q": "Gibt es eine Kleiderordnung?",
+      "a": "Smart casual. Abends kann es kühl sein, eine leichte Jacke mitnehmen."
+    },
+    {
+      "q": "Was bei schlechtem Wetter?",
+      "a": "Der Speisesaal ist geschlossen und beheizt. Stoppt die Hafenbehörde die Fahrten, buchen wir kostenlos um oder stornieren."
+    },
+    {
+      "q": "Helfen Sie bei Geburtstag oder Heiratsantrag?",
+      "a": "Ja. Schreiben Sie es in die Notiz: Torte, Fenstertisch und Ansage."
+    },
+    {
+      "q": "Ist das Boot barrierearm?",
+      "a": "Der Speisesaal ist auf dem Hauptdeck. Sagen Sie uns vorher Bescheid, die Crew hilft beim Einstieg."
+    }
+  ]
+}

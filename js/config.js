@@ -34,6 +34,10 @@ window.SITE = {
   transferAreas: ["Sultanahmet", "Sirkeci", "Eminönü", "Karaköy", "Beyoğlu / Taksim", "Beşiktaş", "Şişli", "Fatih"],
   maxGuests: 30,
 
+  /* Online card payment (iyzico). Turned on in the panel (data/settings.json → payment) once the
+     iyzico keys are in ~/idc-private/config.php. See admin/REHBER.md → "Online kartla ödeme". */
+  payment: { enabled: false, currency: "EUR" },
+
   /* Opening language. By default it is chosen from the visitor's time zone and browser language.
      For a true IP lookup, put here a URL that returns a 2-letter country code as plain text
      (for example a small Cloudflare Worker that returns request.cf.country). Leave "" to skip. */

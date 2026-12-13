@@ -1,0 +1,168 @@
+{
+  "heroLead": "Una cena turca completa, danzas folclóricas y danza del vientre en el escenario, y los palacios y puentes de dos continentes pasando junto a tu mesa.",
+  "heroInfo": [
+    {
+      "b": "21:00 – 23:45",
+      "s": "Embarque desde las 20:00"
+    },
+    {
+      "b": "Pago a bordo",
+      "s": "Tarjeta o efectivo, sin depósito"
+    },
+    {
+      "b": "Cancelación gratis",
+      "s": "Hasta 24 horas antes"
+    }
+  ],
+  "trust": [
+    {
+      "b": "Cocina turca",
+      "s": "Vegetariano a petición"
+    },
+    {
+      "b": "Para familias",
+      "s": "Bebés de 0–3 años gratis"
+    },
+    {
+      "b": "Pago a bordo",
+      "s": "Efectivo o tarjeta · sin depósito"
+    },
+    {
+      "b": "Cancelación gratis",
+      "s": "Hasta 24 h antes"
+    },
+    {
+      "b": "Respuesta rápida",
+      "s": "WhatsApp · En cualquier idioma"
+    }
+  ],
+  "menu": [
+    {
+      "n": "Entrante",
+      "d": "plato de meze turco"
+    },
+    {
+      "n": "Entrantes calientes",
+      "d": "especialidad del día"
+    },
+    {
+      "n": "Platos principales",
+      "d": "pechuga de pollo a la parrilla, filete de pescado de temporada a la parrilla o albóndigas a la parrilla, con verduras y arroz"
+    },
+    {
+      "n": "Ensalada",
+      "d": "ensalada de nuestro huerto"
+    },
+    {
+      "n": "Fruta",
+      "d": "fruta fresca de temporada"
+    },
+    {
+      "n": "Bebidas",
+      "d": "refrescos ilimitados"
+    }
+  ],
+  "timeline": [
+    {
+      "t": "19:15",
+      "h": "Recogida en el hotel",
+      "d": "Para quienes reservan traslado, desde los barrios céntricos."
+    },
+    {
+      "t": "20:00",
+      "h": "Embarque",
+      "d": "En el muelle de Kabataş o Eminönü. Muestra tu confirmación de WhatsApp y siéntate, el meze ya está servido."
+    },
+    {
+      "t": "21:00",
+      "h": "Salida y cena",
+      "d": "Pasamos el Palacio de Dolmabahçe. El plato principal llega cuando aparece el puente del Bósforo iluminado."
+    },
+    {
+      "t": "22:00",
+      "h": "Espectáculo",
+      "d": "Derviche giróvago, danzas folclóricas de Anatolia y danza del vientre, después el DJ."
+    },
+    {
+      "t": "23:45",
+      "h": "Regreso al muelle",
+      "d": "Volvemos al mismo muelle entre las 23:45 y las 00:00. Los traslados llevan a cada uno a su hotel."
+    }
+  ],
+  "inc": [
+    {
+      "h": "Menú de cena",
+      "d": "Plato de meze, entrante caliente, plato principal, ensalada del huerto y fruta fresca."
+    },
+    {
+      "h": "Noche turca en vivo",
+      "d": "Danzas folclóricas, derviche giróvago y danza del vientre."
+    },
+    {
+      "h": "Refrescos ilimitados",
+      "d": "Agua, zumo y refrescos toda la noche."
+    },
+    {
+      "h": "Ruta de tres horas",
+      "d": "Del casco antiguo a la fortaleza de Rumeli Hisarı y vuelta."
+    },
+    {
+      "h": "DJ y pista de baile",
+      "d": "Después del espectáculo, la pista es tuya."
+    },
+    {
+      "h": "Tripulación amable",
+      "d": "Anfitriones que hablan inglés, español, ruso, alemán y árabe."
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Tengo que pagar por adelantado?",
+      "a": "No. Reservas por WhatsApp o Telegram y pagas a bordo en efectivo (euro, dólar o lira) o con tarjeta."
+    },
+    {
+      "q": "¿Dónde embarcamos?",
+      "a": "Normalmente en el muelle de Kabataş o Eminönü. El muelle exacto y la ubicación llegan con tu confirmación de WhatsApp. Llega antes de las 20:00."
+    },
+    {
+      "q": "¿Puedo cancelar o cambiar la fecha?",
+      "a": "Sí, gratis hasta 24 horas antes de la salida. Solo envíanos un mensaje."
+    },
+    {
+      "q": "¿Hay recogida en el hotel?",
+      "a": "Sí, desde barrios céntricos como Sultanahmet, Sirkeci, Taksim y Beşiktaş. Para el mismo día, antes de las 17:00."
+    },
+    {
+      "q": "¿Puedo reservar para esta noche?",
+      "a": "Sí, hasta las 19:00. Después, escríbenos por WhatsApp."
+    },
+    {
+      "q": "¿Es apto para niños?",
+      "a": "Sí. Hasta 3 años gratis y de 4 a 11 con descuento. Hay menú infantil."
+    },
+    {
+      "q": "¿La comida es halal? ¿Hay opción vegetariana?",
+      "a": "Toda la carne es halal. Menús vegetarianos, veganos y sin gluten si lo indicas al reservar."
+    },
+    {
+      "q": "¿Las bebidas están incluidas?",
+      "a": "Refrescos ilimitados incluidos. El alcohol va en paquete o en el bar."
+    },
+    {
+      "q": "¿Hay código de vestimenta?",
+      "a": "Elegante informal. Por la noche refresca en el agua, trae una chaqueta ligera."
+    },
+    {
+      "q": "¿Y si hace mal tiempo?",
+      "a": "El comedor es cerrado y climatizado. Si el puerto suspende las salidas, cambiamos la fecha o cancelamos sin coste."
+    },
+    {
+      "q": "¿Ayudáis con un cumpleaños o una pedida?",
+      "a": "Sí. Indícalo en la nota: preparamos tarta, mesa junto a la ventana y un anuncio."
+    },
+    {
+      "q": "¿El barco es accesible?",
+      "a": "El comedor está en la cubierta principal. Avísanos antes y la tripulación te ayudará a embarcar."
+    }
+  ]
+}
