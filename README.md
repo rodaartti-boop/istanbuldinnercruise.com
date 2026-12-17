@@ -10,6 +10,23 @@ Built for shared cPanel hosting (ShockHosting). No build step, no Node on the se
 - `tools/build-cpanel-zip.sh` builds the upload zip (`public_html/` + `idc-private/`). Owner guide in Turkish: `admin/REHBER.md`.
 - Tests: `php tests/payment-test.php` (payment flow with fake iyzico), `node tests/price-parity.mjs` (page and server prices agree).
 
+## Pages Google reads (SEO)
+The page text is drawn by JavaScript, so a ready-made copy of every language is saved as plain HTML:
+`index.html` (`/`, English) and `tr.html`, `de.html`, `ru.html`, `es.html`, `ar.html` (`/tr` … `/ar`; `.htaccess` maps the short address to the file).
+Each has its own title, description, canonical and `hreflang` links, Open Graph tags and JSON-LD
+(TravelAgency, TouristTrip, Event for dated products, FAQPage). `sitemap.xml` lists them; `robots.txt` points to it.
+`.htaccess` also sends http:// and www. to the one address `https://istanbuldinnercruise.com` (except `api/`).
+Visitors still get the JavaScript, which redraws the page with the latest panel data.
+
+**Edit `tools/page.html`, not the generated pages**, then rebuild them:
+
+```
+node tools/prerender.mjs --live   # downloads the live data/*.json, writes the 6 pages + sitemap.xml (needs Playwright)
+```
+
+Rebuild after changing the page or texts in `js/`, or after big text changes in the panel
+(visitors see panel changes at once anyway; Google also runs the JavaScript, only later).
+
 ## Content
 - `data/products.json` – tour packages (panel → Ürünler): name, texts, photos, prices, table options, alcohol package, transfer; `nye` renders in the gala section. Price formula: `js/price.js`
 - `data/settings.json` – extras shared by all tours (transfer, cake), currency rates, contact, transfer areas, trust numbers, real reviews, `reservationsUrl`, `payment`
@@ -19,7 +36,7 @@ Built for shared cPanel hosting (ShockHosting). No build step, no Node on the se
 - Booking requests can also be copied to a Google Sheet: `admin/rezervasyon-apps-script.gs`.
 
 ## Files
-- `index.html` – page structure
+- `tools/page.html` – page structure (template; `index.html` and the language pages are built from it)
 - `css/style.css` – design
 - `js/config.js` – **prices, WhatsApp number, phone, email** (edit here)
 - `js/i18n.js` – English and Turkish texts; `js/i18n-more.js` – German, Russian, Arabic; `js/i18n-es.js` – Spanish
@@ -35,7 +52,7 @@ Built for shared cPanel hosting (ShockHosting). No build step, no Node on the se
 4. Optional hero video: put `hero.mp4` in `video/` and set `heroVideo` in `js/config.js`. It plays muted and looped; the illustration shows until it loads.
 
 ## Run locally
-Open `index.html` in a browser, or `python3 -m http.server` in this folder.
+`python3 -m http.server` in this folder, then open `/index.html` (the short `/tr` addresses need the `.htaccess` rules).
 
 ## Hosting
 cPanel shared hosting with PHP (see "Hosting: cPanel" above). The static pages alone also work on any static host, without the panel and card payment.
