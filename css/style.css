@@ -325,7 +325,10 @@ button{font:inherit;color:inherit}
 .fl{display:grid;gap:6px;list-style:none;padding:0;margin:0;font-size:15px}
 .fl a{text-decoration:none;overflow-wrap:anywhere}
 .fl a:hover{color:#fff}
-.copy{max-width:1200px;margin:34px auto 0;padding-top:20px;border-top:1px solid #22375e;font-size:14px}
+.langs{max-width:1200px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.langs a{color:#c3cde2;text-decoration:none}
+.langs a:hover,html[lang=en] .langs [lang=en],html[lang=tr] .langs [lang=tr],html[lang=de] .langs [lang=de],html[lang=ru] .langs [lang=ru],html[lang=es] .langs [lang=es],html[lang=ar] .langs [lang=ar]{color:#fff}
+.copy{max-width:1200px;margin:16px auto 0;padding-top:20px;border-top:1px solid #22375e;font-size:14px}
 
 /* sticky bar */
 .sticky{position:fixed;inset-inline:0;bottom:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:rgb(10 23 48 / .96);backdrop-filter:blur(8px);color:#fff;transform:translateY(110%);transition:transform .3s}

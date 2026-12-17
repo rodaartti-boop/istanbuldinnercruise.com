@@ -8,9 +8,39 @@ DirectoryIndex index.html
 </FilesMatch>
 RedirectMatch 404 ^/(tests|tools|\.git)(/|$)
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # one address for Google: https://istanbuldinnercruise.com (no www, no http).
+  # The payment return (api/) is left alone so iyzico's POST is not turned into a GET.
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://istanbuldinnercruise.com%{REQUEST_URI} [R=301,L,NE]
+
+  # /index.html → /   and   /tr.html → /tr  (same page, one address)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(tr|de|ru|es|ar)\.html[\s?]
+  RewriteRule ^(tr|de|ru|es|ar)\.html$ /$1 [R=301,L]
+
+  # language pages: /tr shows tr.html (also /de, /ru, /es, /ar); /tr/ → /tr
+  RewriteRule ^(tr|de|ru|es|ar)/$ /$1 [R=301,L]
+  RewriteRule ^(tr|de|ru|es|ar)$ $1.html [L]
+</IfModule>
+
 # content saved by the panel and site updates must show at once
 <IfModule mod_headers.c>
   <FilesMatch "\.(json|html|css|js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # photos, icons and videos rarely change: keep them a day (faster pages rank better)
+  <FilesMatch "\.(jpg|jpeg|png|svg|webp|mp4)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+
+# compress text files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/xml
 </IfModule>

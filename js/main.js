@@ -427,8 +427,23 @@ function setLang(l, auto) {
   $("#lang").value = L;
   if (!auto) store.set("idc-lang", L);
   renderAll();
+  syncUrl();
 }
 $("#lang").addEventListener("change", e => setLang(e.target.value));
+
+/* Each language has its own ready-made page for Google: / (English), /tr, /de, /ru, /es, /ar
+   (built by tools/prerender.mjs, data-page on <html>). Switching language keeps the address in step,
+   so a shared link opens in the same language. */
+const PAGE = document.documentElement.dataset.page || "";
+function syncUrl() {
+  if (!PAGE || !/^https?:$/.test(location.protocol) || !history.replaceState) return;
+  const want = location.pathname.replace(/[^/]*$/, "") + (L === "en" ? "" : L);
+  if (location.pathname !== want) history.replaceState(null, "", want + location.search + location.hash);
+}
+$$(".langs a[hreflang]").forEach(a => a.addEventListener("click", e => {
+  if (!PAGE || !D[a.hreflang]) return;
+  e.preventDefault(); setLang(a.hreflang); scrollTo(0, 0);
+}));
 
 /* ---------- hero video ---------- */
 (() => {
@@ -454,8 +469,9 @@ $("#yr").textContent = new Date().getFullYear();
 $("#demo").hidden = true;   // preview banner off: the site is live
 setMin();
 const saved = store.get("idc-lang");
-setLang(GEO.initial(saved), true);
-if (!saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
+const LOCK = PAGE && PAGE !== "en" && D[PAGE] ? PAGE : "";   // /tr, /de … always open in their own language
+setLang(LOCK || GEO.initial(saved), true);
+if (!LOCK && !saved &&!/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
 payResult();
 onScroll();
 
