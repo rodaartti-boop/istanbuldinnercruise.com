@@ -37,3 +37,8 @@ RedirectMatch 404 ^/(tests|tools|\.git)(/|$)
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
+
+# HTTPS only: browsers remember to always use https (1 year)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
