@@ -427,33 +427,21 @@ function setLang(l, auto) {
   $("#lang").value = L;
   if (!auto) store.set("idc-lang", L);
   renderAll();
-  syncUrl();
 }
-$("#lang").addEventListener("change", e => setLang(e.target.value));
-
-/* Each language has its own ready-made page for Google: / (English), /tr, /de, /ru, /es, /ar
-   (built by tools/prerender.mjs, data-page on <html>). Switching language keeps the address in step,
-   so a shared link opens in the same language. */
-const PAGE = document.documentElement.dataset.page || "";
-function syncUrl() {
-  if (!PAGE || !/^https?:$/.test(location.protocol) || !history.replaceState) return;
-  const want = location.pathname.replace(/[^/]*$/, "") + (L === "en" ? "" : L);
-  if (location.pathname !== want) history.replaceState(null, "", want + location.search + location.hash);
-}
-$$(".langs a[hreflang]").forEach(a => a.addEventListener("click", e => {
-  if (!PAGE || !D[a.hreflang]) return;
-  e.preventDefault(); setLang(a.hreflang); scrollTo(0, 0);
-}));
+/* each language has its own address (/, /tr, /de, /ru, /es, /ar): the menu goes there */
+$("#lang").addEventListener("change", e => { const l = e.target.value; store.set("idc-lang", l); location.href = (l === "en" ? "/" : "/" + l) + location.hash; });
 
 /* ---------- hero video ---------- */
 (() => {
   if (!S.heroVideo) return;
+  const net = navigator.connection || {};
+  if (net.saveData || /2g/.test(net.effectiveType || "")) return;   // data saver or slow network: keep the still picture
   const box = $("#heroVideo"), v = document.createElement("video");
   v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
   v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("preload", "metadata");
   if (S.heroPoster) v.poster = S.heroPoster;
   if (S.heroVideoWebm) { const w = document.createElement("source"); w.src = S.heroVideoWebm; w.type = "video/webm"; v.append(w); }
-  const m = document.createElement("source"); m.src = S.heroVideo; m.type = "video/mp4"; v.append(m);
+  const m = document.createElement("source"); m.src = matchMedia("(max-width: 767px)").matches ? S.heroVideo.replace(/\.mp4$/, "-mobile.mp4") : S.heroVideo; m.type = "video/mp4"; v.append(m);   // phones get the small file (video/hero-mobile.mp4)
   box.append(v);
   const show = () => { box.hidden = false; document.querySelector(".hero").classList.add("has-video"); };
   v.addEventListener("loadeddata", show, { once: true });
@@ -468,10 +456,10 @@ setZoom(); addEventListener("resize", setZoom);
 $("#yr").textContent = new Date().getFullYear();
 $("#demo").hidden = true;   // preview banner off: the site is live
 setMin();
+const FIXED = document.documentElement.dataset.lang;   // language pages (/tr, /de ...) always show their own language
 const saved = store.get("idc-lang");
-const LOCK = PAGE && PAGE !== "en" && D[PAGE] ? PAGE : "";   // /tr, /de … always open in their own language
-setLang(LOCK || GEO.initial(saved), true);
-if (!LOCK && !saved &&!/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
+setLang(FIXED || GEO.initial(saved), true);
+if (!FIXED && !saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
 payResult();
 onScroll();
 

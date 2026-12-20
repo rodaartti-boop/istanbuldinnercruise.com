@@ -6,7 +6,7 @@ I18N.es = {
   "nav.cruise": "El crucero", "nav.menu": "Menú", "nav.boat": "El barco", "nav.show": "El espectáculo", "nav.gallery": "Galería", "nav.reviews": "Opiniones", "nav.faq": "Preguntas", "nav.nye": "Nochevieja",
   "cta.book": "Reservar", "cta.question": "Hacer una pregunta",
   "hero.chip": "Todas las noches del año · 3 horas en el Bósforo",
-  "hero.title": "Cena, espectáculo en vivo y Estambul iluminada en ambas orillas",
+  "hero.title": "Crucero con cena por el Bósforo: cena, espectáculo en vivo y Estambul iluminada en ambas orillas",
   "hero.lead": "Una cena turca de cuatro platos, danzas folclóricas y danza del vientre en el escenario, y los palacios y puentes de dos continentes pasando junto a tu mesa.",
   "hero.cta": "Reserva tu mesa", "hero.ask": "Pregunta por WhatsApp",
   heroInfo: [{ b: "20:30 – 23:30", s: "Embarque desde las 20:15" }, { b: "Pago a bordo", s: "Tarjeta o efectivo, sin depósito" }, { b: "Cancelación gratis", s: "Hasta 24 horas antes" }],

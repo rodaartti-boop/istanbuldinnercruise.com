@@ -1,69 +1,286 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://istanbuldinnercruise.com/</loc>
+    <loc>https://www.istanbuldinnercruise.com/</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://istanbuldinnercruise.com/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://istanbuldinnercruise.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://istanbuldinnercruise.com/de"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://istanbuldinnercruise.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://istanbuldinnercruise.com/es"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://istanbuldinnercruise.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://istanbuldinnercruise.com/"/>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/bosphorus-table.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/mezze.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/main-dishes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/window-table.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://istanbuldinnercruise.com/tr</loc>
+    <loc>https://www.istanbuldinnercruise.com/yemekli-bogaz-turu/</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://istanbuldinnercruise.com/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://istanbuldinnercruise.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://istanbuldinnercruise.com/de"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://istanbuldinnercruise.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://istanbuldinnercruise.com/es"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://istanbuldinnercruise.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://istanbuldinnercruise.com/"/>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/bosphorus-table.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/show-dervish.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://istanbuldinnercruise.com/de</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://istanbuldinnercruise.com/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://istanbuldinnercruise.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://istanbuldinnercruise.com/de"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://istanbuldinnercruise.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://istanbuldinnercruise.com/es"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://istanbuldinnercruise.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://istanbuldinnercruise.com/"/>
+    <loc>https://www.istanbuldinnercruise.com/yilbasi-bogaz-turu/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://istanbuldinnercruise.com/ru</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://istanbuldinnercruise.com/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://istanbuldinnercruise.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://istanbuldinnercruise.com/de"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://istanbuldinnercruise.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://istanbuldinnercruise.com/es"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://istanbuldinnercruise.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://istanbuldinnercruise.com/"/>
+    <loc>https://www.istanbuldinnercruise.com/new-years-eve-bosphorus-cruise/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://istanbuldinnercruise.com/es</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://istanbuldinnercruise.com/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://istanbuldinnercruise.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://istanbuldinnercruise.com/de"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://istanbuldinnercruise.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://istanbuldinnercruise.com/es"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://istanbuldinnercruise.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://istanbuldinnercruise.com/"/>
+    <loc>https://www.istanbuldinnercruise.com/tr</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://istanbuldinnercruise.com/ar</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://istanbuldinnercruise.com/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://istanbuldinnercruise.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://istanbuldinnercruise.com/de"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://istanbuldinnercruise.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://istanbuldinnercruise.com/es"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://istanbuldinnercruise.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://istanbuldinnercruise.com/"/>
+    <loc>https://www.istanbuldinnercruise.com/de</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/ru</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/es</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/ar</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/bogaz-turu-fiyatlari/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/istanbul-bogaz-turu-rehberi/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/is-a-bosphorus-cruise-worth-it/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/bosphorus-cruise-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/bogaz-turu-nereden-kalkar/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/teknede-evlilik-teklifi-dogum-gunu/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/things-to-do-in-istanbul-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/turkish-night-show-istanbul/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/bosphorus-dinner-cruise-tips/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/en/bogaz-turu-fiyatlari/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/bogaz-turu-fiyatlari/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/bogaz-turu-fiyatlari/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/bogaz-turu-fiyatlari/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/bogaz-turu-fiyatlari/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/en/istanbul-bogaz-turu-rehberi/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/istanbul-bogaz-turu-rehberi/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/istanbul-bogaz-turu-rehberi/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/istanbul-bogaz-turu-rehberi/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/istanbul-bogaz-turu-rehberi/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/tr/is-a-bosphorus-cruise-worth-it/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/is-a-bosphorus-cruise-worth-it/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/is-a-bosphorus-cruise-worth-it/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/is-a-bosphorus-cruise-worth-it/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/is-a-bosphorus-cruise-worth-it/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/tr/bosphorus-cruise-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/bosphorus-cruise-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/bosphorus-cruise-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/bosphorus-cruise-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/bosphorus-cruise-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/en/bogaz-turu-nereden-kalkar/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/bogaz-turu-nereden-kalkar/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/bogaz-turu-nereden-kalkar/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/bogaz-turu-nereden-kalkar/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/bogaz-turu-nereden-kalkar/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/en/teknede-evlilik-teklifi-dogum-gunu/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/teknede-evlilik-teklifi-dogum-gunu/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/teknede-evlilik-teklifi-dogum-gunu/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/teknede-evlilik-teklifi-dogum-gunu/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/teknede-evlilik-teklifi-dogum-gunu/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/tr/things-to-do-in-istanbul-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/things-to-do-in-istanbul-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/things-to-do-in-istanbul-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/things-to-do-in-istanbul-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/things-to-do-in-istanbul-at-night/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/tr/turkish-night-show-istanbul/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/turkish-night-show-istanbul/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/turkish-night-show-istanbul/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/turkish-night-show-istanbul/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/turkish-night-show-istanbul/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/tr/bosphorus-dinner-cruise-tips/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/bosphorus-dinner-cruise-tips/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/bosphorus-dinner-cruise-tips/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/bosphorus-dinner-cruise-tips/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/bosphorus-dinner-cruise-tips/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/tr/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/de/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ru/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/es/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/ar/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
