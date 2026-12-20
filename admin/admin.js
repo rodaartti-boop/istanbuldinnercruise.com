@@ -42,13 +42,17 @@
   function buildNav() {
     const nav = $("#nav"); nav.innerHTML = "";
     SCHEMA.forEach(col => {
-      if (col.files.length > 1) nav.append(el("p", {}, col.label));
-      col.files.forEach(f => nav.append(el("button", { type: "button", "data-f": f.f, onclick: () => open(f, col) }, col.files.length > 1 ? f.label : col.label)));
+      const btn = f => el("button", { type: "button", "data-f": f.f, onclick: () => open(f, col) }, col.files.length > 1 ? f.label : col.label);
+      if (col.files.length < 2) { col.files.forEach(f => nav.append(btn(f))); return; }
+      const grp = el("details", { class: "grp" }, el("summary", {}, col.label));
+      col.files.forEach(f => grp.append(btn(f)));
+      nav.append(grp);
     });
   }
   async function open(f, col) {
     if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return;
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.f === f.f));
+    document.querySelectorAll("#nav details.grp").forEach(g => { if (g.querySelector(".on")) g.open = true; });
     $(".side").classList.remove("open");
     $("#title").textContent = col.files.length > 1 ? `${col.label} · ${f.label}` : f.label;
     $("#form").innerHTML = "Yükleniyor…";
