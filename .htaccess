@@ -30,3 +30,10 @@ RedirectMatch 404 ^/(tests|tools|\.git)(/|$)
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# photos and icons rarely change: let browsers keep them for 30 days (faster repeat visits)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|woff2|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
