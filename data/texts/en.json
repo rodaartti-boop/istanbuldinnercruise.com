@@ -1,5 +1,5 @@
 {
-  "heroLead": "A full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
+  "heroLead": "A Bosphorus dinner cruise with a full Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
   "heroInfo": [
     {
       "b": "21:00 – 23:45",
@@ -163,6 +163,22 @@
     {
       "q": "Is the boat accessible?",
       "a": "The dining deck is on the main level. Tell us in advance and the crew will help with boarding."
+    },
+    {
+      "q": "How long is the Istanbul dinner cruise?",
+      "a": "About three hours. Boarding starts at 20:00, the boat sails at 21:00 and is back at the same pier between 23:45 and 00:00, every night of the year."
+    },
+    {
+      "q": "How much does the Bosphorus dinner cruise cost?",
+      "a": "€30 per adult and €15 per child aged 4 to 11; babies up to 3 are free. Dinner, the live Turkish night show and unlimited soft drinks are included. Optional extras: a window table (+€10) or a VIP table by the stage (+€30) per booking, an alcohol package (€15 per adult) and hotel pick-up (€5 per person)."
+    },
+    {
+      "q": "Is a Bosphorus dinner cruise worth it?",
+      "a": "If you want dinner, a show and the Bosphorus by night in one evening, yes: the lit-up palaces, mosques and bridges pass by your table, with nothing else to plan. For a short daytime look at the strait, the public ferry is the cheaper choice."
+    },
+    {
+      "q": "How do I book the dinner cruise?",
+      "a": "Choose the date, guests and table in the booking window on this page and send the request by WhatsApp or Telegram. We confirm within minutes with the pier and a map pin, and you pay on board."
     }
   ]
 }

@@ -10,7 +10,7 @@ I18N.en = {
   "nav.cruise": "The cruise", "nav.menu": "Menu", "nav.boat": "Our boat", "nav.show": "The show", "nav.gallery": "Gallery", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.nye": "New Year's Eve",
   "cta.book": "Book now", "cta.question": "Ask a question",
   "hero.chip": "Every night of the year · 3 hours on the Bosphorus",
-  "hero.title": "Bosphorus dinner cruise: dinner, a live show and Istanbul lit up on both shores",
+  "hero.title": "Istanbul dinner cruise on the Bosphorus: dinner, a live show and the city lit up on both shores",
   "hero.lead": "A four-course Turkish dinner, folk dances and belly dance on stage, and the palaces and bridges of two continents passing by your table.",
   "hero.cta": "Book your table", "hero.ask": "Ask on WhatsApp",
   heroInfo: [
@@ -155,7 +155,7 @@ I18N.tr = {
   "nav.cruise": "Tur", "nav.menu": "Menü", "nav.boat": "Teknemiz", "nav.show": "Gösteri", "nav.gallery": "Galeri", "nav.reviews": "Yorumlar", "nav.faq": "SSS", "nav.nye": "Yılbaşı",
   "cta.book": "Rezervasyon", "cta.question": "Soru sor",
   "hero.chip": "Yılın her akşamı · Boğaz'da 3 saat",
-  "hero.title": "Yemekli Boğaz turu: akşam yemeği, canlı gösteri ve iki yakası ışıl ışıl İstanbul",
+  "hero.title": "Akşam yemekli Boğaz turu: yemek, canlı Türk gecesi ve iki yakası ışıl ışıl İstanbul",
   "hero.lead": "Dört çeşit Türk yemeği, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
   "hero.cta": "Masanı ayırt", "hero.ask": "WhatsApp'tan sor",
   heroInfo: [

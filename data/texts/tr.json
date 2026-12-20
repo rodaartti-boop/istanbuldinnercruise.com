@@ -1,5 +1,5 @@
 {
-  "heroLead": "Zengin bir Türk sofrası, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
+  "heroLead": "Akşam yemekli Boğaz turu: zengin bir Türk sofrası, sahnede halk dansları ve oryantal, masanızın önünden geçen iki kıtanın sarayları ve köprüleri.",
   "heroInfo": [
     {
       "b": "21:00 – 23:45",
@@ -163,6 +163,18 @@
     {
       "q": "Tekne engelli misafirler için uygun mu?",
       "a": "Yemek salonu ana kattadır. Önceden haber verin, ekibimiz binişte yardımcı olur."
+    },
+    {
+      "q": "Yemekli Boğaz turu ne kadar sürüyor?",
+      "a": "Yaklaşık 3 saat. Biniş 20:00'de başlar, tekne 21:00'de kalkar ve 23:45 ile 00:00 arasında aynı iskeleye döner. Yılın her akşamı sefer var."
+    },
+    {
+      "q": "Yemekli Boğaz turu fiyatları ne kadar?",
+      "a": "Yetişkin 30 €, 4–11 yaş çocuk 15 €, 0–3 yaş ücretsiz. Akşam yemeği, canlı Türk gecesi ve sınırsız meşrubat dahildir. İsteğe bağlı: cam kenarı masa +10 €, sahne önü VIP masa +30 € (rezervasyon başına), alkol paketi yetişkin başı 15 €, otelden alış kişi başı 5 €."
+    },
+    {
+      "q": "Nasıl rezervasyon yaparım?",
+      "a": "Bu sayfadaki rezervasyon penceresinden tarihi, kişi sayısını ve masayı seçip talebi WhatsApp veya Telegram'dan gönderin. İskele ve konum pini ile birkaç dakika içinde onaylıyoruz, ödeme teknede."
     }
   ]
 }

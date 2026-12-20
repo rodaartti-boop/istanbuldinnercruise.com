@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.istanbuldinnercruise.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://www.istanbuldinnercruise.com/img/hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/bosphorus-table.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/mezze.jpg</image:loc></image:image>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://www.istanbuldinnercruise.com/yemekli-bogaz-turu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/bosphorus-table.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.istanbuldinnercruise.com/img/photos/show-dervish.jpg</image:loc></image:image>
   </url>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://www.istanbuldinnercruise.com/tr</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.istanbuldinnercruise.com/de</loc>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://www.istanbuldinnercruise.com/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.istanbuldinnercruise.com/blog/bogaz-turu-fiyatlari/</loc>
@@ -78,6 +78,10 @@
   <url>
     <loc>https://www.istanbuldinnercruise.com/blog/turkish-night-show-istanbul/</loc>
     <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.istanbuldinnercruise.com/blog/best-dinner-cruise-istanbul/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.istanbuldinnercruise.com/blog/bosphorus-dinner-cruise-tips/</loc>
