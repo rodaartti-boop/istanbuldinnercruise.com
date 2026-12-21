@@ -472,7 +472,7 @@
       ["Ekstralar ve döviz kurları", "", ["prices", "rates"]],
       ["Rezervasyon kuralları", "", ["sameDayCutoff", "transferCutoff", "maxGuests", "transferAreas", "reservationsUrl"]],
       ["Şirket ve tekne bilgileri", "", ["license", "since", "guests", "boat"]],
-      ["Misafir yorumları", "", ["reviews", "reviewLinks"]]
+      ["Misafir yorumları", "Google ve Tripadvisor puanınız, sayfa linkleriniz ve sitede görünen gerçek misafir yorumları.", ["reviewScores", "reviewLinks", "reviews"]]
     ],
     "products[]": [
       ["Genel", "", ["id", "slug", "active", "type", "date"]],

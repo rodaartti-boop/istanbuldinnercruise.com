@@ -625,3 +625,5 @@ a.rv-plat:hover{border-color:var(--gold)}
 .rv-links{margin-top:18px}
 .rv-stats .stars.part .off{color:#d5dae3}
 .rv-stats .rv-src{display:block}
+.stars.part svg{flex:none}
+@media (max-width:600px){.rv-plat{min-width:0;flex:1 1 140px;padding:12px 14px;column-gap:8px}#reviews .rv-plat b{font-size:32px}.rv-plats .rv-nav{flex-basis:100%;justify-content:flex-end}.rv-stats .stars.part svg{width:15px;height:15px}}

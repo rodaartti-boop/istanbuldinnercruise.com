@@ -165,6 +165,13 @@ switch ($act) {
     $r = http_post($url, json_encode($b, JSON_UNESCAPED_UNICODE), ['Content-Type: text/plain;charset=utf-8']);
     $d = json_decode((string)$r['body'], true);
     $_SESSION['t'] = time();
+    if (is_array($d)) {   // e-ticket, confirmation e-mail and reminder (api/lib/bilet.php): never let them break the panel
+      try {
+        require_once dirname(__DIR__) . '/api/lib/bilet.php';
+        unset($b['key']);
+        $d = $b['action'] === 'update' ? bilet_on_update($b, $d) : bilet_decorate_rows($d);
+      } catch (Throwable $e) { error_log('bilet ' . $e->getMessage()); }
+    }
     json_out(is_array($d) ? $d : ['ok' => false, 'error' => 'service']);
     break;
 

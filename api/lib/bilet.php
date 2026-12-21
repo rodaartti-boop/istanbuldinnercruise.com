@@ -8,7 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/boot.php';
 require_once __DIR__ . '/price.php';
 
-const BILET_SITE = 'https://istanbuldinnercruise.com';
+const BILET_SITE = 'https://www.istanbuldinnercruise.com';
 const BILET_LANGS = ['en', 'tr', 'de', 'ru', 'es', 'ar'];
 const BILET_REMIND_HOUR = 10;   // Istanbul time, the day before the cruise
 

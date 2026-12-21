@@ -96,6 +96,12 @@ const PU={tr:r=>`Merhaba ${r.name}, ${dmy(r.date)} tarihli yemekli Boğaz turu (
  ru:r=>`Здравствуйте, ${r.name}! Время трансфера из отеля на ужин-круиз (${r.id}) ${dmy(r.date)}: ${r.pickup}. Отель: ${r.hotel||'-'}. Пожалуйста, ждите у входа в отель.`,
  es:r=>`Hola ${r.name}, tu hora de recogida en el hotel para el crucero con cena (${r.id}) del ${dmy(r.date)} es a las ${r.pickup}. Hotel: ${r.hotel||'-'}. Espera en la entrada del hotel a esa hora.`,
  ar:r=>`مرحبًا ${r.name}، موعد استلامك من الفندق لرحلة العشاء (${r.id}) بتاريخ ${dmy(r.date)} هو ${r.pickup}. الفندق: ${r.hotel||'-'}. يرجى الانتظار عند مدخل الفندق.`};
+const REM={tr:r=>`Merhaba ${r.name}, yarın (${dmy(r.date)}) yemekli Boğaz turunda görüşüyoruz! Rezervasyon no: ${r.id}.${r.pickup?' Otelden alış saatiniz: '+r.pickup+'.':''} Sorunuz olursa buradan yazabilirsiniz.`,
+ en:r=>`Hello ${r.name}, see you tomorrow (${dmy(r.date)}) on the Bosphorus dinner cruise! Booking no: ${r.id}.${r.pickup?' Your hotel pick-up time: '+r.pickup+'.':''} Any questions, just write to us here.`,
+ de:r=>`Hallo ${r.name}, bis morgen (${dmy(r.date)}) auf der Bosporus-Dinner-Kreuzfahrt! Buchungsnummer: ${r.id}.${r.pickup?' Ihre Abholzeit am Hotel: '+r.pickup+'.':''} Bei Fragen schreiben Sie uns gern hier.`,
+ ru:r=>`Здравствуйте, ${r.name}! Ждём вас завтра (${dmy(r.date)}) на ужин-круизе по Босфору. Номер брони: ${r.id}.${r.pickup?' Время трансфера из отеля: '+r.pickup+'.':''} Если есть вопросы, пишите сюда.`,
+ es:r=>`Hola ${r.name}, ¡nos vemos mañana (${dmy(r.date)}) en el crucero con cena por el Bósforo! N.º de reserva: ${r.id}.${r.pickup?' Hora de recogida en el hotel: '+r.pickup+'.':''} Si tienes preguntas, escríbenos aquí.`,
+ ar:r=>`مرحبًا ${r.name}، نراك غدًا (${dmy(r.date)}) في رحلة العشاء في البوسفور! رقم الحجز: ${r.id}.${r.pickup?' موعد الاستلام من الفندق: '+r.pickup+'.':''} لأي سؤال راسلنا هنا.`};
 const waMsg=(r,T)=>{const w=waLink(r.phone);return w?w+'?text='+encodeURIComponent((T[r.lang]||T.en)(r)):''};
 async function call(body){
  if(EMBED){
@@ -112,9 +118,9 @@ function render(){
  const live=r=>r.status!=='İptal',up=r=>r.date>=t0&&live(r),pax=l=>l.reduce((s,r)=>s+(+r.adults||0)+(+r.kids||0)+(+r.babies||0),0);
  const tod=ROWS.filter(r=>r.date===t0&&live(r)),tom=ROWS.filter(r=>r.date===t1&&live(r));
  $('stats').innerHTML=`<div class="stat"><b>${tod.length} <small>(${pax(tod)} kişi)</small></b>Bugün</div><div class="stat"><b>${tom.length} <small>(${pax(tom)} kişi)</small></b>Yarın</div><div class="stat"><b>${ROWS.filter(r=>up(r)&&r.status==='Yeni').length}</b>Onay bekleyen</div><div class="stat"><b>${ROWS.filter(r=>up(r)&&r.transfer&&!r.pickup).length}</b>Pick-up saati girilmemiş</div><div class="stat"><b>${ROWS.filter(r=>up(r)&&r.payment==='Kapora ödendi').length}</b>Kaporalı (kalanı teknede)</div>`;
- $('list').innerHTML=rows.length?rows.map(r=>{const wa=waLink(r.phone),cf=waMsg(r,CONF),pu=r.transfer&&r.pickup?waMsg(r,PU):'';return `<article class="bk" data-id="${esc(r.id)}" data-row="${esc(r.row)}">
+ $('list').innerHTML=rows.length?rows.map(r=>{const wa=waLink(r.phone),cf=waMsg(r,CONF),pu=r.transfer&&r.pickup?waMsg(r,PU):'',rm=r.date===t1&&live(r)?waMsg(r,REM):'';return `<article class="bk" data-id="${esc(r.id)}" data-row="${esc(r.row)}">
   <div><h3>${esc(r.product||'Yemekli Boğaz turu')}</h3><div class="m"><b>${esc(fmtD(r.date))}</b> · ${esc(ppl(r))} · €${esc(r.total)}</div><div class="m">${esc(r.id)} · ${esc(r.created)} · ${esc(r.channel)} · ${esc(String(r.lang).toUpperCase())}</div>
-   <span class="pill s-${esc(r.status)}">${esc(r.status)}</span> <span class="pill p-${esc(pk(r.payment))}">${esc(r.payment)}</span>${r.confirmedMail?' <span class="m">· onay e-postası gitti</span>':''}${r.paid?`<div class="m">Kartla ödenen: <b>${esc(r.paid)}</b></div>`:''}</div>
+   <span class="pill s-${esc(r.status)}">${esc(r.status)}</span> <span class="pill p-${esc(pk(r.payment))}">${esc(r.payment)}</span>${r.confirmedMail?' <span class="m">· onay e-postası gitti</span>':''}${r.remindedMail?' <span class="m">· hatırlatma e-postası gitti</span>':''}${r.ticket?` <a class="m" href="${esc(r.ticket)}" target="_blank" rel="noopener">E-bilet</a>`:''}${r.paid?`<div class="m">Kartla ödenen: <b>${esc(r.paid)}</b></div>`:''}</div>
   <dl><dt>İsim</dt><dd>${esc(r.name)||'—'}</dd><dt>Telefon</dt><dd>${r.phone?esc(r.phone)+(wa?` · <a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''):'—'}</dd><dt>E-posta</dt><dd>${r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:'—'}</dd><dt>Masa</dt><dd>${esc(r.table)||'—'}${r.drinks?' · '+esc(r.drinks):''}${r.cake?' · Pasta':''}</dd></dl>
   <dl><dt>Otel</dt><dd>${esc(r.hotel)||'—'}</dd><dt>Transfer</dt><dd>${esc(r.transfer)||'Yok'}</dd>${r.note?`<dt>Not</dt><dd>${esc(r.note)}</dd>`:''}${r.transfer?`<dt>Pick-up</dt><dd>${r.pickup?'<b>'+esc(r.pickup)+'</b>'+(r.notified?' · misafire bildirildi':''):'—'}</dd>`:''}</dl>
   <div class="act"><label>Durum<select class="st">${[...new Set([...ST,r.status])].map(k=>`<option${k===r.status?' selected':''}>${esc(k)}</option>`).join('')}</select></label>
@@ -127,7 +133,7 @@ function render(){
    <label>Otel<input class="ht" type="text" maxlength="120" value="${esc(r.hotel)}"></label>
   </details>
   <button class="btn sv" type="button">Kaydet</button>
-  <div class="wa">${cf?`<a href="${esc(cf)}" target="_blank" rel="noopener">Onay mesajı (WhatsApp)</a>`:''}${pu?` · <a href="${esc(pu)}" target="_blank" rel="noopener">Pick-up mesajı</a>`:''}</div>
+  <div class="wa">${cf?`<a href="${esc(cf)}" target="_blank" rel="noopener">Onay mesajı (WhatsApp)</a>`:''}${pu?` · <a href="${esc(pu)}" target="_blank" rel="noopener">Pick-up mesajı</a>`:''}${rm?` · <a href="${esc(rm)}" target="_blank" rel="noopener">Hatırlatma mesajı (yarın)</a>`:''}</div>
   <div class="msg" role="status"></div></div></article>`}).join(''):'<div class="empty">Bu filtreye uyan rezervasyon yok.</div>';
 }
 async function load(){
@@ -158,10 +164,11 @@ $('list').addEventListener('click',async e=>{
  b.disabled=true;m.className='msg';m.textContent='Kaydediliyor…';
  try{const j=await call(body);if(!j.ok)throw new Error(j.error==='not found'?'Satır tabloda değişmiş, Yenile\'ye basın.':j.error);
   Object.assign(r,{status:body.status,payment:body.payment});['date','hotel','adults','kids','babies','total'].forEach(k=>{if(k in body)r[k]=body[k]});
-  if('pickup' in body){r.pickup=body.pickup;if(j.emailed||j.whatsapp)r.notified='now'}if(j.confirmed)r.confirmedMail=true;render();
+  if('pickup' in body){r.pickup=body.pickup;if(j.emailed||j.whatsapp)r.notified='now'}if(j.confirmed)r.confirmedMail=true;if(j.ticket)r.ticket=j.ticket;render();
   const nc=$('list').querySelector(`[data-id="${CSS.escape(id)}"][data-row="${row}"]`),nm=nc&&nc.querySelector('.msg');
   if(nm){const s=[j.emailed&&'e-posta',j.whatsapp===true&&'WhatsApp mesajı'].filter(Boolean);nm.className='msg ok';
    nm.textContent=s.length?'Kaydedildi. Misafire '+s.join(' ve ')+' otomatik gönderildi.':'Kaydedildi.'+(j.waText&&!r.email?' Misafirin e-postası yok.':'');
+   if(j.mailError){nm.className='msg bad';nm.textContent+=' Onay e-postası gönderilemedi, e-posta adresini kontrol edin.'}
    if(j.whatsapp===false&&j.waError){nm.className='msg bad';nm.textContent+=' Otomatik WhatsApp gitmedi: '+j.waError}
    const wl=waLink(r.phone);
    if(j.waText&&j.whatsapp!==true&&wl){const a=document.createElement('a');a.className='wanow';a.target='_blank';a.rel='noopener';a.href=wl+(wl.includes('?')?'&':'?')+'text='+encodeURIComponent(j.waText);a.textContent='WhatsApp mesajını gönder';nm.after(a)}}}
