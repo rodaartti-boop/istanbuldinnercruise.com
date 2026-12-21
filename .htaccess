@@ -7,6 +7,17 @@ RewriteRule ^ https://www.istanbuldinnercruise.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [L,R=301]
 # --- SEO sonu ---
+# --- WebP: tarayıcı destekliyorsa aynı adlı .webp dosyası gönderilir (yoksa .jpg/.png) ---
+RewriteCond %{HTTP_ACCEPT} image/webp
+RewriteCond %{REQUEST_FILENAME} ^(.+)\.(jpe?g|png)$
+RewriteCond %1.webp -f
+RewriteRule ^(img/.+)\.(jpe?g|png)$ $1.webp [T=image/webp,E=WEBP:1,L]
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp)$">
+    Header append Vary Accept
+  </FilesMatch>
+</IfModule>
+# --- WebP sonu ---
 # --- Dil sayfaları: /tr /de /ru /es /ar ---
 RewriteCond %{THE_REQUEST} \s/+(tr|de|ru|es|ar)\.html[\s?]
 RewriteRule ^(tr|de|ru|es|ar)\.html$ /$1 [R=301,L]
