@@ -6,10 +6,26 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 .btn.ghost{background:#fff;color:#13233a;border:1px solid #cfd6e0}
 .btn.small{padding:6px 12px;font-size:13px}
 .link{background:none;border:0;color:#c8392b;cursor:pointer;font:inherit;padding:0}
-.login{min-height:100vh;display:grid;place-items:center;padding:20px}
-.card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0/.08);padding:28px;display:grid;gap:14px;width:min(360px,100%);text-align:center;justify-items:center}
-.card h1{margin:0;font-size:22px}
-.card label{display:grid;gap:6px;width:100%;text-align:left;font-weight:600}
+/* sign-in screen: the Bosphorus photo behind a dark navy veil, a light card in front */
+.login{position:relative;min-height:100vh;display:grid;place-items:center;align-content:center;gap:18px;padding:24px;
+  background:linear-gradient(160deg,rgb(9 28 50/.88),rgb(14 42 71/.72) 55%,rgb(120 30 24/.55)),url(../img/hero.jpg) center/cover no-repeat #0e2a47}
+.card{background:rgb(255 255 255/.96);border-radius:22px;box-shadow:0 30px 70px rgb(0 0 0/.35),0 0 0 1px rgb(255 255 255/.4);padding:34px 30px 24px;display:grid;gap:16px;width:min(380px,100%);text-align:center;justify-items:center;backdrop-filter:blur(8px)}
+.card .logo{border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 6px #e8c37a,0 10px 24px rgb(0 0 0/.18);margin-top:-78px;background:#fff}
+.card .lt{display:grid;gap:2px}
+.card h1{margin:0;font-size:23px;letter-spacing:-.01em}
+.card .lt p{margin:0;color:#8a6a2a;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.card label{display:grid;gap:6px;width:100%;text-align:left;font-weight:600;font-size:14px}
+.pwbox{position:relative;display:block}
+.pwbox input{padding:12px 46px 12px 14px;border-radius:12px;font-size:16px;background:#f7f9fc}
+.pwbox input:focus{outline:none;border-color:#c8392b;background:#fff;box-shadow:0 0 0 4px rgb(200 57 43/.12)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:6px;border-radius:8px;cursor:pointer;color:#8a96a8;display:grid}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye:hover,.eye.on{color:#13233a}
+#loginBtn{width:100%;padding:13px;border-radius:12px;font-size:16px;box-shadow:0 8px 18px rgb(200 57 43/.28);transition:transform .1s,box-shadow .15s}
+#loginBtn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 22px rgb(200 57 43/.34)}
+#loginMsg{margin:-4px 0 0;min-height:1em}#loginMsg:not(:empty){color:#b3261e;font-weight:600}
+.card .back{font-size:13px;color:#5c6b80;text-decoration:none}.card .back:hover{color:#c8392b}
+.login-foot{margin:0;color:rgb(255 255 255/.7);font-size:12.5px}
 input,textarea,select{font:inherit;padding:9px 11px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;width:100%;color:inherit}
 textarea{min-height:80px;resize:vertical}
 input[type=checkbox]{width:20px;height:20px;accent-color:#c8392b}

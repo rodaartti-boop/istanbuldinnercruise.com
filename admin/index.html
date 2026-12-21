@@ -6,17 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yönetim Paneli · Istanbul Dinner Cruise</title>
   <link rel="icon" href="../img/favicon-32.png">
-  <link rel="stylesheet" href="admin.css?v=20261221d">
+  <link rel="stylesheet" href="admin.css?v=20261221e">
 </head>
 <body>
   <div id="login" class="login" hidden>
     <form id="loginForm" class="card">
-      <img src="../img/logo-96.png" alt="" width="64" height="64">
-      <h1>Yönetim Paneli</h1>
-      <label>Şifre<input type="password" id="pw" autocomplete="current-password" required></label>
-      <button type="submit" class="btn">Giriş yap</button>
+      <img class="logo" src="../img/logo-192.png" alt="" width="88" height="88">
+      <div class="lt"><h1>Yönetim Paneli</h1><p lang="en">Istanbul Dinner Cruise</p></div>
+      <label class="pwl">Şifre
+        <span class="pwbox"><input type="password" id="pw" autocomplete="current-password" placeholder="Şifrenizi yazın" required>
+          <button type="button" id="pwShow" class="eye" aria-label="Şifreyi göster" title="Şifreyi göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+      </label>
+      <button type="submit" class="btn" id="loginBtn">Giriş yap</button>
       <p class="msg" id="loginMsg" role="alert"></p>
+      <a class="back" href="../">← Siteye dön</a>
     </form>
+    <p class="login-foot">Bu sayfa sadece site yöneticisi içindir.</p>
   </div>
 
   <div id="app" class="app" hidden>
@@ -36,6 +41,6 @@
       <div id="form" class="form"></div>
     </main>
   </div>
-  <script src="admin.js?v=20261221d"></script>
+  <script src="admin.js?v=20261221e"></script>
 </body>
 </html>

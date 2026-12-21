@@ -28,10 +28,13 @@
   function showLogin(text) { $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = text || ""; $("#pw").focus(); }
   $("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
+    const lb = $("#loginBtn"); lb.disabled = true; lb.textContent = "Giriş yapılıyor…"; $("#loginMsg").textContent = "";
     const r = await api("login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
+    lb.disabled = false; lb.textContent = "Giriş yap";
     if (r.ok) { CSRF = r.csrf; $("#pw").value = ""; start(); return; }
     $("#loginMsg").textContent = { wrong: "Şifre yanlış.", wait: "Çok fazla deneme. 15 dakika sonra tekrar deneyin.", setup: "Önce idc-private/config.php dosyasına bir şifre yazın (rehbere bakın)." }[r.error] || "Bir sorun oldu, tekrar deneyin.";
   });
+  $("#pwShow").onclick = () => { const i = $("#pw"), show = i.type === "password"; i.type = show ? "text" : "password"; $("#pwShow").classList.toggle("on", show); $("#pwShow").setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster"); i.focus(); };
   $("#logout").onclick = async () => { if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return; await api("logout", { method: "POST" }); CSRF = ""; dirty = false; showLogin(); };
 
   /* ---------- navigation ---------- */
