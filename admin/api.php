@@ -88,13 +88,27 @@ switch ($act) {
   /* "Sayfalar": blog pages (api/lib/blog.php) */
   case 'blog_list':
     if (!$authed) { json_out(['error' => 'auth'], 401); break; }
-    json_out(['ok' => true, 'posts' => blog_list()]);
+    json_out(['ok' => true, 'posts' => blog_list(), 'pages' => seo_list()]);
     break;
 
   case 'blog_get':
     if (!$authed) { json_out(['error' => 'auth'], 401); break; }
     $p = blog_get((string)($_GET['p'] ?? ''));
     $p ? json_out(['ok' => true, 'post' => $p, 'links' => blog_links_to($p['path'])]) : json_out(['error' => 'notfound'], 404);
+    break;
+
+  case 'seo_get':
+    if (!$authed) { json_out(['error' => 'auth'], 401); break; }
+    $p = seo_get((string)($_GET['f'] ?? ''));
+    $p ? json_out(['ok' => true, 'page' => $p]) : json_out(['error' => 'notfound'], 404);
+    break;
+
+  case 'seo_save':
+    if (!$authed || $method !== 'POST') { json_out(['error' => 'auth'], 401); break; }
+    need_csrf();
+    $b = body(); $r = seo_save((string)($b['file'] ?? ''), $b);
+    $_SESSION['t'] = time();
+    json_out($r, isset($r['error']) ? ($r['error'] === 'write' ? 500 : 400) : 200);
     break;
 
   case 'blog_save': case 'blog_new': case 'blog_delete':

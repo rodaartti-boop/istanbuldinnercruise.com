@@ -335,3 +335,55 @@ function blog_delete(string $path): array {
   blog_sitemap(fn($s) => preg_replace('#\s*<url>\s*<loc>' . preg_quote($url, '#') . '</loc>.*?</url>#s', '', $s, 1));
   return ['ok' => true];
 }
+
+/* Other pages of the site (home pages, landing pages, blog lists): Google title, description and share photo only. */
+const SEO_PAGES = [
+  'index.html' => ['Ana sayfa (English)', 'en'], 'tr.html' => ['Ana sayfa (Türkçe)', 'tr'], 'de.html' => ['Ana sayfa (Deutsch)', 'de'],
+  'ru.html' => ['Ana sayfa (Русский)', 'ru'], 'es.html' => ['Ana sayfa (Español)', 'es'], 'ar.html' => ['Ana sayfa (العربية)', 'ar'],
+  'yemekli-bogaz-turu/index.html' => ['Yemekli Boğaz Turu sayfası', 'tr'],
+  'yilbasi-bogaz-turu/index.html' => ['Yılbaşı Boğaz Turu sayfası', 'tr'],
+  'new-years-eve-bosphorus-cruise/index.html' => ['New Year\'s Eve sayfası', 'en'],
+  'blog/index.html' => ['Blog listesi (English)', 'en'], 'blog/tr/index.html' => ['Blog listesi (Türkçe)', 'tr'],
+  'blog/de/index.html' => ['Blog listesi (Deutsch)', 'de'], 'blog/ru/index.html' => ['Blog listesi (Русский)', 'ru'],
+  'blog/es/index.html' => ['Blog listesi (Español)', 'es'], 'blog/ar/index.html' => ['Blog listesi (العربية)', 'ar'],
+];
+function seo_url(string $f): string {
+  if (preg_match('/^(tr|de|ru|es|ar)\.html$/', $f, $m)) return '/' . $m[1];
+  return '/' . preg_replace('#index\.html$#', '', $f);
+}
+function seo_list(): array {
+  $out = [];
+  foreach (SEO_PAGES as $f => [$label, $lang]) {
+    $file = site_root() . '/' . $f;
+    if (!is_file($file)) continue;
+    preg_match('/<title>(.*?)<\/title>/s', (string)file_get_contents($file), $t);
+    $out[] = ['file' => $f, 'label' => $label, 'lang' => $lang, 'url' => seo_url($f), 'title' => unh(trim($t[1] ?? ''))];
+  }
+  return $out;
+}
+function seo_get(string $f): ?array {
+  if (!isset(SEO_PAGES[$f]) || !is_file(site_root() . '/' . $f)) return null;
+  $s = (string)file_get_contents(site_root() . '/' . $f);
+  preg_match('/<title>(.*?)<\/title>/s', $s, $t);
+  return ['file' => $f, 'label' => SEO_PAGES[$f][0], 'lang' => SEO_PAGES[$f][1], 'url' => seo_url($f), 'title' => unh(trim($t[1] ?? '')),
+    'description' => blog_meta($s, 'name', 'description') ?? '', 'image' => rel_img(blog_meta($s, 'property', 'og:image') ?? '')];
+}
+function seo_save(string $f, array $in): array {
+  if (!isset(SEO_PAGES[$f]) || !is_file(site_root() . '/' . $f)) return ['error' => 'notfound'];
+  $v = [];
+  foreach (['title' => 200, 'description' => 400, 'image' => 300] as $k => $max) {
+    $v[$k] = trim(preg_replace('/\s+/u', ' ', (string)($in[$k] ?? '')));
+    if (strlen($v[$k]) > $max * 4 || ($k !== 'image' && $v[$k] === '')) return ['error' => 'field', 'field' => $k];
+  }
+  if ($v['image'] !== '' && !preg_match('#^(https?://\S+|/?[A-Za-z0-9_./-]+\.(jpe?g|png|webp|gif))$#i', $v['image'])) return ['error' => 'field', 'field' => 'image'];
+  $file = site_root() . '/' . $f; $s = (string)file_get_contents($file);
+  $old = seo_get($f);   // social tags follow only the fields that were changed (some pages have their own wording there)
+  $v2 = ['title' => $v['title'] !== $old['title'], 'description' => $v['description'] !== $old['description']];
+  $s = preg_replace_callback('/<title>.*?<\/title>/s', fn() => '<title>' . h($v['title']) . '</title>', $s, 1);
+  $s = blog_set_meta($s, 'name', 'description', $v['description']);
+  foreach (['og:title' => 'title', 'og:description' => 'description'] as $k => $x) if ($v2[$x]) $s = blog_set_meta($s, 'property', $k, $v[$x]);
+  foreach (['twitter:title' => 'title', 'twitter:description' => 'description'] as $k => $x) if ($v2[$x]) $s = blog_set_meta($s, 'name', $k, $v[$x]);
+  if ($v['image'] !== '') { $s = blog_set_meta($s, 'property', 'og:image', abs_img($v['image'])); $s = blog_set_meta($s, 'name', 'twitter:image', abs_img($v['image'])); }
+  blog_backup($file, 'sayfa-' . $f);
+  return blog_write($file, $s) ? ['ok' => true] : ['error' => 'write'];
+}

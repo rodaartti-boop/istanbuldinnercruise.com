@@ -497,7 +497,7 @@
               },
               {
                 "name": "seo",
-                "label": "Tur sayfası: Google başlığı ve açıklaması",
+                "label": "Google (SEO): başlık ve açıklama",
                 "widget": "object",
                 "collapsed": true,
                 "required": false,
@@ -663,6 +663,102 @@
               }
             ],
             "cards": true
+          },
+          {
+            "name": "listSeo",
+            "label": "Tur listesi sayfası (/tours/, /tr/turlar/ …): Google başlığı ve açıklaması",
+            "widget": "object",
+            "collapsed": true,
+            "required": false,
+            "hint": "Tüm turların listelendiği sayfanın Google başlığı (60 harfe kadar) ve açıklaması (155 harfe kadar). Boşsa hazır metin kullanılır.",
+            "fields": [
+              {
+                "name": "title",
+                "label": "Başlık",
+                "widget": "object",
+                "fields": [
+                  {
+                    "name": "tr",
+                    "label": "Türkçe",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "en",
+                    "label": "English",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "de",
+                    "label": "Deutsch",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "ru",
+                    "label": "Русский",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "es",
+                    "label": "Español",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "name": "ar",
+                    "label": "العربية",
+                    "widget": "string",
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "name": "description",
+                "label": "Açıklama",
+                "widget": "object",
+                "fields": [
+                  {
+                    "name": "tr",
+                    "label": "Türkçe",
+                    "widget": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "en",
+                    "label": "English",
+                    "widget": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "de",
+                    "label": "Deutsch",
+                    "widget": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "ru",
+                    "label": "Русский",
+                    "widget": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "es",
+                    "label": "Español",
+                    "widget": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "ar",
+                    "label": "العربية",
+                    "widget": "text",
+                    "required": false
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

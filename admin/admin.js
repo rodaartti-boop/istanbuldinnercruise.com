@@ -174,7 +174,12 @@
         el("small", { class: "d" }, p.modified ? "Güncelleme: " + p.modified.split("-").reverse().join(".") : ""))));
     };
     q.oninput = draw; ls.onchange = draw;
-    F.append(el("p", { class: "hint" }, `Sitedeki ${r.posts.length} blog yazısı. Düzenlemek istediğinize tıklayın.`),
+    const pages = el("div", { class: "blist" }, (r.pages || []).map(pg => el("button", { type: "button", class: "brow", onclick: () => openSeo(pg.file) },
+      el("span", { class: "lang" }, pg.lang.toUpperCase()), el("span", { class: "t" }, el("b", {}, pg.label), el("small", {}, pg.url + " · " + pg.title)))));
+    F.append(el("details", { class: "obj" }, el("summary", {}, `Site sayfaları: Google başlığı ve açıklaması (${(r.pages || []).length})`),
+        el("small", { class: "hint" }, "Ana sayfalar, yemekli Boğaz turu, yılbaşı ve blog listesi sayfaları. Tur sayfalarının Google bilgileri Ürünler (turlar) bölümünde, her turun içinde ve en altta \"Tur listesi sayfası\" alanında."), pages),
+      el("h3", { class: "sec" }, "Blog yazıları"),
+      el("p", { class: "hint" }, `Sitedeki ${r.posts.length} blog yazısı. Düzenlemek istediğinize tıklayın.`),
       el("div", { class: "row btools" }, q, ls, el("button", { type: "button", class: "btn", onclick: () => newPost() }, "+ Yeni yazı")), list);
     draw();
   }
@@ -259,6 +264,36 @@
       const x = await api("blog_delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: P.path }) }).catch(() => ({}));
       if (x.ok) { dirty = false; await openBlog(); msg("Yazı silindi.", "ok"); }
       else { del.disabled = false; msg(blogErr(x), "err"); }
+    };
+  }
+
+  /* Google title, description and share photo of the site's other pages. */
+  async function openSeo(file) {
+    if (!leave()) return;
+    $("#title").textContent = "Sayfalar"; $("#save").hidden = false; $("#save").disabled = true;
+    location.hash = "seo:" + file;
+    const F = $("#form"); F.innerHTML = "Yükleniyor…";
+    const r = await api("seo_get", {}, "&f=" + encodeURIComponent(file)).catch(() => ({}));
+    if (!r.ok) { F.innerHTML = ""; F.append(el("p", {}, "Sayfa okunamadı."), el("button", { type: "button", class: "link", onclick: openBlog }, "← Tüm sayfalar")); return; }
+    const P = r.page, v = { title: P.title, description: P.description, image: P.image };
+    $("#title").textContent = "Sayfalar · " + P.label;
+    const inp = (k, tag = "input") => { const i = el(tag, tag === "input" ? { type: "text" } : {}); i.value = v[k] || ""; i.oninput = () => { v[k] = i.value; changed(); }; return i; };
+    const lab = (t, i, hint, ...rest) => el("label", { class: "f" }, el("span", { class: "lb" }, t), i, hint ? el("small", { class: "hint" }, hint) : null, ...rest);
+    const iT = inp("title"), iD = inp("description", "textarea");
+    F.innerHTML = "";
+    F.append(el("div", { class: "row ptools" }, el("button", { type: "button", class: "link", onclick: openBlog }, "← Tüm sayfalar"),
+        el("a", { href: ".." + P.url, target: "_blank", rel: "noopener" }, "Sayfayı sitede aç ↗"), el("small", { class: "hint" }, P.url)),
+      el("div", { class: "obj" }, el("div", { class: "lb" }, "Google bilgileri"),
+        lab("Google başlığı (title)", iT, "Google sonuçlarında ve tarayıcı sekmesinde görünen başlık. 60 karakteri geçmemesi iyi olur.", counter(iT, 60)),
+        lab("Google açıklaması (description)", iD, "Google sonuçlarında başlığın altındaki 1-2 cümle.", counter(iD, 155)),
+        image({ name: "image", label: "Paylaşım fotoğrafı" }, v, "Paylaşım fotoğrafı", el("small", { class: "hint" }, "Link WhatsApp, Facebook gibi yerlerde paylaşılınca görünen fotoğraf."))),
+      el("p", { class: "hint" }, "Sayfadaki yazılar Metinler bölümünden değişir; burada sadece Google'da ve paylaşımlarda görünen bilgiler var."));
+    customSave = async () => {
+      if (!v.title.trim() || !v.description.trim()) { msg("Google başlığı ve açıklaması boş olamaz.", "err"); return; }
+      $("#save").disabled = true; msg("Kaydediliyor…", "");
+      const x = await api("seo_save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file, ...v }) }).catch(() => ({}));
+      if (x.ok) { dirty = false; msg("Kaydedildi. Sayfa sitede güncellendi.", "ok"); }
+      else { $("#save").disabled = false; msg(blogErr(x), "err"); }
     };
   }
 
@@ -498,6 +533,7 @@
     if (want === "pay") return openPay();
     if (want === "blog") return openBlog();
     if (want.startsWith("blog:")) return openPost(decodeURIComponent(want.slice(5)));
+    if (want.startsWith("seo:")) return openSeo(decodeURIComponent(want.slice(4)));
     for (const col of SCHEMA) for (const f of col.files) if (f.f === want) return open(f, col);
     open(SCHEMA[0].files[0], SCHEMA[0]);
   }

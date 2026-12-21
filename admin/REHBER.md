@@ -125,3 +125,5 @@ Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfay
 - **Bu yazıyı sil:** sayfa, blog listesindeki kartı, site haritası kaydı ve diğer dillerdeki "Diğer diller" linkleri kaldırılır. Başka yazılarda bu yazıya verilmiş link varsa silmeden önce uyarı çıkar.
 - Her kayıt ve silmede eski dosya `idc-private/yedek/blog/` içinde saklanır. Geri almak için o dosyayı indirip adını `index.html` yapın ve yazının klasörüne yükleyin.
 - Kod: `api/lib/blog.php` (sunucu tarafı), `admin/admin.js` (Sayfalar ekranı).
+- **Site sayfaları (Sayfalar ekranının üstü):** ana sayfalar (6 dil), yemekli Boğaz turu, yılbaşı sayfaları ve blog listeleri için Google başlığı, açıklaması ve paylaşım fotoğrafı. Sosyal medya başlığı/açıklaması sadece değiştirilen alan için güncellenir.
+- **Turlar:** her turun Google bilgisi Ürünler → tur → "Google (SEO)". Tur listesi sayfasınınki (/tours/, /tr/turlar/ …) Ürünler'in en altında "Tur listesi sayfası" (`products.json` → `listSeo`, `tur.php` okur).

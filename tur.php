@@ -57,7 +57,8 @@ function rich(string $t): string {
 
 $root = __DIR__;
 $S = jread("$root/data/settings.json");
-$ALL = array_values(array_filter(jread("$root/data/products.json")['products'] ?? [], fn($p) => is_array($p) && !empty($p['id'])));
+$PDATA = jread("$root/data/products.json");
+$ALL = array_values(array_filter($PDATA['products'] ?? [], fn($p) => is_array($p) && !empty($p['id'])));
 $PRODS = array_values(array_filter($ALL, fn($p) => ($p['active'] ?? true) !== false));
 $MENU = jread("$root/data/menu.json")['items'] ?? null;
 $pay = !empty($S['payment']['enabled']);
@@ -134,8 +135,8 @@ if ($mode === 'tour') {
   $alts = array_combine(LANGS, array_map(fn($x) => purl($p, $x), LANGS));
   $robots = passed($p) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 } elseif ($mode === 'list') {
-  $title = $T['h1'] . ' | Istanbul Dinner Cruise';
-  $desc = $T['lead'];
+  $title = txOnly($PDATA['listSeo']['title'] ?? null, $l) ?: $T['h1'] . ' | Istanbul Dinner Cruise';   // panel: Ürünler → Tur listesi sayfası
+  $desc = txOnly($PDATA['listSeo']['description'] ?? null, $l) ?: $T['lead'];
   $img = 'img/hero.jpg';
   $alts = array_combine(LANGS, array_map('base', LANGS));
   $robots = $PRODS ? 'index, follow, max-image-preview:large' : 'noindex, follow';
