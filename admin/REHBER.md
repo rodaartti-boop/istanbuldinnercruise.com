@@ -134,3 +134,30 @@ Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfay
 - Kod: `api/lib/blog.php` (sunucu tarafı), `admin/admin.js` (Sayfalar ekranı).
 - **Sayfaların Google bilgileri (menüde ayrı bölüm):** ana sayfalar (6 dil), yemekli Boğaz turu, yılbaşı sayfaları ve blog listeleri için Google başlığı, açıklaması ve paylaşım fotoğrafı. Sosyal medya başlığı/açıklaması sadece değiştirilen alan için güncellenir.
 - **Turlar:** her turun Google bilgisi Ürünler → tur → "Google (SEO)". Tur listesi sayfasınınki (/tours/, /tr/turlar/ …) Ürünler'in en altında "Tur listesi sayfası" (`products.json` → `listSeo`, `tur.php` okur).
+
+## Yorumlar (Google ve Tripadvisor)
+
+**Fiyatlar ve ayarlar → Misafir yorumları** kartında:
+
+- **Google ve Tripadvisor puanı:** Google'daki ve Tripadvisor'daki sayfanızda görünen genel puanı (ör. 4.8) ve yorum sayısını yazın. Sitede yorumlar bölümünün üstünde kart olarak görünür; tıklayan misafir o sayfaya gider. Puan değiştikçe buradan güncelleyin.
+- **Yorum sitesi bağlantıları:** Google profil linkiniz ve Tripadvisor sayfanızın linki.
+- **Misafir yorumları:** Sitede görünmesini istediğiniz gerçek yorumları kopyalayıp ekleyin, **Kaynak** olarak Google ya da Tripadvisor seçin.
+
+Not: Google, başka sitelerden alınan puanların "yıldızlı arama sonucu" için kullanılmasına izin vermiyor. Bu yüzden bu puanlar sadece sayfada gösterilir, Google'a yapısal veri olarak bildirilmez. Sitenin SEO ayarları bundan etkilenmez.
+
+## Onay e-postası, QR kodlu e-bilet ve hatırlatma
+
+Misafir siteden rezervasyon talebi gönderirken e-posta adresini yazdıysa:
+
+1. Panelde **Rezervasyonlar** sayfasında rezervasyonun durumunu **Onaylandı** yapıp **Kaydet**'e basın.
+2. Misafire kendi dilinde **onay e-postası** gider: tur, tarih, saat, kişi sayısı, masa, transfer bilgisi, **QR kod** ve **e-bilet** linki. Kartta "onay e-postası gitti" ve **E-bilet** linki görünür.
+3. Turdan **bir gün önce saat 10:00'dan sonra** misafire otomatik **hatırlatma e-postası** gider (cPanel'de her saat çalışan bir zamanlayıcı yapar).
+
+Bilmeniz gerekenler:
+
+- Durumu Google E-Tablo'dan elle değiştirirseniz e-posta gitmez. Onayı paneldeki Rezervasyonlar sayfasından verin.
+- Tarihi panelde değiştirirseniz misafire yeni tarihle tekrar onay e-postası gider. **İptal** yaparsanız hatırlatma gitmez ve e-bilette "iptal edildi" yazar.
+- Otelden alış saatini panelde girerseniz e-bilette ve hatırlatmada görünür.
+- WhatsApp'tan gelen rezervasyonlarda misafirin e-postası olmadığı için e-posta gitmez. Bunlar için Rezervasyonlar kartında **Onay mesajı (WhatsApp)** ve yarınki turlar için **Hatırlatma mesajı (yarın)** linkleri var: tıklayınca mesaj misafirin dilinde hazır açılır, siz gönderirsiniz.
+- E-postalar info@istanbuldinnercruise.com adresinden gider; misafir yanıtlarsa paneldeki e-posta adresinize gelir.
+- QR kod, misafirin e-bilet sayfasını açar. Biniş sırasında okutunca rezervasyonun bilgileri ve "Onaylandı" yazısı görünür.
