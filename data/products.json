@@ -1,197 +1,267 @@
 {
-  "products": [
-    {
-      "id": "night",
-      "active": true,
-      "type": "daily",
-      "date": "",
-      "name": {
-        "tr": "Boğaz'da Yemek ve Gösteri",
-        "en": "Bosphorus Dinner & Show",
-        "de": "Bosporus Dinner & Show",
-        "ru": "Ужин и шоу на Босфоре",
-        "es": "Cena y espectáculo en el Bósforo",
-        "ar": "عشاء وعرض على البوسفور"
-      },
-      "badge": {
-        "tr": "En çok tercih edilen",
-        "en": "Most Booked",
-        "de": "Am häufigsten gebucht",
-        "ru": "Выбирают чаще всего",
-        "es": "El más reservado",
-        "ar": "الأكثر حجزاً"
-      },
-      "when": {
-        "tr": "≈3 saat · her gün 21:00",
-        "en": "≈3 Hours · Daily 21:00",
-        "de": "≈3 Std · täglich 21:00",
-        "ru": "≈3 ч · ежедневно 21:00",
-        "es": "≈3 h · cada día 21:00",
-        "ar": "≈3 ساعات · يومياً 21:00"
-      },
-      "description": {
-        "tr": "Akşam yemeği, canlı gösteri ve sınırsız meşrubat dahil. Alkol ve otel transferi isteğe bağlı ekstradır.",
-        "en": "Dinner, the live show and unlimited soft drinks are included. Alcohol and hotel transfer are optional extras.",
-        "de": "Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.",
-        "ru": "Ужин, живое шоу и безлимитные безалкогольные напитки включены. Алкоголь и трансфер оплачиваются отдельно по желанию.",
-        "es": "La cena, el espectáculo y los refrescos ilimitados están incluidos. El alcohol y el traslado son extras opcionales.",
-        "ar": "العشاء والعرض الحي والمشروبات الغازية بلا حدود مشمولة. الكحول والنقل من الفندق إضافات اختيارية."
-      },
-      "features": [
+    "products": [
         {
-          "text": {
-            "tr": "Akşam yemeği menüsü",
-            "en": "Dinner Menu",
-            "de": "Abendmenü",
-            "ru": "Ужин",
-            "es": "Menú de cena",
-            "ar": "قائمة العشاء"
-          }
+            "id": "night",
+            "active": true,
+            "type": "daily",
+            "date": "",
+            "name": {
+                "tr": "Boğaz'da Yemek ve Gösteri",
+                "en": "Bosphorus Dinner & Show",
+                "de": "Bosporus Dinner & Show",
+                "ru": "Ужин и шоу на Босфоре",
+                "es": "Cena y espectáculo en el Bósforo",
+                "ar": "عشاء وعرض على البوسفور"
+            },
+            "badge": {
+                "tr": "En çok tercih edilen",
+                "en": "Most Booked",
+                "de": "Am häufigsten gebucht",
+                "ru": "Выбирают чаще всего",
+                "es": "El más reservado",
+                "ar": "الأكثر حجزاً"
+            },
+            "when": {
+                "tr": "≈3 saat · her gün 21:00",
+                "en": "≈3 Hours · Daily 21:00",
+                "de": "≈3 Std · täglich 21:00",
+                "ru": "≈3 ч · ежедневно 21:00",
+                "es": "≈3 h · cada día 21:00",
+                "ar": "≈3 ساعات · يومياً 21:00"
+            },
+            "description": {
+                "tr": "Akşam yemeği, canlı gösteri ve sınırsız meşrubat dahil. Alkol ve otel transferi isteğe bağlı ekstradır.",
+                "en": "Dinner, the live show and unlimited soft drinks are included. Alcohol and hotel transfer are optional extras.",
+                "de": "Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.",
+                "ru": "Ужин, живое шоу и безлимитные безалкогольные напитки включены. Алкоголь и трансфер оплачиваются отдельно по желанию.",
+                "es": "La cena, el espectáculo y los refrescos ilimitados están incluidos. El alcohol y el traslado son extras opcionales.",
+                "ar": "العشاء والعرض الحي والمشروبات الغازية بلا حدود مشمولة. الكحول والنقل من الفندق إضافات اختيارية."
+            },
+            "features": [
+                {
+                    "text": {
+                        "tr": "Akşam yemeği menüsü",
+                        "en": "Dinner Menu",
+                        "de": "Abendmenü",
+                        "ru": "Ужин",
+                        "es": "Menú de cena",
+                        "ar": "قائمة العشاء"
+                    }
+                },
+                {
+                    "text": {
+                        "tr": "Canlı gösteri ve DJ",
+                        "en": "Live Show and DJ",
+                        "de": "Live-Show und DJ",
+                        "ru": "Живое шоу и DJ",
+                        "es": "Espectáculo y DJ",
+                        "ar": "عرض حي ودي جي"
+                    }
+                },
+                {
+                    "text": {
+                        "tr": "Sınırsız meşrubat",
+                        "en": "Unlimited Soft Drinks",
+                        "de": "Softdrinks unbegrenzt",
+                        "ru": "Безлимитные напитки",
+                        "es": "Refrescos ilimitados",
+                        "ar": "مشروبات غازية بلا حدود"
+                    }
+                }
+            ],
+            "photos": [
+                {
+                    "image": "img/photos/bosphorus-table.jpg",
+                    "caption": {
+                        "tr": "Boğaz manzaralı akşam yemeği",
+                        "en": "Dinner with a Bosphorus View",
+                        "de": "Abendessen mit Bosporus-Blick",
+                        "ru": "Ужин с видом на Босфор",
+                        "es": "Cena con vistas al Bósforo",
+                        "ar": "عشاء بإطلالة على البوسفور"
+                    }
+                },
+                {
+                    "image": "img/photos/mezze.jpg",
+                    "caption": {
+                        "tr": "Türk meze tabağı",
+                        "en": "Turkish Mezze Plate",
+                        "de": "Türkischer Meze-Teller",
+                        "ru": "Турецкое ассорти мезе",
+                        "es": "Plato de meze turco",
+                        "ar": "طبق مزة تركية"
+                    }
+                },
+                {
+                    "image": "img/photos/main-dishes.jpg",
+                    "caption": {
+                        "tr": "Ana yemekler: tavuk, balık veya köfte",
+                        "en": "Main Dishes: Chicken, Fish or Meatballs",
+                        "de": "Hauptgerichte: Hähnchen, Fisch oder Köfte",
+                        "ru": "Основные блюда: курица, рыба или кёфте",
+                        "es": "Platos principales: pollo, pescado o albóndigas",
+                        "ar": "الأطباق الرئيسية: دجاج أو سمك أو كفتة"
+                    }
+                },
+                {
+                    "image": "img/photos/window-table.jpg",
+                    "caption": {
+                        "tr": "Mum ışığında cam kenarı masa",
+                        "en": "Candlelit Window Table",
+                        "de": "Fenstertisch bei Kerzenlicht",
+                        "ru": "Столик у окна при свечах",
+                        "es": "Mesa junto a la ventana con velas",
+                        "ar": "طاولة بجانب النافذة على ضوء الشموع"
+                    }
+                },
+                {
+                    "image": "img/photos/table-for-two.jpg",
+                    "caption": {
+                        "tr": "İki kişilik masa",
+                        "en": "Table for Two",
+                        "de": "Tisch für zwei",
+                        "ru": "Столик на двоих",
+                        "es": "Mesa para dos",
+                        "ar": "طاولة لشخصين"
+                    }
+                }
+            ],
+            "showMenu": true,
+            "prices": {
+                "adult": 30,
+                "child": 15,
+                "baby": 0
+            },
+            "tables": {
+                "mode": "booking",
+                "win": 10,
+                "vip": 30
+            },
+            "drinks": 15,
+            "transfer": true,
+            "slug": "bosphorus-dinner-and-show",
+            "links": {
+                "tr": "/yemekli-bogaz-turu/",
+                "en": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            },
+            "seo": {
+                "title": {
+                    "en": "Bosphorus Dinner & Show Cruise: Prices, Menu and Timings",
+                    "tr": "Boğaz'da Yemek ve Gösteri Turu: Fiyat, Menü ve Saatler",
+                    "de": "Bosporus Dinner & Show: Preise, Menü und Ablauf",
+                    "ru": "Ужин и шоу на Босфоре: цены, меню и расписание",
+                    "es": "Cena y espectáculo en el Bósforo: precios, menú y horarios",
+                    "ar": "عشاء وعرض على البوسفور: الأسعار والقائمة والمواعيد"
+                },
+                "description": {
+                    "en": "Three hours on the Bosphorus with a Turkish dinner, live folk dance and belly dance show and unlimited soft drinks. Daily 21:00, from €30, pay on board.",
+                    "tr": "Boğaz'da 3 saat: Türk mutfağından akşam yemeği, canlı halk dansları ve oryantal gösterisi, sınırsız meşrubat. Her gün 21:00, kişi başı 30 €.",
+                    "de": "Drei Stunden auf dem Bosporus mit türkischem Abendessen, Live-Show mit Volkstänzen und Bauchtanz und unbegrenzt Softdrinks. Täglich 21:00, ab 30 €.",
+                    "ru": "Три часа на Босфоре: турецкий ужин, живое шоу с народными танцами и танцем живота, безлимитные напитки. Ежедневно в 21:00, от 30 €.",
+                    "es": "Tres horas por el Bósforo con cena turca, espectáculo en vivo de danzas folclóricas y danza del vientre y refrescos ilimitados. Cada día 21:00, desde 30 €.",
+                    "ar": "ثلاث ساعات على البوسفور مع عشاء تركي وعرض حي للرقصات الشعبية والرقص الشرقي ومشروبات غازية بلا حدود. يومياً 21:00، من 30 يورو."
+                }
+            },
+            "content": {
+                "en": "## How the evening goes\nBoarding starts at 20:00 at Kabataş or Eminönü pier. Show your booking confirmation, take your table and the mezze plate is already waiting.\n\nAt 21:00 we sail past Dolmabahçe Palace and up the Bosphorus towards Rumeli Fortress. The main course arrives as the lit Bosphorus Bridge comes into view.\n\n## The live show\nAfter the main course the Turkish night show begins and lasts about an hour and a half:\n- Whirling dervish\n- Anatolian folk dances\n- Belly dance\n- DJ and dance floor until we return\n\n## The dinner menu\n- Turkish mezze plate\n- Hot appetizer of the day\n- Grilled chicken, seasonal fish fillet or grilled meatballs, with vegetables and rice\n- Garden salad and seasonal fruit\n- Unlimited soft drinks\n\nWe are back at the same pier between 23:45 and 00:00. With the hotel transfer we pick you up around 19:15 in the central districts and take you back after the cruise.",
+                "tr": "## Akşam nasıl geçiyor?\nBiniş 20:00'de Kabataş veya Eminönü iskelesinden. Rezervasyon onayınızı gösterip masanıza geçersiniz, meze tabağınız masada hazır olur.\n\n21:00'de Dolmabahçe Sarayı'nın önünden geçerek Rumeli Hisarı'na doğru Boğaz'da ilerleriz. Ana yemek, ışıklı Boğaziçi Köprüsü göründüğünde gelir.\n\n## Canlı gösteri\nAna yemekten sonra yaklaşık bir buçuk saat süren Türk gecesi başlar:\n- Semazen gösterisi\n- Anadolu halk dansları\n- Oryantal dans\n- Dönüşe kadar DJ ve dans pisti\n\n## Menü\n- Türk meze tabağı\n- Günün ara sıcağı\n- Izgara tavuk, mevsim balığı fileto veya ızgara köfte, sebze ve pilav ile\n- Bahçe salatası ve mevsim meyveleri\n- Sınırsız meşrubat\n\n23:45 ile 00:00 arasında aynı iskeleye döneriz. Otel transferi seçerseniz merkezi semtlerden 19:15 civarında alır, turdan sonra otelinize bırakırız.",
+                "de": "## So verläuft der Abend\nEinstieg ab 20:00 Uhr am Anleger Kabataş oder Eminönü. Zeigen Sie Ihre Buchungsbestätigung, nehmen Sie Platz, der Meze-Teller steht schon bereit.\n\nUm 21:00 Uhr fahren wir am Dolmabahçe-Palast vorbei den Bosporus hinauf bis zur Festung Rumeli Hisarı. Das Hauptgericht kommt, wenn die beleuchtete Bosporusbrücke in Sicht kommt.\n\n## Die Live-Show\nNach dem Hauptgang beginnt die türkische Nacht, etwa anderthalb Stunden lang:\n- Tanzender Derwisch\n- Anatolische Volkstänze\n- Bauchtanz\n- DJ und Tanzfläche bis zur Rückkehr\n\n## Das Menü\n- Türkischer Meze-Teller\n- Warme Vorspeise des Tages\n- Hähnchen vom Grill, Fischfilet der Saison oder Köfte, mit Gemüse und Reis\n- Gartensalat und frisches Obst\n- Softdrinks unbegrenzt\n\nZwischen 23:45 und 0:00 Uhr sind wir zurück am selben Anleger. Mit Hoteltransfer holen wir Sie gegen 19:15 Uhr in den zentralen Stadtteilen ab und bringen Sie danach zurück.",
+                "ru": "## Как проходит вечер\nПосадка с 20:00 на причале Кабаташ или Эминёню. Покажите подтверждение брони и займите свой столик, тарелка мезе уже ждёт вас.\n\nВ 21:00 мы проходим мимо дворца Долмабахче и поднимаемся по Босфору к крепости Румелихисар. Основное блюдо подают, когда показывается подсвеченный Босфорский мост.\n\n## Живое шоу\nПосле основного блюда начинается турецкая ночь, около полутора часов:\n- Кружащийся дервиш\n- Анатолийские народные танцы\n- Танец живота\n- DJ и танцпол до возвращения\n\n## Меню\n- Турецкое ассорти мезе\n- Горячая закуска дня\n- Курица на гриле, филе сезонной рыбы или кёфте, с овощами и рисом\n- Салат и сезонные фрукты\n- Безлимитные безалкогольные напитки\n\nМы возвращаемся к тому же причалу между 23:45 и 00:00. С трансфером мы забираем вас около 19:15 из центральных районов и отвозим обратно после круиза.",
+                "es": "## Cómo es la noche\nEl embarque empieza a las 20:00 en el muelle de Kabataş o Eminönü. Muestre su confirmación, ocupe su mesa y el plato de meze ya le espera.\n\nA las 21:00 pasamos frente al Palacio de Dolmabahçe y subimos por el Bósforo hacia la Fortaleza de Rumeli. El plato principal llega cuando aparece el Puente del Bósforo iluminado.\n\n## El espectáculo en vivo\nDespués del plato principal empieza la noche turca, de aproximadamente hora y media:\n- Derviche giróvago\n- Danzas folclóricas de Anatolia\n- Danza del vientre\n- DJ y pista de baile hasta el regreso\n\n## El menú\n- Plato de meze turco\n- Entrante caliente del día\n- Pollo a la parrilla, filete de pescado de temporada o albóndigas, con verduras y arroz\n- Ensalada de la huerta y fruta de temporada\n- Refrescos ilimitados\n\nVolvemos al mismo muelle entre las 23:45 y las 00:00. Con el traslado le recogemos hacia las 19:15 en los barrios céntricos y le llevamos de vuelta al hotel.",
+                "ar": "## كيف تمضي الأمسية\nيبدأ الصعود في الساعة 20:00 من رصيف كاباتاش أو أمينونو. أظهر تأكيد الحجز واجلس إلى طاولتك، وستجد طبق المزة بانتظارك.\n\nفي الساعة 21:00 نبحر أمام قصر دولمه بهجة ونصعد في البوسفور نحو قلعة روملي حصار. يُقدَّم الطبق الرئيسي حين يظهر جسر البوسفور المضاء.\n\n## العرض الحي\nبعد الطبق الرئيسي تبدأ الليلة التركية وتستمر نحو ساعة ونصف:\n- رقصة الدراويش\n- رقصات شعبية من الأناضول\n- رقص شرقي\n- دي جي وحلبة رقص حتى العودة\n\n## قائمة العشاء\n- طبق مزة تركية\n- مقبلات ساخنة من اختيار اليوم\n- دجاج مشوي أو فيليه سمك موسمي أو كفتة مشوية مع الخضار والأرز\n- سلطة وفواكه موسمية\n- مشروبات غازية بلا حدود\n\nنعود إلى الرصيف نفسه بين 23:45 و00:00. مع خدمة النقل نصطحبك نحو الساعة 19:15 من الأحياء المركزية ونعيدك إلى الفندق بعد الرحلة."
+            }
         },
         {
-          "text": {
-            "tr": "Canlı gösteri ve DJ",
-            "en": "Live Show and DJ",
-            "de": "Live-Show und DJ",
-            "ru": "Живое шоу и DJ",
-            "es": "Espectáculo y DJ",
-            "ar": "عرض حي ودي جي"
-          }
-        },
-        {
-          "text": {
-            "tr": "Sınırsız meşrubat",
-            "en": "Unlimited Soft Drinks",
-            "de": "Softdrinks unbegrenzt",
-            "ru": "Безлимитные напитки",
-            "es": "Refrescos ilimitados",
-            "ar": "مشروبات غازية بلا حدود"
-          }
+            "id": "nye",
+            "active": true,
+            "type": "date",
+            "date": "2026-12-31",
+            "name": {
+                "tr": "Yılbaşı galası",
+                "en": "New Year's Eve Gala",
+                "de": "Silvester-Gala",
+                "ru": "Новогодний гала",
+                "es": "Gala de Nochevieja",
+                "ar": "حفل رأس السنة"
+            },
+            "badge": {
+                "tr": "",
+                "en": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            },
+            "when": {
+                "tr": "",
+                "en": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            },
+            "description": {
+                "tr": "Gala yemeği, açık bar, canlı gösteri ve DJ, gece yarısı havai fişekleri denizden.",
+                "en": "Gala dinner, open bar, live show and DJ, and midnight fireworks seen from the water.",
+                "de": "Gala-Dinner, offene Bar, Live-Show und DJ, und das Mitternachtsfeuerwerk vom Wasser aus.",
+                "ru": "Гала-ужин, открытый бар, живое шоу и DJ, а в полночь салют прямо с воды.",
+                "es": "Cena de gala, barra libre, espectáculo y DJ, y los fuegos artificiales de medianoche desde el agua.",
+                "ar": "عشاء احتفالي وبار مفتوح وعرض حي ودي جي، وألعاب نارية عند منتصف الليل من على الماء."
+            },
+            "features": [],
+            "photos": [],
+            "showMenu": false,
+            "prices": {
+                "adult": 165,
+                "child": 80,
+                "baby": 0
+            },
+            "tables": {
+                "mode": "perAdult",
+                "win": 195,
+                "vip": 250
+            },
+            "drinks": null,
+            "transfer": true,
+            "slug": "new-years-eve-gala",
+            "links": {
+                "en": "/new-years-eve-bosphorus-cruise/",
+                "tr": "/yilbasi-bogaz-turu/",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            },
+            "seo": {
+                "title": {
+                    "en": "",
+                    "tr": "",
+                    "de": "Silvester auf dem Bosporus 2026: Gala-Dinner und Feuerwerk",
+                    "ru": "Новый год на Босфоре 2026: гала-ужин и салют",
+                    "es": "Nochevieja en el Bósforo 2026: cena de gala y fuegos artificiales",
+                    "ar": "رأس السنة على البوسفور 2026: عشاء احتفالي وألعاب نارية"
+                },
+                "description": {
+                    "en": "",
+                    "tr": "",
+                    "de": "Silvester-Gala auf dem Bosporus am 31.12.2026: Gala-Dinner, offene Bar, Live-Show und DJ, Mitternachtsfeuerwerk vom Wasser. Ab 165 € pro Person.",
+                    "ru": "Новогодний гала-вечер на Босфоре 31.12.2026: гала-ужин, открытый бар, шоу и DJ, полуночный салют с воды. От 165 € с человека.",
+                    "es": "Gala de Nochevieja en el Bósforo el 31/12/2026: cena de gala, barra libre, espectáculo y DJ, fuegos artificiales desde el agua. Desde 165 €.",
+                    "ar": "حفل رأس السنة على البوسفور في 31/12/2026: عشاء احتفالي وبار مفتوح وعرض حي ودي جي وألعاب نارية من الماء. من 165 يورو للشخص."
+                }
+            },
+            "content": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
         }
-      ],
-      "photos": [
-        {
-          "image": "img/photos/bosphorus-table.jpg",
-          "caption": {
-            "tr": "Boğaz manzaralı akşam yemeği",
-            "en": "Dinner with a Bosphorus View",
-            "de": "Abendessen mit Bosporus-Blick",
-            "ru": "Ужин с видом на Босфор",
-            "es": "Cena con vistas al Bósforo",
-            "ar": "عشاء بإطلالة على البوسفور"
-          }
-        },
-        {
-          "image": "img/photos/mezze.jpg",
-          "caption": {
-            "tr": "Türk meze tabağı",
-            "en": "Turkish Mezze Plate",
-            "de": "Türkischer Meze-Teller",
-            "ru": "Турецкое ассорти мезе",
-            "es": "Plato de meze turco",
-            "ar": "طبق مزة تركية"
-          }
-        },
-        {
-          "image": "img/photos/main-dishes.jpg",
-          "caption": {
-            "tr": "Ana yemekler: tavuk, balık veya köfte",
-            "en": "Main Dishes: Chicken, Fish or Meatballs",
-            "de": "Hauptgerichte: Hähnchen, Fisch oder Köfte",
-            "ru": "Основные блюда: курица, рыба или кёфте",
-            "es": "Platos principales: pollo, pescado o albóndigas",
-            "ar": "الأطباق الرئيسية: دجاج أو سمك أو كفتة"
-          }
-        },
-        {
-          "image": "img/photos/window-table.jpg",
-          "caption": {
-            "tr": "Mum ışığında cam kenarı masa",
-            "en": "Candlelit Window Table",
-            "de": "Fenstertisch bei Kerzenlicht",
-            "ru": "Столик у окна при свечах",
-            "es": "Mesa junto a la ventana con velas",
-            "ar": "طاولة بجانب النافذة على ضوء الشموع"
-          }
-        },
-        {
-          "image": "img/photos/table-for-two.jpg",
-          "caption": {
-            "tr": "İki kişilik masa",
-            "en": "Table for Two",
-            "de": "Tisch für zwei",
-            "ru": "Столик на двоих",
-            "es": "Mesa para dos",
-            "ar": "طاولة لشخصين"
-          }
-        }
-      ],
-      "showMenu": true,
-      "prices": {
-        "adult": 30,
-        "child": 15,
-        "baby": 0
-      },
-      "tables": {
-        "mode": "booking",
-        "win": 10,
-        "vip": 30
-      },
-      "drinks": 15,
-      "transfer": true
-    },
-    {
-      "id": "nye",
-      "active": true,
-      "type": "date",
-      "date": "2026-12-31",
-      "name": {
-        "tr": "Yılbaşı galası",
-        "en": "New Year's Eve Gala",
-        "de": "Silvester-Gala",
-        "ru": "Новогодний гала",
-        "es": "Gala de Nochevieja",
-        "ar": "حفل رأس السنة"
-      },
-      "badge": {
-        "tr": "",
-        "en": "",
-        "de": "",
-        "ru": "",
-        "es": "",
-        "ar": ""
-      },
-      "when": {
-        "tr": "",
-        "en": "",
-        "de": "",
-        "ru": "",
-        "es": "",
-        "ar": ""
-      },
-      "description": {
-        "tr": "Gala yemeği, açık bar, canlı gösteri ve DJ, gece yarısı havai fişekleri denizden.",
-        "en": "Gala dinner, open bar, live show and DJ, and midnight fireworks seen from the water.",
-        "de": "Gala-Dinner, offene Bar, Live-Show und DJ, und das Mitternachtsfeuerwerk vom Wasser aus.",
-        "ru": "Гала-ужин, открытый бар, живое шоу и DJ, а в полночь салют прямо с воды.",
-        "es": "Cena de gala, barra libre, espectáculo y DJ, y los fuegos artificiales de medianoche desde el agua.",
-        "ar": "عشاء احتفالي وبار مفتوح وعرض حي ودي جي، وألعاب نارية عند منتصف الليل من على الماء."
-      },
-      "features": [],
-      "photos": [],
-      "showMenu": false,
-      "prices": {
-        "adult": 165,
-        "child": 80,
-        "baby": 0
-      },
-      "tables": {
-        "mode": "perAdult",
-        "win": 195,
-        "vip": 250
-      },
-      "drinks": null,
-      "transfer": true
-    }
-  ]
+    ]
 }

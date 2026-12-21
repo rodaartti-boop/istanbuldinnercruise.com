@@ -19,6 +19,10 @@ const money = eur => { const c = S.currencies[CUR]; return c.s + Math.round(eur 
 const lt = o => typeof o === "string" ? o : (o && (o[L] || o.en || o.tr)) || "";   // text in the current language
 const PRICE = { adult: MAIN.adult, child: MAIN.child, baby: MAIN.baby, drinks: MAIN.drinks, window: MAIN.win, vip: MAIN.vip, transfer: P.transfer, cake: P.cake, nye: NYE && NYE.adult, nyeChild: NYE && NYE.child };
 const PAY = !!(S.payment && S.payment.enabled);   // online card payment (iyzico, api/odeme-*.php)
+/* Deposit: the card button charges only this share (panel "payment.deposit", %), the rest is paid on board.
+   Same formula as deposit_eur() in api/lib/price.php. Empty, 0 or 100 = full price. */
+const DEP = (d => d >= 1 && d <= 100 ? d : 100)(Math.round(+((S.payment || {}).deposit) || 0));
+const depositEur = tot => DEP >= 100 ? tot : Math.max(1, Math.min(tot, Math.round(tot * DEP / 100)));
 const fill = s => String(s).replace(/\{(\w+)\}/g, (_, k) => PRICE[k] != null ? money(PRICE[k]) : "");
 
 /* ---------- Istanbul time ---------- */
@@ -48,6 +52,7 @@ function renderAll() {
   if (S.guests) tr[1] = sub(t(S.since ? "trustGuests" : "trustGuestsNoYear"), { n: (+String(S.guests).replace(/\D/g, "")).toLocaleString(L === "ar" ? "en" : L), y: S.since });
   list("#trust", tr, (x, i) => `<li>${ico([S.license ? "i-shield" : "i-dish", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
   renderPackages();
+  renderMenu();
   list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
@@ -119,6 +124,22 @@ const pic = (it, sm, eager) => it.image
   ? `<img src="${esc(sm ? small(src(it.image)) : src(it.image))}" alt="${esc(capOf(it.caption))}"${eager ? "" : ' loading="lazy"'} decoding="async">`
   : ART(it.art || "dining", capOf(it.caption));
 
+
+/* ---------- tour pages (tur.php) and the menu from the panel (data/menu.json) ---------- */
+const TOURS_BASE = l => l === "en" ? "/tours/" : l === "tr" ? "/tr/turlar/" : `/${l}/tours/`;
+const tourUrl = p => { const o = (p.links || {})[L]; if (typeof o === "string" && /^\/[^\/\s]/.test(o)) return o; const sl = /^[a-z0-9-]{1,60}$/.test(p.slug || "") ? p.slug : p.id; return TOURS_BASE(L) + sl + "/"; };
+const DETAILS = { en: "Tour details →", tr: "Tur detayları →", de: "Details zur Tour →", ru: "Подробнее о туре →", es: "Detalles del tour →", ar: "تفاصيل الجولة ←" };
+function renderMenu() {
+  const M = window.MENU; if (!Array.isArray(M)) return;
+  const html = M.filter(it => it && it.active !== false).map(it => {
+    const lab = lt(it.label), o = (it.urls || {})[L];
+    let u = (typeof o === "string" && o.trim()) || String(it.url || "").trim();
+    if (!lab || !u) return "";
+    if (!/^(#|\/|https?:\/\/|mailto:|tel:)/.test(u)) return "";
+    return `<a href="${esc(u)}"${it.newTab ? ' target="_blank" rel="noopener"' : ""}>${esc(lab)}</a>`;
+  }).join("");
+  if (html) $("#nav").innerHTML = html;
+}
 /* ---------- package cards: one per product (the New Year's gala "nye" has its own section) ---------- */
 function renderPackages() {
   const cards = PRODS.filter(p => p !== NYE);
@@ -144,7 +165,7 @@ function renderPackages() {
       </div>
       <div class="pkg-card"${n === 0 ? ' id="menu"' : ""}>
         <div class="pk-head">
-          <div><h3>${esc(pName(p))}</h3><p class="pn">${esc(lt(p.description))}</p></div>
+          <div><h3>${esc(pName(p))}</h3><p class="pn">${esc(lt(p.description))}</p>${window.PRODUCT_LIST ? `<a class="pk-more" href="${esc(tourUrl(p))}">${esc(DETAILS[L] || DETAILS.en)}</a>` : ""}</div>
           <p class="price"><b>${money(p.adult)}</b><span>${esc(t("per.person"))}</span></p>
         </div>
         ${feats.length ? `<ul class="feat">${feats.map(x => `<li>${ico("i-check")}${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -195,6 +216,7 @@ function updateTotals() {
   syncCounters();
   $("#q-total").textContent = money(total());
   $("#bkTotal").textContent = money(total());
+  payTexts();
 }
 
 /* ---------- planner ---------- */
@@ -226,9 +248,16 @@ function renderModal() {
   $$(".pane").forEach(p => { p.hidden = +p.dataset.pane !== step; });
   $("#back").style.visibility = step ? "visible" : "hidden";
   $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
-  $("#sendCard").hidden = !PAY; $("#emailBox").hidden = !PAY;
-  $("#payInfo").textContent = t(PAY ? "bk.payinfo2" : "bk.payinfo");
+  $("#sendCard").hidden = !PAY; $("#emailBox").hidden = false; $("#emailBox span").textContent = t("f.email2") || t("f.email");
+  payTexts();
   if (step === 3) renderSummary();
+}
+/* Card button and the line under it: with a deposit they show what is charged now and what is left for the boat. */
+function payTexts() {
+  const dep = PAY && DEP < 100, tot = total(), d = depositEur(tot);
+  const f = k => t(k).replace("{pct}", DEP).replace("{dep}", money(d)).replace("{rest}", money(tot - d));
+  $("#payInfo").textContent = PAY ? f(dep ? "bk.payinfo3" : "bk.payinfo2") : t("bk.payinfo");
+  const sp = $("#sendCard span"); if (sp) sp.textContent = dep ? f("bk.card.dep") : t("bk.card");
 }
 function setProduct(id) {
   const prev = prod(st.product), p = prod(id);
@@ -307,7 +336,9 @@ function rows() {
   return r.filter(Boolean);
 }
 function renderSummary() {
-  $("#sum").innerHTML = rows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `<div class="grand"><dt>${esc(t("msg").total)}</dt><dd>${money(total())}${CUR !== "EUR" ? ` <small>(€${total()})</small>` : ""}</dd></div>`;
+  $("#sum").innerHTML = rows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `<div class="grand"><dt>${esc(t("msg").total)}</dt><dd>${money(total())}${CUR !== "EUR" ? ` <small>(€${total()})</small>` : ""}</dd></div>`
+    + (PAY && DEP < 100 ? [[t("sum.dep").replace("{pct}", DEP), depositEur(total())], [t("sum.rest"), total() - depositEur(total())]]
+      .map(([k, v]) => `<div class="dep"><dt>${esc(k)}</dt><dd>${money(v)}${CUR !== "EUR" ? ` <small>(€${v})</small>` : ""}</dd></div>`).join("") : "");
 }
 function message() {
   const m = t("msg");
@@ -352,6 +383,35 @@ $("#sendCard").onclick = async () => {
     const known = { date: "err.date", past: "err.past", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email.card" };
     showErr(known[d.error] ? t(known[d.error]) : t("pay.down"));
   } catch (e) { showErr(t("pay.down")); }
+  btn.removeAttribute("aria-busy");
+};
+/* ---------- booking request sent from the site (no WhatsApp needed) ----------
+   api/talep.php works out the price again, writes the request to the Google Sheet and returns a request number. */
+$("#sendSite").onclick = async () => {
+  const btn = $("#sendSite");
+  if (btn.getAttribute("aria-busy") === "true") return;
+  const v = id => ($(id) ? $(id).value.trim() : "");
+  showErr("");
+  btn.setAttribute("aria-busy", "true");
+  try {
+    const r = await fetch("api/talep.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table, drinks: st.drinks,
+      transfer: st.transfer, area: st.area, cake: st.cake, name: v("#b-name"), phone: v("#b-phone"), email: v("#b-email"),
+      hotel: v("#b-hotel"), note: v("#b-note"), lang: L, currency: CUR, website: v("#b-website") }) });
+    const d = await r.json().catch(() => ({}));
+    if (d.ok && d.ref) {
+      $("#payResT").textContent = t("req.ok");
+      $("#payResP").textContent = t("req.ok.p").replace("{ref}", d.ref.replace(/-/g, "\u2011"));
+      const dlg = $("#payRes");
+      if (bk.close) bk.close(); else bk.removeAttribute("open");
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      btn.removeAttribute("aria-busy");
+      return;
+    }
+    const known = { date: "err.date", past: "err.past", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email" };
+    if (known[d.error]) { step = ["name", "phone", "email"].includes(d.error) ? 2 : 0; renderModal(); }
+    showErr(known[d.error] ? t(known[d.error]) : t("req.down"));
+  } catch (e) { showErr(t("req.down")); }
   btn.removeAttribute("aria-busy");
 };
 function payResult() {
@@ -461,6 +521,12 @@ const saved = store.get("idc-lang");
 setLang(FIXED || GEO.initial(saved), true);
 if (!FIXED && !saved && !/[?&]lang=/.test(location.search)) GEO.refine(S.geoUrl, L, l => setLang(l, true));
 payResult();
+(() => {   /* tour pages link to /?book=<id>: open the booking window for that tour */
+  const b = new URLSearchParams(location.search).get("book");
+  if (!b) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  if (PRODS.some(p => p.id === b)) openBk(b);
+})();
 onScroll();
 
 /* show slideshow: fades every 5 s while visible, pauses on hover */

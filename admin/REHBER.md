@@ -85,6 +85,7 @@ Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfay
    - **Save Changes**. Bu dosya public_html dışında olduğu için anahtarlar internetten görünmez.
 2. Rezervasyon tablosu kullanıyorsanız Apps Script'e `admin/rezervasyon-apps-script.gs` dosyasının **yeni hâlini** yapıştırın, en üstteki `ODEME_ANAHTARI = ""` tırnaklarına aynı `tablo_anahtari` yazısını yazın, kaydedin. Sonra **Dağıt → Dağıtımları yönet → kalem → Sürüm: Yeni sürüm → Dağıt** (adres değişmez).
 3. Panelde **Fiyatlar ve ayarlar → Online kartla ödeme** bölümünde **"Kartla öde" düğmesini göster**'i açın, para birimini seçin (varsayılan EUR), kaydedin.
+   - **Kapora (%):** Kartla sadece toplamın bu yüzdesi alınır (varsayılan %20, tam euroya yuvarlanır), kalanı teknede ödenir. Rezervasyon penceresi "Şimdi kapora" ve "Teknede ödenecek" tutarlarını misafire gösterir; tabloda "Ödenen tutar" sütununa ör. `13 EUR kapora, kalan €52` yazılır. 0 veya 100 yazarsanız tutarın tamamı kartla alınır.
 
 **Test etmek:** Test anahtarları takılıyken sitede bir rezervasyon yapıp "Şimdi kartla öde"ye basın. iyzico test kartı: `5528 7900 0000 0008`, son kullanma ileri bir tarih (ör. 12/30), CVC `123`. 3D Secure ekranında şifre `283126`. Gerçek para çekilmez.
 
@@ -103,3 +104,13 @@ Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfay
 - Bir kaydı geri almak için: `idc-private/yedek/` içindeki eski dosyayı (ör. `data-products.json.20261212-101500.json`) indirip adını `products.json` yapın ve `public_html/data/` içine yükleyin.
 - Bir alanı tamamen boş bırakırsanız sitede eski (varsayılan) metin görünür.
 - "Kartla ödeme şu an kullanılamıyor" yazıyorsa: `idc-private/config.php` içindeki iyzico anahtarlarını ve paneldeki "Kartla öde" düğmesinin açık olduğunu kontrol edin. Hata ayrıntıları cPanel → **Errors** (veya public_html içindeki `error_log` dosyası) bölümünde görünür.
+
+
+## Tur sayfaları, site menüsü ve ödeme ayarları (20 Aralık 2026)
+- **Ürünler (turlar):** her tur bir kart. Her aktif turun sitede kendi sayfası var: `/tours/ADRES/` (EN), `/tr/turlar/ADRES/`, `/de/tours/ADRES/` ... ADRES = "Sayfa adresi" alanı (boşsa kısa kod). Tur listesi: `/tours/`, `/tr/turlar/` ...
+  Sayfa `tur.php` ile panel verisinden üretilir: başlık, açıklama, canonical, hreflang (6 dil), şema (TouristTrip / tarihli turlarda Event). Google başlığı/açıklaması ve uzun anlatım panelden yazılır.
+  "Başka sayfaya yönlendir" doluysa o dilde kart ve menü o sayfaya gider (ör. yılbaşı: /yilbasi-bogaz-turu/).
+  Gizli turun sayfası 404 verir. Tarihi geçmiş turun sayfası "tarih geçti" der ve Google'a kapatılır (noindex).
+  Site haritası: `/sitemap-tours.xml` (robots.txt'de). Ana `sitemap.xml` ayrı.
+- **Site menüsü:** `data/menu.json`. Ana sayfanın, dil sayfalarının ve tur sayfalarının üst menüsü. Blog yazılarının menüsü sabittir.
+- **Ödeme ayarları:** "Kartla öde" düğmesi, kapora %, para birimi ve iyzico anahtarları. Anahtarlar `idc-private/iyzico.json` dosyasına yazılır (site dışında, 0600), ekrana geri gelmez. Dosya yoksa eski `config.php` anahtarları kullanılır. Anahtar yokken kartla ödeme açılamaz.

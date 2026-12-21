@@ -35,6 +35,7 @@ function odeme_baslat(string $rawBody, ?array $now = null): array {
   $address = $b['hotel'] !== '' ? $b['hotel'] : 'Istanbul';
   $price = iyz_money($am['price']);
   $p = product_of($b['product'], $S);
+  $label = ($am['pct'] < 100 ? 'Deposit ' . $am['pct'] . '% - ' : '') . product_name($p, $b['product']);
   $res = iyz_initialize($k, [
     'locale' => $b['lang'] === 'tr' ? 'tr' : 'en', 'conversationId' => $ref, 'price' => $price, 'paidPrice' => $price,
     'currency' => $am['currency'], 'basketId' => $ref, 'paymentGroup' => 'PRODUCT',
@@ -42,15 +43,22 @@ function odeme_baslat(string $rawBody, ?array $now = null): array {
     'buyer' => ['id' => $ref, 'name' => implode(' ', $parts), 'surname' => $surname, 'email' => $b['email'], 'gsmNumber' => preg_replace('/[^\d+]/', '', $b['phone']),
       'identityNumber' => '11111111111', 'registrationAddress' => $address, 'city' => 'Istanbul', 'country' => 'Turkey', 'ip' => client_ip()],
     'billingAddress' => ['contactName' => $b['name'], 'city' => 'Istanbul', 'country' => 'Turkey', 'address' => $address],
-    'basketItems' => [['id' => $b['product'], 'name' => product_name($p, $b['product']) . ' ' . $b['date'], 'category1' => 'Tour', 'itemType' => 'VIRTUAL', 'price' => $price]],
+    'basketItems' => [['id' => $b['product'], 'name' => mb_substr($label, 0, 90) . ' ' . $b['date'], 'category1' => 'Tour', 'itemType' => 'VIRTUAL', 'price' => $price]],
   ]);
   if (($res['status'] ?? '') !== 'success' || empty($res['paymentPageUrl'])) {
     error_log('iyzico initialize ' . ($res['errorCode'] ?? '') . ' ' . ($res['errorMessage'] ?? ''));
     return [502, ['error' => 'provider']];
   }
   if (!write_json(booking_file($ref), ['ref' => $ref, 'state' => 'bekliyor', 'created' => gmdate('c'), 'booking' => $b, 'totalEur' => $totalEur,
-      'currency' => $am['currency'], 'price' => $am['price'], 'token' => $res['token'] ?? ''])) return [500, ['error' => 'server']];
+      'currency' => $am['currency'], 'price' => $am['price'], 'pct' => $am['pct'], 'depositEur' => $am['depositEur'], 'restEur' => $am['restEur'], 'token' => $res['token'] ?? ''])) return [500, ['error' => 'server']];
   return [200, ['url' => $res['paymentPageUrl'], 'ref' => $ref]];
+}
+
+/* "13 EUR" for a full payment, "13 EUR kapora, kalan €52" for a deposit (sheet column is 30 characters). */
+function paid_text(array $rec): string {
+  $t = rtrim(rtrim(number_format((float)$rec['paidPrice'], 2, '.', ''), '0'), '.') . ' ' . $rec['currency'];
+  $rest = (float)($rec['restEur'] ?? 0);
+  return ($rec['pct'] ?? 100) < 100 && $rest > 0 ? $t . ' kapora, kalan €' . rtrim(rtrim(number_format($rest, 2, '.', ''), '0'), '.') : $t;
 }
 
 /* Returns the address to send the guest back to. */
@@ -88,7 +96,7 @@ function odeme_sonuc(string $ref, string $token): string {
     log_to_sheet($S, ['channel' => 'Kart ödeme', 'product' => $b['product'], 'productName' => $pn, 'date' => $b['date'], 'adults' => $b['adults'], 'kids' => $b['kids'],
       'babies' => $b['babies'], 'table' => $b['table'], 'drinks' => ($p['drinks'] ?? null) ? $b['drinks'] : '', 'transfer' => $b['transfer'] ? $b['area'] : '', 'cake' => $b['cake'],
       'name' => $b['name'], 'phone' => $b['phone'], 'hotel' => $b['hotel'], 'note' => $b['note'], 'totalEur' => $rec['totalEur'], 'currency' => $rec['currency'], 'lang' => $b['lang'],
-      'email' => $b['email'], 'paid' => rtrim(rtrim(number_format($rec['paidPrice'], 2, '.', ''), '0'), '.') . ' ' . $rec['currency'], 'ref' => $ref,
+      'email' => $b['email'], 'paid' => paid_text($rec), 'ref' => $ref,
       'paymentId' => $rec['paymentId'], 'key' => (string)(cfg('tablo_anahtari') ?? '')]);
   } catch (Throwable $e) { error_log('sheet copy ' . $e->getMessage()); }
   return "$o/?odeme=ok&ref=$ref$lang";

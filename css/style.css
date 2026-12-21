@@ -599,3 +599,10 @@ button{font:inherit;color:inherit}
 .foot .brand .logo{width:72px;height:72px}
 .chat-h .logo{width:40px;height:40px;border-radius:50%}
 @media (max-width:600px){.brand .logo{width:40px;height:40px}}
+
+/* card / deposit button on its own row above WhatsApp and Telegram (20261220) */
+.send:has(.card:not([hidden])) .btn.card{flex:1 1 100%}
+.send .btn.site,.send:has(.card:not([hidden])) .btn.site{flex:1 1 100%}
+.btn.site[aria-busy="true"]{opacity:.7;cursor:progress}
+
+.pk-more{display:inline-block;margin-top:8px;font-weight:700;color:var(--tq,#157f86);text-decoration:none}.pk-more:hover{text-decoration:underline}

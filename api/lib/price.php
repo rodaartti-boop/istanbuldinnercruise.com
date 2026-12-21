@@ -64,12 +64,24 @@ function total(array $b, array $S): float {
   return $x;
 }
 
-/* Amount to charge in the panel's currency (EUR by default), 2 decimals. */
+/* Deposit share (percent) charged online: panel "payment.deposit", 1–100. Empty or 0 means the full price. */
+function deposit_pct(array $S): int {
+  $d = (int)round((float)($S['payment']['deposit'] ?? 0));
+  return ($d >= 1 && $d <= 100) ? $d : 100;
+}
+/* Deposit in whole euros (same formula as main.js depositEur), at least 1. */
+function deposit_eur(float $totalEur, array $S): float {
+  $pct = deposit_pct($S);
+  return $pct >= 100 ? $totalEur : max(1.0, min($totalEur, (float)round($totalEur * $pct / 100)));
+}
+
+/* Amount to charge now in the panel's currency (EUR by default), 2 decimals: the deposit, or the full price when no deposit is set. */
 function amount(float $totalEur, array $S): array {
   $cur = in_array($S['payment']['currency'] ?? '', IDC_CURRENCIES, true) ? $S['payment']['currency'] : 'EUR';
   $rate = $cur === 'EUR' ? 1.0 : (float)($S['rates'][$cur] ?? 0);
   if (!($rate > 0)) throw new RuntimeException('rate');
-  return ['currency' => $cur, 'price' => round($totalEur * $rate, 2)];
+  $dep = deposit_eur($totalEur, $S);
+  return ['currency' => $cur, 'price' => round($dep * $rate, 2), 'pct' => deposit_pct($S), 'depositEur' => $dep, 'restEur' => round($totalEur - $dep, 2)];
 }
 
 function ist_now(?int $ts = null): array {

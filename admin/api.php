@@ -4,8 +4,9 @@
    Every save keeps the previous version in ~/idc-private/yedek/. */
 declare(strict_types=1);
 require __DIR__ . '/../api/lib/boot.php';
+require __DIR__ . '/../api/lib/iyzico.php';
 
-const FILES = ['products' => 'data/products.json', 'settings' => 'data/settings.json', 'photos' => 'data/photos.json',
+const FILES = ['products' => 'data/products.json', 'menu' => 'data/menu.json', 'settings' => 'data/settings.json', 'photos' => 'data/photos.json',
   'texts/tr' => 'data/texts/tr.json', 'texts/en' => 'data/texts/en.json', 'texts/de' => 'data/texts/de.json',
   'texts/ru' => 'data/texts/ru.json', 'texts/es' => 'data/texts/es.json', 'texts/ar' => 'data/texts/ar.json'];
 
@@ -42,19 +43,13 @@ function password_ok(string $pw): bool {
 
 switch ($act) {
   case 'me':
-    if (!$authed) {
-      $st = cfg_status();
-      $why = $st === 'ok' ? ((string)(cfg('admin_password') ?? '') === '' ? 'empty' : '') : $st;
-      $out = ['ok' => false, 'setup' => $why !== '', 'why' => $why];
-      if ($why === 'missing') $out['looked'] = array_map(fn($d) => "$d/config.php", private_candidates());
-      json_out($out); break;
-    }
+    if (!$authed) { json_out(['ok' => false, 'setup' => (string)(cfg('admin_password') ?? '') === '']); break; }
     json_out(['ok' => true, 'csrf' => $_SESSION['csrf']]);
     break;
 
   case 'login':
     if ($method !== 'POST') { json_out(['error' => 'method'], 405); break; }
-    if ((string)(cfg('admin_password') ?? '') === '') { json_out(['error' => 'setup', 'why' => cfg_status() === 'ok' ? 'empty' : cfg_status()], 503); break; }
+    if ((string)(cfg('admin_password') ?? '') === '') { json_out(['error' => 'setup'], 503); break; }
     if (too_many()) { json_out(['error' => 'wait'], 429); break; }
     if (!password_ok((string)(body()['password'] ?? ''))) { note_fail(); usleep(400000); json_out(['error' => 'wrong'], 401); break; }
     session_regenerate_id(true);
@@ -119,6 +114,69 @@ switch ($act) {
     }
     if (!$out) { $out = $base . '.' . $types[$info[2]]; if (!move_uploaded_file($u['tmp_name'], "$dir/$out")) { json_out(['error' => 'write'], 500); break; } }
     json_out(['path' => 'img/uploads/' . $out]);
+    break;
+
+  case 'rez':   // bookings panel: forwards to the Google Sheet service with the key kept in idc-private/config.php
+    if (!$authed || $method !== 'POST') { json_out(['ok' => false, 'error' => 'auth'], 401); break; }
+    need_csrf();
+    $b = body();
+    if (!in_array($b['action'] ?? '', ['list', 'update'], true)) { json_out(['ok' => false, 'error' => 'action'], 400); break; }
+    $key = (string)(cfg('rezervasyon_anahtari') ?? '');
+    $S = read_json(site_root() . '/data/settings.json') ?? [];
+    $url = (string)($S['reservationsUrl'] ?? '');
+    if ($key === '' || !preg_match('#^https://script\.google\.com/#', $url)) { json_out(['ok' => false, 'error' => 'setup']); break; }
+    $b['key'] = $key;
+    $r = http_post($url, json_encode($b, JSON_UNESCAPED_UNICODE), ['Content-Type: text/plain;charset=utf-8']);
+    $d = json_decode((string)$r['body'], true);
+    $_SESSION['t'] = time();
+    json_out(is_array($d) ? $d : ['ok' => false, 'error' => 'service']);
+    break;
+
+  /* Payment settings page. The secret key is written to idc-private/iyzico.json and never sent back. */
+  case 'pay_get':
+    if (!$authed) { json_out(['ok' => false, 'error' => 'auth'], 401); break; }
+    $S = read_json(site_root() . '/data/settings.json') ?? []; $P = (array)($S['payment'] ?? []);
+    $k = iyz_keys(); $saved = iyz_saved();
+    json_out(['ok' => true, 'enabled' => !empty($P['enabled']), 'deposit' => (int)($P['deposit'] ?? 20), 'currency' => (string)($P['currency'] ?? 'EUR'),
+      'mode' => $k ? iyz_mode($k) : (string)($saved['mode'] ?? 'test'), 'hasKeys' => (bool)$k, 'apiKeyEnd' => $k ? substr($k['apiKey'], -4) : '', 'secretSet' => $k !== null]);
+    break;
+
+  case 'pay_save':
+    if (!$authed || $method !== 'POST') { json_out(['ok' => false, 'error' => 'auth'], 401); break; }
+    need_csrf();
+    $b = body();
+    $dep = (int)($b['deposit'] ?? 20);
+    if ($dep < 0 || $dep > 100) { json_out(['ok' => false, 'error' => 'deposit'], 400); break; }
+    $cur = in_array($b['currency'] ?? '', ['EUR', 'USD', 'GBP', 'TRY'], true) ? $b['currency'] : 'EUR';
+    $mode = ($b['mode'] ?? '') === 'live' ? 'live' : 'test';
+    $saved = iyz_saved(); $old = iyz_keys();
+    $ak = trim((string)($b['apiKey'] ?? '')); $sk = trim((string)($b['secretKey'] ?? ''));
+    $new = ['apiKey' => $ak !== '' ? $ak : (string)($saved['apiKey'] ?? ($old['apiKey'] ?? '')),
+            'secretKey' => $sk !== '' ? $sk : (string)($saved['secretKey'] ?? ($old['secretKey'] ?? '')), 'mode' => $mode];
+    if (strlen($new['apiKey']) > 200 || strlen($new['secretKey']) > 200 || preg_match('/\s/', $new['apiKey'] . $new['secretKey'])) { json_out(['ok' => false, 'error' => 'keyformat'], 400); break; }
+    $enabled = !empty($b['enabled']);
+    if ($enabled && ($new['apiKey'] === '' || $new['secretKey'] === '')) { json_out(['ok' => false, 'error' => 'keys'], 400); break; }
+    $f = private_dir() . '/iyzico.json';
+    if (!write_json($f, $new)) { json_out(['ok' => false, 'error' => 'write'], 500); break; }
+    @chmod($f, 0600);
+    $path = site_root() . '/data/settings.json';
+    $S = read_json($path) ?? [];
+    $bk = private_dir() . '/yedek/data-settings.json.' . date('Ymd-His') . '.json';
+    if (!is_dir(dirname($bk))) @mkdir(dirname($bk), 0750, true);
+    @copy($path, $bk);
+    $S['payment'] = array_merge((array)($S['payment'] ?? []), ['enabled' => $enabled, 'currency' => $cur, 'deposit' => $dep]);
+    if (!write_json($path, $S)) { json_out(['ok' => false, 'error' => 'write'], 500); break; }
+    $_SESSION['t'] = time();
+    json_out(['ok' => true]);
+    break;
+
+  case 'pay_test':   // signed call to iyzico (installment lookup): proves the keys and the mode are right
+    if (!$authed || $method !== 'POST') { json_out(['ok' => false, 'error' => 'auth'], 401); break; }
+    need_csrf();
+    $k = iyz_keys();
+    if (!$k) { json_out(['ok' => false, 'error' => 'nokeys']); break; }
+    $r = iyz_call($k, '/payment/iyzipos/installment', ['locale' => 'tr', 'conversationId' => 'panel-test', 'binNumber' => '552879', 'price' => '100.0']);
+    json_out(($r['status'] ?? '') === 'success' ? ['ok' => true, 'mode' => iyz_mode($k)] : ['ok' => false, 'message' => preg_match('/^HTTP /', (string)($r['errorMessage'] ?? 'HTTP ')) ? 'iyzico sunucusuna bağlanılamadı' : (string)$r['errorMessage']]);
     break;
 
   default:

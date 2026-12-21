@@ -3,3 +3,4 @@ Disallow: /admin/
 Disallow: /api/
 
 Sitemap: https://www.istanbuldinnercruise.com/sitemap.xml
+Sitemap: https://www.istanbuldinnercruise.com/sitemap-tours.xml

@@ -13,6 +13,23 @@ RewriteRule ^(tr|de|ru|es|ar)\.html$ /$1 [R=301,L]
 RewriteRule ^(tr|de|ru|es|ar)/$ /$1 [R=301,L]
 RewriteRule ^(tr|de|ru|es|ar)$ $1.html [L]
 # --- Dil sayfaları sonu ---
+# --- Tur sayfaları: /tours/<adres>/, /tr/turlar/<adres>/, /de|ru|es|ar/tours/<adres>/ (tur.php, panel "Ürünler") ---
+RewriteCond %{THE_REQUEST} \s/+tur\.php[\s?]
+RewriteRule ^tur\.php$ - [R=404,L]
+RewriteRule ^sitemap-tours\.xml$ tur.php?sitemap=1 [L]
+RewriteRule ^tours$ /tours/ [R=301,L]
+RewriteRule ^tours/$ tur.php?l=en [L]
+RewriteRule ^tours/([a-z0-9-]+)$ /tours/$1/ [R=301,L]
+RewriteRule ^tours/([a-z0-9-]+)/$ tur.php?l=en&p=$1 [L]
+RewriteRule ^tr/turlar$ /tr/turlar/ [R=301,L]
+RewriteRule ^tr/turlar/$ tur.php?l=tr [L]
+RewriteRule ^tr/turlar/([a-z0-9-]+)$ /tr/turlar/$1/ [R=301,L]
+RewriteRule ^tr/turlar/([a-z0-9-]+)/$ tur.php?l=tr&p=$1 [L]
+RewriteRule ^(de|ru|es|ar)/tours$ /$1/tours/ [R=301,L]
+RewriteRule ^(de|ru|es|ar)/tours/$ tur.php?l=$1 [L]
+RewriteRule ^(de|ru|es|ar)/tours/([a-z0-9-]+)$ /$1/tours/$2/ [R=301,L]
+RewriteRule ^(de|ru|es|ar)/tours/([a-z0-9-]+)/$ tur.php?l=$1&p=$2 [L]
+# --- Tur sayfaları sonu ---
 
 # cPanel / Apache / LiteSpeed
 Options -Indexes

@@ -1,49 +1,50 @@
 {
-    "demo": true,
-    "whatsapp": "905414885188",
-    "telegram": "istanbuldinnercruise",
-    "phone": "+90 541 488 51 88",
-    "instagram": "istanbul_dinnercruise",
-    "email": "info@istanbuldinnercruise.com",
-    "address": "Kabataş / Eminönü Pier, Istanbul",
-    "prices": {
-        "transfer": 5,
-        "cake": 20
-    },
-    "rates": {
-        "USD": 1.07,
-        "GBP": 0.84,
-        "TRY": 55
-    },
-    "sameDayCutoff": 19,
-    "transferCutoff": 17,
-    "transferAreas": [
-        "Sultanahmet",
-        "Sirkeci",
-        "Eminönü",
-        "Karaköy",
-        "Beyoğlu / Taksim",
-        "Beşiktaş",
-        "Şişli",
-        "Fatih"
-    ],
-    "maxGuests": 30,
-    "license": "14210",
-    "guests": "18000",
-    "since": "2019",
-    "boat": {
-        "length": "38 m",
-        "capacity": "250",
-        "decks": "2"
-    },
-    "reservationsUrl": "",
-    "payment": {
-        "enabled": false,
-        "currency": "EUR"
-    },
-    "reviews": [],
-    "reviewLinks": {
-        "google": "",
-        "tripadvisor": ""
-    }
+  "demo": true,
+  "whatsapp": "905414885188",
+  "telegram": "istanbuldinnercruise",
+  "phone": "+90 541 488 51 88",
+  "instagram": "istanbul_dinnercruise",
+  "email": "info@istanbuldinnercruise.com",
+  "address": "Kabataş / Eminönü Pier, Istanbul",
+  "prices": {
+    "transfer": 5,
+    "cake": 20
+  },
+  "rates": {
+    "USD": 1.07,
+    "GBP": 0.84,
+    "TRY": 55
+  },
+  "sameDayCutoff": 19,
+  "transferCutoff": 17,
+  "transferAreas": [
+    "Sultanahmet",
+    "Sirkeci",
+    "Eminönü",
+    "Karaköy",
+    "Beyoğlu / Taksim",
+    "Beşiktaş",
+    "Şişli",
+    "Fatih"
+  ],
+  "maxGuests": 30,
+  "license": "14210",
+  "guests": "18000",
+  "since": "2019",
+  "boat": {
+    "length": "38 m",
+    "capacity": "250",
+    "decks": "2"
+  },
+  "reservationsUrl": "https://script.google.com/macros/s/AKfycbzBsendu5BBnNl-dIpS5CaFUVt7u8UMtazx8ZybB0DXk2h5FiW7CrQdzou-n0btZsmm1w/exec",
+  "payment": {
+    "enabled": false,
+    "currency": "EUR",
+    "deposit": 20
+  },
+  "reviews": [],
+  "reviewLinks": {
+    "google": "",
+    "tripadvisor": ""
+  }
 }

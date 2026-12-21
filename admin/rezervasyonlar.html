@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rezervasyon paneli · Istanbul Dinner Cruise</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0d1420);--card:light-dark(#fff,#151f30);--ink:light-dark(#14213a,#e8eef8);--soft:light-dark(#5b6782,#9fb0cc);--line:light-dark(#dde4ef,#2a3850);--night:#0e2a47;--red:light-dark(#c0392b,#f0705f);--teal:light-dark(#11806f,#4fd1bb);--ok:light-dark(#14874b,#5fd08f);--bad:light-dark(#b42318,#f07a6e)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--night);color:#fff;flex-wrap:wrap}
+header b{font-size:17px}header .sp{flex:1}header a{color:#cfe0ff;font-size:13px}
+main{max-width:1200px;margin:auto;padding:20px}
+button,input,select{font:inherit;color:inherit}
+.btn{border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;min-height:40px;padding:0 16px;cursor:pointer}
+.btn.ghost{background:none;color:inherit;border:1px solid var(--line)}
+header .btn.ghost{color:#fff;border-color:#ffffff55}
+.btn:disabled{opacity:.5;cursor:default}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+.login{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
+.login h1{margin:0;font-size:22px}.login p{margin:0;color:var(--soft);font-size:14px}.login label{display:grid;gap:4px;font-size:13px;color:var(--soft);font-weight:600}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar .grow{flex:1 1 220px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--soft)}.stat b{display:block;font-size:20px;color:var(--ink)}
+.list{display:grid;gap:10px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1.4fr 1.2fr 1fr auto;gap:12px;align-items:start}
+.bk h3{margin:0 0 2px;font-size:16px}.bk .m{color:var(--soft);font-size:13px}
+.bk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}.bk dt{color:var(--soft)}.bk dd{margin:0;overflow-wrap:anywhere}
+.bk .act{display:grid;gap:8px;min-width:210px}
+.bk .act label{display:grid;gap:4px;font-size:12px;color:var(--soft);font-weight:600}
+.bk .ed summary{font-size:13px;color:var(--soft);cursor:pointer;font-weight:600}.bk .ed[open]{display:grid;gap:8px}.bk .ed .ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bk .ed input{min-width:0;width:100%}
+.bk .wanow{display:inline-block;margin-top:6px;padding:8px 12px;border-radius:10px;background:#1fa855;color:#fff;font-weight:700;text-decoration:none}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--line)}
+.s-Yeni{background:#fde7c7;color:#7a4a00}.s-Arandı{background:#dbe8ff;color:#1b3f8a}.s-Onaylandı{background:#d6f2e2;color:#0d6136}.s-İptal{background:#fbdcd8;color:#8a1a10}.s-Geldi{background:#e6e0f0;color:#4b3a6b}.s-Ödendi{background:#d6f2e2;color:#0d6136}
+.p-Ödenmedi{background:#fbdcd8;color:#8a1a10}.p-Kapora{background:#fde7c7;color:#7a4a00}.p-Tamamı{background:#d6f2e2;color:#0d6136}.p-İade{background:#e6e0f0;color:#4b3a6b}
+.wa{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}.wa a{font-weight:700;color:var(--teal)}
+.msg{font-size:13px;min-height:1.2em}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.empty{color:var(--soft);text-align:center;padding:40px}
+a{color:var(--red)}
+@media (max-width:900px){.bk{grid-template-columns:1fr}.bk .act{min-width:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>Rezervasyon paneli · Istanbul Dinner Cruise</b><span class="sp"></span><a id="sheet" href="https://docs.google.com/spreadsheets/d/1vMUUgwNvVulfzab4jXBrdwAsVZwNn45oKRoJ4HJvc4E/edit" target="_blank" rel="noopener">Tabloyu aç</a><button class="btn ghost" id="out" hidden>Çıkış</button></header>
+<main>
+<form class="login" id="login">
+ <h1>Giriş</h1>
+ <p>Panel şifresi, rezervasyon betiğinin en üstündeki ADMIN_KEY satırında yazar. Şifre yalnızca bu tarayıcı sekmesinde saklanır.</p>
+ <label>Panel şifresi<input id="key" type="password" required autocomplete="current-password"></label>
+ <details><summary style="font-size:13px;color:var(--soft);cursor:pointer">Servis adresi</summary><label style="margin-top:8px">Apps Script web app adresi<input id="ep" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label></details>
+ <button class="btn" type="submit">Giriş yap</button>
+ <div class="msg" id="lmsg" role="status"></div>
+</form>
+<section id="app" hidden>
+ <div class="stats" id="stats"></div>
+ <div class="bar">
+  <input class="grow" id="q" type="search" placeholder="Ara: isim, telefon, otel, rezervasyon no">
+  <select id="fs"><option value="">Tüm durumlar</option></select>
+  <select id="fp"><option value="">Tüm ödemeler</option></select>
+  <select id="fd"><option value="up">Bugün ve sonrası</option><option value="today">Bugün</option><option value="tomorrow">Yarın</option><option value="all">Tüm tarihler</option></select>
+  <button class="btn ghost" id="rf" type="button">Yenile</button>
+ </div>
+ <div class="list" id="list"></div>
+</section>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const ST=['Yeni','Arandı','Onaylandı','İptal','Geldi'];
+const PAY=['Ödenmedi','Kapora ödendi','Tamamı ödendi','İade edildi'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ST.forEach(s=>$('fs').insertAdjacentHTML('beforeend',`<option>${s}</option>`));PAY.forEach(s=>$('fp').insertAdjacentHTML('beforeend',`<option>${s}</option>`));
+let EP=localStorage.getItem('idc_bk_ep')||'',KEY=sessionStorage.getItem('idc_bk_key')||'',ROWS=[];
+// embedded in the site's admin panel (index.html → Rezervasyonlar): no second password, calls go through api.php with the panel session
+const EMBED=new URLSearchParams(location.search).has('embed');let CSRF='';
+if(EMBED){document.querySelector('header').hidden=true;document.querySelector('main').style.padding='0 4px'}
+const day=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})};
+const fmtD=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'long',year:'numeric'})};
+const dmy=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?s.split('-').reverse().join('.'):s;
+const waLink=p=>{let n=String(p||'').replace(/[^\d+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='90'+n.slice(1);return n.length>=10?'https://wa.me/'+n:''};
+const pk=s=>String(s).split(' ')[0];
+const ppl=r=>[r.adults&&r.adults+' yetişkin',+r.kids?r.kids+' çocuk':'',+r.babies?r.babies+' bebek':''].filter(Boolean).join(', ');
+// ready-made WhatsApp messages in the guest's language
+const CONF={tr:r=>`Merhaba ${r.name}, ${dmy(r.date)} tarihli yemekli Boğaz turu rezervasyonunuz (${r.id}) onaylandı. Biniş saatini ve iskeleyi birazdan paylaşacağız. Ödeme teknede yapılır. Görüşmek üzere!`,
+ en:r=>`Hello ${r.name}, your Bosphorus dinner cruise booking (${r.id}) on ${dmy(r.date)} is confirmed. We will share the boarding time and pier shortly. Payment is on board. See you soon!`,
+ de:r=>`Hallo ${r.name}, Ihre Buchung (${r.id}) für die Bosporus-Dinner-Kreuzfahrt am ${dmy(r.date)} ist bestätigt. Einstiegszeit und Anleger senden wir in Kürze. Zahlung an Bord. Bis bald!`,
+ ru:r=>`Здравствуйте, ${r.name}! Ваша бронь (${r.id}) на ужин-круиз по Босфору ${dmy(r.date)} подтверждена. Время посадки и причал пришлём чуть позже. Оплата на борту. До встречи!`,
+ es:r=>`Hola ${r.name}, tu reserva (${r.id}) para el crucero con cena por el Bósforo del ${dmy(r.date)} está confirmada. Te enviaremos la hora de embarque y el muelle en breve. Pago a bordo. ¡Hasta pronto!`,
+ ar:r=>`مرحبًا ${r.name}، تم تأكيد حجزك (${r.id}) لرحلة العشاء في البوسفور بتاريخ ${dmy(r.date)}. سنرسل لك موعد الصعود والرصيف قريبًا. الدفع على القارب. نراك قريبًا!`};
+const PU={tr:r=>`Merhaba ${r.name}, ${dmy(r.date)} tarihli yemekli Boğaz turu (${r.id}) için otelden alış saatiniz ${r.pickup}. Otel: ${r.hotel||'-'}. Lütfen bu saatte otel girişinde hazır olun.`,
+ en:r=>`Hello ${r.name}, your hotel pick-up time for the Bosphorus dinner cruise (${r.id}) on ${dmy(r.date)} is ${r.pickup}. Hotel: ${r.hotel||'-'}. Please be ready at your hotel entrance at this time.`,
+ de:r=>`Hallo ${r.name}, Ihre Abholzeit am Hotel für die Bosporus-Dinner-Kreuzfahrt (${r.id}) am ${dmy(r.date)} ist ${r.pickup}. Hotel: ${r.hotel||'-'}. Bitte warten Sie um diese Zeit am Hoteleingang.`,
+ ru:r=>`Здравствуйте, ${r.name}! Время трансфера из отеля на ужин-круиз (${r.id}) ${dmy(r.date)}: ${r.pickup}. Отель: ${r.hotel||'-'}. Пожалуйста, ждите у входа в отель.`,
+ es:r=>`Hola ${r.name}, tu hora de recogida en el hotel para el crucero con cena (${r.id}) del ${dmy(r.date)} es a las ${r.pickup}. Hotel: ${r.hotel||'-'}. Espera en la entrada del hotel a esa hora.`,
+ ar:r=>`مرحبًا ${r.name}، موعد استلامك من الفندق لرحلة العشاء (${r.id}) بتاريخ ${dmy(r.date)} هو ${r.pickup}. الفندق: ${r.hotel||'-'}. يرجى الانتظار عند مدخل الفندق.`};
+const waMsg=(r,T)=>{const w=waLink(r.phone);return w?w+'?text='+encodeURIComponent((T[r.lang]||T.en)(r)):''};
+async function call(body){
+ if(EMBED){
+  if(!CSRF){const me=await (await fetch('api.php?a=me',{cache:'no-store'})).json();if(!me.ok)throw new Error('Yönetim paneline yeniden giriş yapın');CSRF=me.csrf}
+  const r=await fetch('api.php?a=rez',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':CSRF},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({ok:false,error:'Servis yanıtı okunamadı'}));if(j.error==='setup')j.error='Rezervasyon şifresi sunucuya girilmemiş';return j}
+ const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:KEY}),redirect:'follow'});
+ const t=await r.text();try{return JSON.parse(t)}catch(_){throw new Error('Servis yanıtı okunamadı')}
+}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),fs=$('fs').value,fp=$('fp').value,fd=$('fd').value,t0=day(0),t1=day(1);
+ const rows=ROWS.filter(r=>(!fs||r.status===fs)&&(!fp||r.payment===fp)&&(fd==='all'||(fd==='up'&&r.date>=t0)||(fd==='today'&&r.date===t0)||(fd==='tomorrow'&&r.date===t1))&&(!q||[r.id,r.name,r.phone,r.email,r.hotel,r.note,r.transfer].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>fd==='all'?String(b.created).localeCompare(String(a.created)):String(a.date).localeCompare(String(b.date))||String(a.created).localeCompare(String(b.created)));
+ const live=r=>r.status!=='İptal',up=r=>r.date>=t0&&live(r),pax=l=>l.reduce((s,r)=>s+(+r.adults||0)+(+r.kids||0)+(+r.babies||0),0);
+ const tod=ROWS.filter(r=>r.date===t0&&live(r)),tom=ROWS.filter(r=>r.date===t1&&live(r));
+ $('stats').innerHTML=`<div class="stat"><b>${tod.length} <small>(${pax(tod)} kişi)</small></b>Bugün</div><div class="stat"><b>${tom.length} <small>(${pax(tom)} kişi)</small></b>Yarın</div><div class="stat"><b>${ROWS.filter(r=>up(r)&&r.status==='Yeni').length}</b>Onay bekleyen</div><div class="stat"><b>${ROWS.filter(r=>up(r)&&r.transfer&&!r.pickup).length}</b>Pick-up saati girilmemiş</div><div class="stat"><b>${ROWS.filter(r=>up(r)&&r.payment==='Kapora ödendi').length}</b>Kaporalı (kalanı teknede)</div>`;
+ $('list').innerHTML=rows.length?rows.map(r=>{const wa=waLink(r.phone),cf=waMsg(r,CONF),pu=r.transfer&&r.pickup?waMsg(r,PU):'';return `<article class="bk" data-id="${esc(r.id)}" data-row="${esc(r.row)}">
+  <div><h3>${esc(r.product||'Yemekli Boğaz turu')}</h3><div class="m"><b>${esc(fmtD(r.date))}</b> · ${esc(ppl(r))} · €${esc(r.total)}</div><div class="m">${esc(r.id)} · ${esc(r.created)} · ${esc(r.channel)} · ${esc(String(r.lang).toUpperCase())}</div>
+   <span class="pill s-${esc(r.status)}">${esc(r.status)}</span> <span class="pill p-${esc(pk(r.payment))}">${esc(r.payment)}</span>${r.confirmedMail?' <span class="m">· onay e-postası gitti</span>':''}${r.paid?`<div class="m">Kartla ödenen: <b>${esc(r.paid)}</b></div>`:''}</div>
+  <dl><dt>İsim</dt><dd>${esc(r.name)||'—'}</dd><dt>Telefon</dt><dd>${r.phone?esc(r.phone)+(wa?` · <a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''):'—'}</dd><dt>E-posta</dt><dd>${r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:'—'}</dd><dt>Masa</dt><dd>${esc(r.table)||'—'}${r.drinks?' · '+esc(r.drinks):''}${r.cake?' · Pasta':''}</dd></dl>
+  <dl><dt>Otel</dt><dd>${esc(r.hotel)||'—'}</dd><dt>Transfer</dt><dd>${esc(r.transfer)||'Yok'}</dd>${r.note?`<dt>Not</dt><dd>${esc(r.note)}</dd>`:''}${r.transfer?`<dt>Pick-up</dt><dd>${r.pickup?'<b>'+esc(r.pickup)+'</b>'+(r.notified?' · misafire bildirildi':''):'—'}</dd>`:''}</dl>
+  <div class="act"><label>Durum<select class="st">${[...new Set([...ST,r.status])].map(k=>`<option${k===r.status?' selected':''}>${esc(k)}</option>`).join('')}</select></label>
+  <label>Ödeme<select class="py">${PAY.map(k=>`<option${k===r.payment?' selected':''}>${k}</option>`).join('')}</select></label>
+  <label>Otelden alış saati (pick-up)<input class="pu" type="time" value="${esc(r.pickup)}"></label>
+  <details class="ed"><summary>Bilgileri düzenle</summary>
+   <label>Tarih<input class="dt" type="date" value="${esc(r.date)}"></label>
+   <div class="ppl"><label>Yetişkin<input class="na" type="number" min="0" max="99" value="${esc(+r.adults||0)}"></label><label>Çocuk<input class="nk" type="number" min="0" max="99" value="${esc(+r.kids||0)}"></label><label>Bebek<input class="nb" type="number" min="0" max="99" value="${esc(+r.babies||0)}"></label></div>
+   <label>Toplam (€)<input class="tt" type="number" min="0" max="100000" value="${esc(+r.total||0)}"></label>
+   <label>Otel<input class="ht" type="text" maxlength="120" value="${esc(r.hotel)}"></label>
+  </details>
+  <button class="btn sv" type="button">Kaydet</button>
+  <div class="wa">${cf?`<a href="${esc(cf)}" target="_blank" rel="noopener">Onay mesajı (WhatsApp)</a>`:''}${pu?` · <a href="${esc(pu)}" target="_blank" rel="noopener">Pick-up mesajı</a>`:''}</div>
+  <div class="msg" role="status"></div></div></article>`}).join(''):'<div class="empty">Bu filtreye uyan rezervasyon yok.</div>';
+}
+async function load(){
+ $('rf').disabled=true;
+ try{const j=await call({action:'list'});if(!j.ok)throw new Error(j.error);ROWS=j.rows;render();return true}
+ catch(e){return e.message||'error'}finally{$('rf').disabled=false}
+}
+async function enter(){
+ if(EMBED){$('login').hidden=true;const r=await load();if(r===true){$('app').hidden=false}else{$('app').hidden=false;$('list').innerHTML='<div class="empty">Rezervasyonlar yüklenemedi: '+esc(r)+'</div>'}return}
+ if(!EP||!KEY){$('login').hidden=false;return}
+ const r=await load();
+ if(r===true){$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;return}
+ $('lmsg').className='msg bad';$('lmsg').textContent=r==='unauthorized'?'Şifre yanlış.':'Servise ulaşılamadı ('+r+').';
+ $('login').hidden=false;$('app').hidden=true;
+}
+$('login').addEventListener('submit',e=>{e.preventDefault();if($('ep').value.trim())EP=$('ep').value.trim();KEY=$('key').value;localStorage.setItem('idc_bk_ep',EP);sessionStorage.setItem('idc_bk_key',KEY);$('lmsg').className='msg';$('lmsg').textContent='Bağlanıyor…';enter()});
+$('out').addEventListener('click',()=>{sessionStorage.removeItem('idc_bk_key');KEY='';location.reload()});
+['q','fs','fp','fd'].forEach(i=>$(i).addEventListener('input',render));
+$('rf').addEventListener('click',load);
+$('list').addEventListener('click',async e=>{
+ const b=e.target.closest('.sv');if(!b)return;
+ const card=b.closest('.bk'),id=card.dataset.id,row=+card.dataset.row,m=card.querySelector('.msg'),r=ROWS.find(x=>x.id===id&&x.row===row);
+ const body={action:'update',id,row,status:card.querySelector('.st').value,payment:card.querySelector('.py').value};
+ const pu=card.querySelector('.pu');if(pu&&pu.value!==String(r.pickup||''))body.pickup=pu.value;
+ const v=c=>card.querySelector(c).value,dt=v('.dt'),ht=v('.ht').trim();
+ if(dt&&dt!==r.date)body.date=dt;if(ht!==String(r.hotel||''))body.hotel=ht;
+ [['adults','.na'],['kids','.nk'],['babies','.nb'],['total','.tt']].forEach(([k,c])=>{const n=parseInt(v(c),10);if(n>=0&&n!==(+r[k]||0))body[k]=n});
+ b.disabled=true;m.className='msg';m.textContent='Kaydediliyor…';
+ try{const j=await call(body);if(!j.ok)throw new Error(j.error==='not found'?'Satır tabloda değişmiş, Yenile\'ye basın.':j.error);
+  Object.assign(r,{status:body.status,payment:body.payment});['date','hotel','adults','kids','babies','total'].forEach(k=>{if(k in body)r[k]=body[k]});
+  if('pickup' in body){r.pickup=body.pickup;if(j.emailed||j.whatsapp)r.notified='now'}if(j.confirmed)r.confirmedMail=true;render();
+  const nc=$('list').querySelector(`[data-id="${CSS.escape(id)}"][data-row="${row}"]`),nm=nc&&nc.querySelector('.msg');
+  if(nm){const s=[j.emailed&&'e-posta',j.whatsapp===true&&'WhatsApp mesajı'].filter(Boolean);nm.className='msg ok';
+   nm.textContent=s.length?'Kaydedildi. Misafire '+s.join(' ve ')+' otomatik gönderildi.':'Kaydedildi.'+(j.waText&&!r.email?' Misafirin e-postası yok.':'');
+   if(j.whatsapp===false&&j.waError){nm.className='msg bad';nm.textContent+=' Otomatik WhatsApp gitmedi: '+j.waError}
+   const wl=waLink(r.phone);
+   if(j.waText&&j.whatsapp!==true&&wl){const a=document.createElement('a');a.className='wanow';a.target='_blank';a.rel='noopener';a.href=wl+(wl.includes('?')?'&':'?')+'text='+encodeURIComponent(j.waText);a.textContent='WhatsApp mesajını gönder';nm.after(a)}}}
+ catch(err){m.className='msg bad';m.textContent='Kaydedilemedi: '+err.message;b.disabled=false}
+});
+(async()=>{
+ try{const s=await (await fetch('../data/settings.json',{cache:'no-cache'})).json();if(/^https:\/\/script\.google\.com\//.test(s.reservationsUrl||''))EP=s.reservationsUrl}catch(_){}   // the site's own address wins, so a new deployment needs no change here
+ $('ep').value=EP;enter();
+})();
+})();
+</script>
+</body>
+</html>

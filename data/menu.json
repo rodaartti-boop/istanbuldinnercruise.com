@@ -1,0 +1,193 @@
+{
+    "items": [
+        {
+            "label": {
+                "en": "The cruise",
+                "tr": "Tur",
+                "de": "Die Fahrt",
+                "ru": "Круиз",
+                "es": "El crucero",
+                "ar": "الرحلة"
+            },
+            "url": "#cruise",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "Tours",
+                "tr": "Turlar",
+                "de": "Touren",
+                "ru": "Туры",
+                "es": "Tours",
+                "ar": "الجولات"
+            },
+            "url": "/tours/",
+            "urls": {
+                "en": "",
+                "tr": "/tr/turlar/",
+                "de": "/de/tours/",
+                "ru": "/ru/tours/",
+                "es": "/es/tours/",
+                "ar": "/ar/tours/"
+            },
+            "active": true,
+            "newTab": false
+        },
+        {
+            "label": {
+                "en": "Menu",
+                "tr": "Menü",
+                "de": "Menü",
+                "ru": "Меню",
+                "es": "Menú",
+                "ar": "القائمة"
+            },
+            "url": "#menu",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "Our boat",
+                "tr": "Teknemiz",
+                "de": "Unser Boot",
+                "ru": "Корабль",
+                "es": "El barco",
+                "ar": "قاربنا"
+            },
+            "url": "#boat",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "The show",
+                "tr": "Gösteri",
+                "de": "Die Show",
+                "ru": "Шоу",
+                "es": "El espectáculo",
+                "ar": "العرض"
+            },
+            "url": "#show",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "Gallery",
+                "tr": "Galeri",
+                "de": "Galerie",
+                "ru": "Галерея",
+                "es": "Galería",
+                "ar": "الصور"
+            },
+            "url": "#gallery",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "Reviews",
+                "tr": "Yorumlar",
+                "de": "Bewertungen",
+                "ru": "Отзывы",
+                "es": "Opiniones",
+                "ar": "التقييمات"
+            },
+            "url": "#reviews",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "FAQ",
+                "tr": "SSS",
+                "de": "FAQ",
+                "ru": "Вопросы",
+                "es": "Preguntas",
+                "ar": "الأسئلة"
+            },
+            "url": "#faq",
+            "active": true,
+            "newTab": false,
+            "urls": {
+                "en": "",
+                "tr": "",
+                "de": "",
+                "ru": "",
+                "es": "",
+                "ar": ""
+            }
+        },
+        {
+            "label": {
+                "en": "Blog",
+                "tr": "Blog",
+                "de": "Blog",
+                "ru": "Блог",
+                "es": "Blog",
+                "ar": "المدونة"
+            },
+            "url": "/blog/",
+            "urls": {
+                "en": "",
+                "tr": "/blog/tr/",
+                "de": "/blog/de/",
+                "ru": "/blog/ru/",
+                "es": "/blog/es/",
+                "ar": "/blog/ar/"
+            },
+            "active": true,
+            "newTab": false
+        }
+    ]
+}
