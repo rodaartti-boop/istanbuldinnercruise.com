@@ -15,6 +15,7 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 .card h1{margin:0;font-size:23px;letter-spacing:-.01em}
 .card .lt p{margin:0;color:#8a6a2a;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .card label{display:grid;gap:6px;width:100%;text-align:left;font-weight:600;font-size:14px}
+#user{padding:12px 14px;border-radius:12px;font-size:16px;background:#f7f9fc}#user:focus{outline:none;border-color:#c8392b;background:#fff;box-shadow:0 0 0 4px rgb(200 57 43/.12)}
 .pwbox{position:relative;display:block}
 .pwbox input{padding:12px 46px 12px 14px;border-radius:12px;font-size:16px;background:#f7f9fc}
 .pwbox input:focus{outline:none;border-color:#c8392b;background:#fff;box-shadow:0 0 0 4px rgb(200 57 43/.12)}
@@ -159,3 +160,14 @@ p.hint{margin:0}
 .list:has(>.srow)>div:last-child:not(.srow){grid-column:1/-1}
 details.obj:not([open]){gap:0}
 .f.chk{flex-wrap:wrap}.f.chk>.hint{flex-basis:100%;padding-left:30px;margin-top:-6px}
+/* users and roles */
+.ulist{display:grid;gap:8px}
+.ulist .item>summary{list-style:none}.ulist .item>summary::-webkit-details-marker{display:none}
+.ulist .sum{display:flex;align-items:baseline;gap:6px}.ulist .sum small{color:#5c6b80}
+.uav{width:32px;height:32px;border-radius:50%;background:#0e2a47;color:#ffd28a;display:grid;place-items:center;font-weight:700;flex:none}
+.role{font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.role.r-yonetici{background:#fbe3df;color:#a3291d}.role.r-editor{background:#e2ecf8;color:#1d4d86}.role.r-rezervasyon{background:#dcf3e3;color:#1d7a3a}
+.you{font-size:12px;color:#5c6b80}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.roles>div{display:grid;gap:6px;justify-items:start;align-content:start}
+.who{padding:10px 6px 0;font-size:12.5px;color:#a9bfd8;border-top:1px solid rgb(255 255 255/.1)}.who:empty{display:none}
+.who+.side-foot{border-top:0}

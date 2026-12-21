@@ -2,7 +2,7 @@
 (() => {
   const $ = s => document.querySelector(s);
   const API = "api.php";
-  let SCHEMA = [], CSRF = "", cur = null, data = null, dirty = false;
+  let SCHEMA = [], CSRF = "", ME = null, PERMS = [], cur = null, data = null, dirty = false;
 
   const api = async (a, opt = {}, q = "") => {
     const r = await fetch(`${API}?a=${a}${q}`, { credentials: "same-origin", ...opt, headers: { ...(opt.headers || {}), ...(CSRF ? { "X-CSRF": CSRF } : {}) } });
@@ -29,9 +29,9 @@
   $("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
     const lb = $("#loginBtn"); lb.disabled = true; lb.textContent = "Giriş yapılıyor…"; $("#loginMsg").textContent = "";
-    const r = await api("login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
+    const r = await api("login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user: $("#user").value.trim(), password: $("#pw").value }) });
     lb.disabled = false; lb.textContent = "Giriş yap";
-    if (r.ok) { CSRF = r.csrf; $("#pw").value = ""; start(); return; }
+    if (r.ok) { CSRF = r.csrf; ME = r.user; PERMS = r.perms || []; $("#pw").value = ""; start(); return; }
     $("#loginMsg").textContent = { wrong: "Şifre yanlış.", wait: "Çok fazla deneme. 15 dakika sonra tekrar deneyin.", setup: "Önce idc-private/config.php dosyasına bir şifre yazın (rehbere bakın)." }[r.error] || "Bir sorun oldu, tekrar deneyin.";
   });
   $("#pwShow").onclick = () => { const i = $("#pw"), show = i.type === "password"; i.type = show ? "text" : "password"; $("#pwShow").classList.toggle("on", show); $("#pwShow").setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster"); i.focus(); };
@@ -49,6 +49,8 @@
     menu: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
     blog: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     seo: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
   };
   const ic = n => { const s = el("span", { class: "ic", "aria-hidden": "true" }); s.innerHTML = `<svg viewBox="0 0 24 24">${ICON[n] || ICON.settings}</svg>`; return s; };
@@ -63,6 +65,8 @@
     menu: "Sitenin en üstündeki menü bağlantıları.",
     blog: "Blog yazılarını düzenleyin, yeni yazı ekleyin veya silin.",
     seo: "Ana sayfalar, yılbaşı ve blog listesi sayfalarının Google başlığı ve açıklaması.",
+    pw: "Panele girerken kullandığınız şifreyi değiştirin.",
+    users: "Panele girebilecek kişileri ekleyin, her birine bir rol verin.",
     settings: "İletişim bilgileri, ekstralar, döviz kurları, rezervasyon kuralları, misafir yorumları."
   };
   /* Menu: grouped by job. Sections in schema.json that are not placed here show up under "Diğer". */
@@ -78,12 +82,12 @@
         texts && { id: "texts", label: texts.label, icon: "texts", sub: texts.files.map(f => ({ id: f.f, label: f.label, go: () => open(f, texts) })) },
         sch("menu", "Site menüsü", "menu")]],
       ["Google ve blog", [{ id: "blog", label: "Blog yazıları", icon: "blog", go: openBlog }, { id: "seo", label: "Sayfaların Google bilgileri", icon: "seo", go: openSeoList }]],
-      ["Ayarlar", [sch("settings", "Fiyatlar ve ayarlar", "settings")]]
+      ["Ayarlar", [sch("settings", "Fiyatlar ve ayarlar", "settings"), { id: "users", label: "Kullanıcılar", icon: "users", go: openUsers }, { id: "pw", label: "Şifremi değiştir", icon: "lock", go: openPw }]]
     ];
     const extra = [];
     SCHEMA.forEach(col => { if (col !== texts) col.files.forEach(f => { if (!placed.has(f.f)) extra.push({ id: f.f, label: col.files.length > 1 ? f.label : col.label, icon: "settings", go: () => open(f, col) }); }); });
     if (extra.length) groups.push(["Diğer", extra]);
-    return groups.map(([h, items]) => [h, items.filter(Boolean)]).filter(([, items]) => items.length);
+    return groups.map(([h, items]) => [h, items.filter(it => it && allowed(it.id))]).filter(([, items]) => items.length);
   }
   const goTo = id => { for (const [, items] of navGroups()) for (const it of items) { if (it.id === id) return (it.go || it.sub[0].go)(); } };
   function buildNav() {
@@ -115,6 +119,112 @@
       F.append(el("h3", { class: "sec" }, h), el("div", { class: "tiles" }, items.map(it =>
         el("button", { type: "button", class: "tile", onclick: it.go || it.sub[0].go }, ic(it.icon), el("b", {}, it.label), el("small", {}, INFO[it.id] || "")))));
     });
+  }
+  /* Roles: what each one may open. The server checks the same rules (api.php, ROLES). */
+  const ROLE_NAMES = { yonetici: "Yönetici", editor: "İçerik editörü", rezervasyon: "Rezervasyon görevlisi" };
+  const ROLE_INFO = {
+    yonetici: "Her şey: ayarlar, ödeme, kullanıcılar dahil.",
+    editor: "Turlar, fotoğraflar, metinler, site menüsü, blog ve Google bilgileri. Ayarlar, ödeme ve kullanıcılar kapalı.",
+    rezervasyon: "Sadece Rezervasyonlar."
+  };
+  const PAGE_PERM = { home: null, pw: null, rez: "rez", pay: "admin", users: "admin", settings: "settings" };   // every other page: "content"
+  const allowed = id => { const p = id in PAGE_PERM ? PAGE_PERM[id] : "content"; return !p || PERMS.includes(p); };
+
+  /* Users and roles (api.php?a=users_*) */
+  async function openUsers() {
+    if (!leave("users")) return;
+    $("#title").textContent = "Kullanıcılar"; $("#save").hidden = true;
+    location.hash = "users";
+    const F = $("#form"); F.innerHTML = "Yükleniyor…";
+    const r = await api("users_list").catch(() => ({}));
+    if (!r.ok) { F.innerHTML = "Kullanıcılar okunamadı, sayfayı yenileyin."; return; }
+    F.innerHTML = "";
+    const E = { username: "Kullanıcı adı 3-30 karakter olmalı: küçük harf, rakam, nokta, tire.", exists: "Bu kullanıcı adı zaten var.", short: "Şifre en az 8 karakter olmalı.", main: "Ana yönetici hesabı buradan değişmez; şifresi \"Şifremi değiştir\" bölümünde.", write: "Kaydedilemedi (sunucu klasör izni).", notfound: "Kullanıcı bulunamadı.", role: "Bu işlem için yetkiniz yok." };
+    const roleSel = v => el("select", {}, Object.entries(ROLE_NAMES).map(([k, n]) => el("option", { value: k, selected: k === v }, n)));
+    const lab = (t, i, hint) => el("label", { class: "f" }, el("span", { class: "lb" }, t), i, hint ? el("small", { class: "hint" }, hint) : null);
+    const post = (a, b) => api(a, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).catch(() => ({}));
+    const say = (out, t, c) => { out.textContent = t; out.className = "msg " + (c || ""); };
+    const list = el("div", { class: "ulist" });
+    r.users.forEach(u => {
+      const row = el("details", { class: "item" });
+      const sumEl = el("summary", {}, el("span", { class: "uav" }, (u.name || u.u).slice(0, 1).toLocaleUpperCase("tr")),
+        el("span", { class: "sum" }, el("b", {}, u.name || u.u), el("small", {}, ` ${u.u}`)),
+        el("em", { class: "role r-" + u.role }, ROLE_NAMES[u.role] || u.role), u.u === r.me ? el("small", { class: "you" }, "siz") : null);
+      row.append(sumEl);
+      if (u.main) {
+        row.append(el("div", { class: "in" }, el("p", { class: "hint wide" }, "Ana yönetici hesabı. Silinemez ve rolü değişmez. Şifresini bu hesapla girip \"Şifremi değiştir\" bölümünden değiştirin.")));
+      } else {
+        const nm = el("input", { type: "text", value: u.name }), rs = roleSel(u.role), pw = el("input", { type: "password", autocomplete: "new-password", placeholder: "Değiştirmek için yazın" });
+        const out = el("p", { class: "msg wide", role: "status" });
+        const sv = el("button", { type: "button", class: "btn small" }, "Kaydet");
+        const del = el("button", { type: "button", class: "btn danger small" }, "Kullanıcıyı sil");
+        sv.onclick = async () => {
+          sv.disabled = true; say(out, "Kaydediliyor…");
+          const x = await post("users_save", { u: u.u, name: nm.value, role: rs.value, password: pw.value });
+          sv.disabled = false;
+          if (x.ok) { pw.value = ""; say(out, "Kaydedildi.", "ok"); u.name = nm.value; u.role = rs.value; sumEl.querySelector("b").textContent = nm.value || u.u; const em = sumEl.querySelector("em"); em.textContent = ROLE_NAMES[rs.value]; em.className = "role r-" + rs.value; }
+          else say(out, E[x.error] || "Kaydedilemedi, tekrar deneyin.", "err");
+        };
+        del.onclick = async () => {
+          if (!confirm(`"${u.name || u.u}" silinsin mi? Bu kişi panele bir daha giremez.`)) return;
+          const x = await post("users_delete", { u: u.u });
+          if (x.ok) { row.remove(); msg("Kullanıcı silindi.", "ok"); } else say(out, E[x.error] || "Silinemedi.", "err");
+        };
+        row.append(el("div", { class: "in" }, lab("Adı", nm), lab("Rol", rs, ROLE_INFO[u.role]), lab("Yeni şifre", pw, "Boş bırakırsanız şifresi değişmez."),
+          el("div", { class: "row wide" }, sv, del), out));
+        rs.onchange = () => { rs.parentNode.querySelector(".hint").textContent = ROLE_INFO[rs.value]; };
+      }
+      list.append(row);
+    });
+    /* new user */
+    const nu = el("input", { type: "text", autocapitalize: "none", spellcheck: "false", placeholder: "ör. ayse" }), nn = el("input", { type: "text", placeholder: "ör. Ayşe Yılmaz" });
+    const nr = roleSel("editor"), np = el("input", { type: "password", autocomplete: "new-password", placeholder: "En az 8 karakter" });
+    const nhint = el("small", { class: "hint" }, ROLE_INFO.editor); nr.onchange = () => { nhint.textContent = ROLE_INFO[nr.value]; };
+    const nout = el("p", { class: "msg", role: "status" }), add = el("button", { type: "button", class: "btn" }, "Kullanıcıyı ekle");
+    add.onclick = async () => {
+      add.disabled = true; say(nout, "Ekleniyor…");
+      const x = await post("users_save", { create: true, u: nu.value.trim().toLowerCase(), name: nn.value, role: nr.value, password: np.value });
+      add.disabled = false;
+      if (x.ok) { await openUsers(); msg(`Kullanıcı eklendi. Giriş bilgilerini kendisine iletin: kullanıcı adı "${nu.value.trim().toLowerCase()}" ve verdiğiniz şifre.`, "ok"); }
+      else say(nout, E[x.error] || "Eklenemedi, tekrar deneyin.", "err");
+    };
+    F.append(
+      el("section", { class: "fsec" }, el("h3", { class: "fsec-h" }, `Panel kullanıcıları (${r.users.length})`),
+        el("p", { class: "hint" }, "Bir kullanıcıya tıklayınca adını, rolünü ve şifresini değiştirebilirsiniz."), list),
+      el("section", { class: "fsec" }, el("h3", { class: "fsec-h" }, "Yeni kullanıcı ekle"),
+        el("div", { class: "fsec-b" }, lab("Kullanıcı adı (girişte yazılır)", nu), lab("Adı soyadı", nn), el("label", { class: "f" }, el("span", { class: "lb" }, "Rol"), nr, nhint), lab("Şifre", np)),
+        el("div", { class: "row" }, add), nout),
+      el("section", { class: "fsec" }, el("h3", { class: "fsec-h" }, "Roller ne yapabilir?"),
+        el("div", { class: "roles" }, Object.entries(ROLE_NAMES).map(([k, n]) => el("div", {}, el("em", { class: "role r-" + k }, n), el("p", { class: "hint" }, ROLE_INFO[k]))))));
+  }
+
+  /* Change your own password (api.php?a=pw_change) */
+  function openPw() {
+    if (!leave("pw")) return;
+    $("#title").textContent = "Panel şifresi"; $("#save").hidden = true;
+    location.hash = "pw";
+    const F = $("#form"); F.innerHTML = "";
+    const pw = (ac, ph) => el("input", { type: "password", autocomplete: ac, placeholder: ph || "" });
+    const cur = pw("current-password"), n1 = pw("new-password", "En az 8 karakter"), n2 = pw("new-password");
+    const out = el("p", { class: "msg", role: "status" });
+    const go = el("button", { type: "button", class: "btn" }, "Şifreyi değiştir");
+    const lab = (t, i) => el("label", { class: "f" }, el("span", { class: "lb" }, t), i);
+    F.append(el("section", { class: "fsec" }, el("h3", { class: "fsec-h" }, "Şifreyi değiştir"),
+      el("p", { class: "hint" }, "Yeni şifre hemen geçerli olur. Bir sonraki girişte yeni şifreyi kullanın. Harf, rakam ve işaret karışık, en az 8 karakterli bir şifre seçin."),
+      el("div", { class: "fsec-b" }, lab("Şu anki şifre", cur), el("span"), lab("Yeni şifre", n1), lab("Yeni şifre (tekrar)", n2)),
+      el("div", { class: "row" }, go), out));
+    const say = (t, c) => { out.textContent = t; out.className = "msg " + (c || ""); };
+    go.onclick = async () => {
+      if (!cur.value) return say("Şu anki şifrenizi yazın.", "err");
+      if (n1.value.length < 8) return say("Yeni şifre en az 8 karakter olmalı.", "err");
+      if (n1.value !== n2.value) return say("Yeni şifreler birbirini tutmuyor.", "err");
+      if (n1.value === cur.value) return say("Yeni şifre eskisiyle aynı.", "err");
+      go.disabled = true; say("Kaydediliyor…");
+      const x = await api("pw_change", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current: cur.value, new: n1.value }) }).catch(() => ({}));
+      go.disabled = false;
+      if (x.ok) { cur.value = n1.value = n2.value = ""; say("Şifre değiştirildi. Bir sonraki girişte yeni şifreyi kullanın.", "ok"); }
+      else say({ wrong: "Şu anki şifre yanlış.", wait: "Çok fazla deneme. 15 dakika sonra tekrar deneyin.", short: "Yeni şifre en az 8 karakter olmalı.", write: "Şifre kaydedilemedi (sunucu klasör izni)." }[x.error] || "Değiştirilemedi, tekrar deneyin.", "err");
+    };
   }
   /* Bookings from the Google Sheet (rezervasyonlar.html in embedded mode, through api.php?a=rez). */
   function openRez() {
@@ -656,10 +766,15 @@
   /* ---------- start ---------- */
   async function start() {
     $("#login").hidden = true; $("#app").hidden = false;
-    if (!SCHEMA.length) { SCHEMA = await (await fetch("schema.json", { cache: "no-cache" })).json(); buildNav(); }
+    if (!SCHEMA.length) SCHEMA = await (await fetch("schema.json", { cache: "no-cache" })).json();
+    buildNav();   // again on every sign-in: the menu depends on the user's role
+    $("#who").textContent = ME ? `${ME.main ? ME.u : ME.name} · ${ROLE_NAMES[ME.role] || ME.role}` : "";
     const want = location.hash.slice(1);
+    if (want && !allowed(want.split(":")[0])) return openHome();
     if (want === "" || want === "home") return openHome();
     if (want === "seo") return openSeoList();
+    if (want === "pw") return openPw();
+    if (want === "users") return openUsers();
     if (want === "rez") return openRez();
     if (want === "pay") return openPay();
     if (want === "blog") return openBlog();
@@ -668,5 +783,5 @@
     for (const col of SCHEMA) for (const f of col.files) if (f.f === want) return open(f, col);
     openHome();
   }
-  api("me").then(r => { if (r.ok) { CSRF = r.csrf; start(); } else showLogin(r.setup ? "Önce idc-private/config.php dosyasına bir şifre yazın (rehbere bakın)." : ""); }).catch(() => showLogin());
+  api("me").then(r => { if (r.ok) { CSRF = r.csrf; ME = r.user; PERMS = r.perms || []; start(); } else showLogin(r.setup ? "Önce idc-private/config.php dosyasına bir şifre yazın (rehbere bakın)." : ""); }).catch(() => showLogin());
 })();

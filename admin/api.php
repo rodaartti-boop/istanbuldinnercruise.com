@@ -35,27 +35,60 @@ function note_fail(): void {
   foreach ($a as $k => $v) { $a[$k] = array_values(array_filter($v, fn($t) => $t > $now - 900)); if (!$a[$k]) unset($a[$k]); }
   $a[$ip][] = $now; write_json(attempts_file(), $a);
 }
-function password_ok(string $pw): bool {
-  $want = (string)(cfg('admin_password') ?? '');
-  if ($want === '' || strlen($pw) < 1) return false;
+/* Accounts. The main account "admin" uses the password in config.php, or the one set from the panel
+   (hashed, idc-private/admin-sifre.json). Other users with a role live in idc-private/admin-kullanicilar.json. */
+const MAIN_USER = 'admin';
+const ROLES = ['yonetici' => ['content', 'rez', 'settings', 'admin'], 'editor' => ['content'], 'rezervasyon' => ['rez']];
+function pw_file(): string { return private_dir() . '/admin-sifre.json'; }
+function users_file(): string { return private_dir() . '/admin-kullanicilar.json'; }
+function admin_password(): string {
+  $h = (string)((read_json(pw_file()) ?? [])['hash'] ?? '');
+  return $h !== '' ? $h : (string)(cfg('admin_password') ?? '');
+}
+function pw_matches(string $pw, string $want): bool {
+  if ($want === '' || $pw === '') return false;
   if (preg_match('/^\$(2y|argon2)/', $want)) return password_verify($pw, $want);
   return hash_equals($want, $pw);
 }
+function users(): array { $u = (read_json(users_file()) ?? [])['users'] ?? []; return is_array($u) ? array_values(array_filter($u, 'is_array')) : []; }
+function save_users(array $u): bool { $ok = write_json(users_file(), ['users' => array_values($u)]); @chmod(users_file(), 0600); return $ok; }
+function find_user(string $name): ?array { foreach (users() as $u) if (($u['u'] ?? '') === $name) return $u; return null; }
+/* The account behind a login name: ['u','name','role','hash'] or null */
+function account(string $name): ?array {
+  $name = strtolower(trim($name));
+  if ($name === '' || $name === MAIN_USER) return ['u' => MAIN_USER, 'name' => 'Yönetici', 'role' => 'yonetici', 'hash' => admin_password(), 'main' => true];
+  $u = find_user($name);
+  return $u && isset(ROLES[$u['role'] ?? '']) ? $u + ['main' => false] : null;
+}
+function password_ok(string $pw, string $user = MAIN_USER): bool { $a = account($user); return $a !== null && pw_matches($pw, (string)($a['hash'] ?? '')); }
+function pub_user(array $u): array { return ['u' => $u['u'], 'name' => (string)($u['name'] ?? $u['u']), 'role' => $u['role'], 'main' => !empty($u['main']), 'created' => (string)($u['created'] ?? '')]; }
+
+/* A session stays valid only while its account exists; the role is read fresh on every call */
+$me = $authed ? account((string)($_SESSION['user'] ?? MAIN_USER)) : null;
+if ($authed && !$me) { $_SESSION = []; $authed = false; }
+$perms = $me ? ROLES[$me['role']] : [];
+$need = ['rez' => 'rez', 'pay_get' => 'admin', 'pay_save' => 'admin', 'pay_test' => 'admin', 'users_list' => 'admin', 'users_save' => 'admin', 'users_delete' => 'admin',
+  'upload' => 'content', 'blog_list' => 'content', 'blog_get' => 'content', 'seo_get' => 'content', 'seo_save' => 'content',
+  'blog_save' => 'content', 'blog_new' => 'content', 'blog_delete' => 'content'][$act] ?? null;
+if ($act === 'load') $need = ((string)($_GET['f'] ?? '')) === 'settings' ? 'settings' : 'content';
+if ($act === 'save') $need = ((string)(body()['f'] ?? '')) === 'settings' ? 'settings' : 'content';
+if ($authed && $need && !in_array($need, $perms, true)) { json_out(['ok' => false, 'error' => 'role'], 403); exit; }
 
 switch ($act) {
   case 'me':
-    if (!$authed) { json_out(['ok' => false, 'setup' => (string)(cfg('admin_password') ?? '') === '']); break; }
-    json_out(['ok' => true, 'csrf' => $_SESSION['csrf']]);
+    if (!$authed) { json_out(['ok' => false, 'setup' => admin_password() === '']); break; }
+    json_out(['ok' => true, 'csrf' => $_SESSION['csrf'], 'user' => pub_user($me), 'perms' => $perms]);
     break;
 
   case 'login':
     if ($method !== 'POST') { json_out(['error' => 'method'], 405); break; }
-    if ((string)(cfg('admin_password') ?? '') === '') { json_out(['error' => 'setup'], 503); break; }
+    if (admin_password() === '') { json_out(['error' => 'setup'], 503); break; }
     if (too_many()) { json_out(['error' => 'wait'], 429); break; }
-    if (!password_ok((string)(body()['password'] ?? ''))) { note_fail(); usleep(400000); json_out(['error' => 'wrong'], 401); break; }
+    $b = body(); $a = account((string)($b['user'] ?? ''));
+    if (!$a || !pw_matches((string)($b['password'] ?? ''), (string)($a['hash'] ?? ''))) { note_fail(); usleep(400000); json_out(['error' => 'wrong'], 401); break; }
     session_regenerate_id(true);
-    $_SESSION = ['ok' => true, 't' => time(), 'csrf' => bin2hex(random_bytes(16))];
-    json_out(['ok' => true, 'csrf' => $_SESSION['csrf']]);
+    $_SESSION = ['ok' => true, 't' => time(), 'user' => $a['u'], 'csrf' => bin2hex(random_bytes(16))];
+    json_out(['ok' => true, 'csrf' => $_SESSION['csrf'], 'user' => pub_user($a), 'perms' => ROLES[$a['role']]]);
     break;
 
   case 'logout':
@@ -67,6 +100,59 @@ switch ($act) {
     $f = FILES[(string)($_GET['f'] ?? '')] ?? null;
     if (!$f) { json_out(['error' => 'file'], 400); break; }
     json_out(['data' => read_json(site_root() . '/' . $f) ?? new stdClass()]);
+    break;
+
+  case 'pw_change':   // every user changes their own password
+    if (!$authed || $method !== 'POST') { json_out(['error' => 'auth'], 401); break; }
+    need_csrf();
+    $b = body(); $new = (string)($b['new'] ?? '');
+    if (too_many()) { json_out(['error' => 'wait'], 429); break; }
+    if (!pw_matches((string)($b['current'] ?? ''), (string)($me['hash'] ?? ''))) { note_fail(); usleep(400000); json_out(['error' => 'wrong'], 403); break; }
+    if (mb_strlen($new) < 8 || mb_strlen($new) > 200) { json_out(['error' => 'short'], 400); break; }
+    $hash = password_hash($new, PASSWORD_DEFAULT);
+    if ($me['main']) { $ok = write_json(pw_file(), ['hash' => $hash, 'changed' => date('c')]); @chmod(pw_file(), 0600); }
+    else { $all = users(); foreach ($all as &$u) if ($u['u'] === $me['u']) $u['hash'] = $hash; unset($u); $ok = save_users($all); }
+    if (!$ok) { json_out(['error' => 'write'], 500); break; }
+    $_SESSION['t'] = time();
+    json_out(['ok' => true]);
+    break;
+
+  case 'users_list':
+    if (!$authed) { json_out(['error' => 'auth'], 401); break; }
+    json_out(['ok' => true, 'me' => $me['u'], 'users' => array_merge([pub_user(account(MAIN_USER))], array_map(fn($u) => pub_user($u), users()))]);
+    break;
+
+  case 'users_save':   // add a user, or change a user's name, role or password
+    if (!$authed || $method !== 'POST') { json_out(['error' => 'auth'], 401); break; }
+    need_csrf();
+    $b = body(); $name = strtolower(trim((string)($b['u'] ?? ''))); $role = (string)($b['role'] ?? ''); $pw = (string)($b['password'] ?? '');
+    $disp = trim(mb_substr(strip_tags((string)($b['name'] ?? '')), 0, 60));
+    if ($name === MAIN_USER) { json_out(['error' => 'main'], 400); break; }
+    if (!preg_match('/^[a-z0-9._-]{3,30}$/', $name)) { json_out(['error' => 'username'], 400); break; }
+    if (!isset(ROLES[$role])) { json_out(['error' => 'role_bad'], 400); break; }
+    $all = users(); $i = null;
+    foreach ($all as $k => $u) if ($u['u'] === $name) $i = $k;
+    if (!empty($b['create']) && $i !== null) { json_out(['error' => 'exists'], 400); break; }
+    if ($i === null && empty($b['create'])) { json_out(['error' => 'notfound'], 404); break; }
+    if (($i === null || $pw !== '') && (mb_strlen($pw) < 8 || mb_strlen($pw) > 200)) { json_out(['error' => 'short'], 400); break; }
+    $rec = $i === null ? ['u' => $name, 'created' => date('c')] : $all[$i];
+    $rec['name'] = $disp !== '' ? $disp : $name; $rec['role'] = $role;
+    if ($pw !== '') $rec['hash'] = password_hash($pw, PASSWORD_DEFAULT);
+    if ($i === null) $all[] = $rec; else $all[$i] = $rec;
+    if (!save_users($all)) { json_out(['error' => 'write'], 500); break; }
+    $_SESSION['t'] = time();
+    json_out(['ok' => true]);
+    break;
+
+  case 'users_delete':
+    if (!$authed || $method !== 'POST') { json_out(['error' => 'auth'], 401); break; }
+    need_csrf();
+    $name = strtolower(trim((string)(body()['u'] ?? '')));
+    if ($name === MAIN_USER || $name === $me['u']) { json_out(['error' => 'main'], 400); break; }
+    $all = users(); $left = array_values(array_filter($all, fn($u) => $u['u'] !== $name));
+    if (count($left) === count($all)) { json_out(['error' => 'notfound'], 404); break; }
+    if (!save_users($left)) { json_out(['error' => 'write'], 500); break; }
+    json_out(['ok' => true]);
     break;
 
   case 'save':

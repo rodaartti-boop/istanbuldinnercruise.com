@@ -161,3 +161,10 @@ Bilmeniz gerekenler:
 - WhatsApp'tan gelen rezervasyonlarda misafirin e-postası olmadığı için e-posta gitmez. Bunlar için Rezervasyonlar kartında **Onay mesajı (WhatsApp)** ve yarınki turlar için **Hatırlatma mesajı (yarın)** linkleri var: tıklayınca mesaj misafirin dilinde hazır açılır, siz gönderirsiniz.
 - E-postalar info@istanbuldinnercruise.com adresinden gider. Misafir yanıtlarsa yanıt, **Fiyatlar ve ayarlar → İletişim bilgileri → E-posta** alanındaki adrese gider. Bu adres için cPanel → **Email Accounts**'ta bir posta kutusu açın ya da o alana okuduğunuz bir adresi (ör. Gmail) yazın.
 - QR kod, misafirin e-bilet sayfasını açar. Biniş sırasında okutunca rezervasyonun bilgileri ve "Onaylandı" yazısı görünür.
+
+## Kullanıcılar, roller ve şifre (21 Aralık 2026)
+- Girişte **kullanıcı adı** sorulur. Ana hesap: `admin` (boş bırakılırsa da ana hesap kabul edilir). Şifresi önce `idc-private/config.php` içindekidir; panelden değiştirilince yenisi şifrelenmiş olarak `idc-private/admin-sifre.json` dosyasına yazılır ve config.php'deki artık geçmez.
+- **Ayarlar → Şifremi değiştir:** her kullanıcı kendi şifresini değiştirir (şu anki şifre + yeni şifre, en az 8 karakter).
+- **Ayarlar → Kullanıcılar** (sadece Yönetici): kullanıcı ekle, adını/rolünü/şifresini değiştir, sil. Kullanıcılar `idc-private/admin-kullanicilar.json` dosyasında (şifreler şifrelenmiş).
+- Roller: **Yönetici** her şey; **İçerik editörü** turlar, fotoğraflar, metinler, site menüsü, blog ve Google bilgileri; **Rezervasyon görevlisi** sadece Rezervasyonlar. Kısıtlar sunucuda da uygulanır (`admin/api.php`, `ROLES`). Silinen veya rolü değişen kullanıcının açık oturumu bir sonraki tıklamada buna göre davranır.
+- Şifre unutulursa: cPanel → File Manager → `idc-private/admin-sifre.json` dosyasını silin; ana hesap yine config.php'deki şifreyle girer.
