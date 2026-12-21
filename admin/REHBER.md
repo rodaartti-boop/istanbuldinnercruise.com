@@ -159,5 +159,5 @@ Bilmeniz gerekenler:
 - Tarihi panelde değiştirirseniz misafire yeni tarihle tekrar onay e-postası gider. **İptal** yaparsanız hatırlatma gitmez ve e-bilette "iptal edildi" yazar.
 - Otelden alış saatini panelde girerseniz e-bilette ve hatırlatmada görünür.
 - WhatsApp'tan gelen rezervasyonlarda misafirin e-postası olmadığı için e-posta gitmez. Bunlar için Rezervasyonlar kartında **Onay mesajı (WhatsApp)** ve yarınki turlar için **Hatırlatma mesajı (yarın)** linkleri var: tıklayınca mesaj misafirin dilinde hazır açılır, siz gönderirsiniz.
-- E-postalar info@istanbuldinnercruise.com adresinden gider; misafir yanıtlarsa paneldeki e-posta adresinize gelir.
+- E-postalar info@istanbuldinnercruise.com adresinden gider. Misafir yanıtlarsa yanıt, **Fiyatlar ve ayarlar → İletişim bilgileri → E-posta** alanındaki adrese gider. Bu adres için cPanel → **Email Accounts**'ta bir posta kutusu açın ya da o alana okuduğunuz bir adresi (ör. Gmail) yazın.
 - QR kod, misafirin e-bilet sayfasını açar. Biniş sırasında okutunca rezervasyonun bilgileri ve "Onaylandı" yazısı görünür.
