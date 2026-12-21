@@ -606,3 +606,22 @@ button{font:inherit;color:inherit}
 .btn.site[aria-busy="true"]{opacity:.7;cursor:progress}
 
 .pk-more{display:inline-block;margin-top:8px;font-weight:700;color:var(--tq,#157f86);text-decoration:none}.pk-more:hover{text-decoration:underline}
+
+/* review platforms: Google / Tripadvisor score cards */
+.rv-plats{flex-wrap:wrap;gap:14px}
+.rv-plat{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;row-gap:2px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;color:inherit;text-decoration:none;min-width:220px}
+a.rv-plat:hover{border-color:var(--gold)}
+.rv-plat .rv-src{grid-column:1/-1;font-size:13px}
+#reviews .rv-plat b{font-size:40px;line-height:1}
+.rv-plat small{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.stars.part{position:relative;display:inline-flex}
+.stars.part .off,.stars.part .on{display:flex;gap:2px;white-space:nowrap}
+.stars.part .on{position:absolute;inset-inline-start:0;top:0;overflow:hidden;color:var(--gold)}
+.rv-stats .stars.part svg{width:20px;height:20px}
+.rv-src{font-weight:600;letter-spacing:.02em;color:var(--mute);margin-inline-start:8px;font-size:12px;align-self:center}
+.rv-plat .rv-src{margin:0}
+.rv-src.rv-google{color:#4285f4}
+.rv-src.rv-tripadvisor{color:#00a680}
+.rv-links{margin-top:18px}
+.rv-stats .stars.part .off{color:#d5dae3}
+.rv-stats .rv-src{display:block}

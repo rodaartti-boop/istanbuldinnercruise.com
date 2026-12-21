@@ -94,7 +94,7 @@ I18N.en = {
   "gal.soon": "Photo coming soon",
   "rv.eyebrow": "Reviews", "rv.title": "What our guests say",
   "rv.empty": "We are collecting our first reviews. Read them, or leave yours, on:",
-  "rv.google": "Google reviews", "rv.trip": "Tripadvisor",
+  "rv.count": "{n} reviews", "rv.google": "Google reviews", "rv.trip": "Tripadvisor",
   "why.eyebrow": "Why book with us", "why.title": "Looked after before, during and after",
   why: [
     { h: "Before", items: ["Answers in minutes on WhatsApp", "No prepayment, nothing to lose", "Hotel pick-up arranged for you"] },
@@ -239,7 +239,7 @@ I18N.tr = {
   "gal.soon": "Fotoğraf yakında",
   "rv.eyebrow": "Yorumlar", "rv.title": "Misafirlerimiz ne diyor",
   "rv.empty": "İlk yorumlarımızı topluyoruz. Okumak ya da yorum bırakmak için:",
-  "rv.google": "Google yorumları", "rv.trip": "Tripadvisor",
+  "rv.count": "{n} yorum", "rv.google": "Google yorumları", "rv.trip": "Tripadvisor",
   "why.eyebrow": "Neden biz", "why.title": "Öncesinde, sırasında ve sonrasında yanınızdayız",
   why: [
     { h: "Öncesi", items: ["WhatsApp'ta dakikalar içinde yanıt", "Ön ödeme yok, kaybınız yok", "Otel transferi bizden"] },

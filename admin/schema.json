@@ -1093,7 +1093,7 @@
           {
             "name": "reviews",
             "label": "Misafir yorumları",
-            "hint": "Sadece gerçek misafirlerin gerçek yorumlarını ekleyin. Boşsa yorum siteleri bağlantıları gösterilir.",
+            "hint": "Sadece gerçek misafirlerin gerçek yorumlarını ekleyin (ör. Google veya Tripadvisor'daki yorumunuzdan kopyalayın, kaynağını seçin). Boşsa yorum siteleri bağlantıları gösterilir.",
             "widget": "list",
             "required": false,
             "collapsed": true,
@@ -1129,6 +1129,27 @@
                 "name": "text",
                 "label": "Yorum",
                 "widget": "text"
+              },
+              {
+                "name": "source",
+                "label": "Kaynak",
+                "widget": "select",
+                "required": false,
+                "default": "",
+                "options": [
+                  {
+                    "label": "Belirtme",
+                    "value": ""
+                  },
+                  {
+                    "label": "Google",
+                    "value": "google"
+                  },
+                  {
+                    "label": "Tripadvisor",
+                    "value": "tripadvisor"
+                  }
+                ]
               }
             ]
           },
@@ -1149,6 +1170,63 @@
                 "label": "Tripadvisor linki",
                 "widget": "string",
                 "required": false
+              }
+            ]
+          },
+          {
+            "name": "reviewScores",
+            "label": "Google ve Tripadvisor puanı",
+            "widget": "object",
+            "collapsed": true,
+            "hint": "Google ve Tripadvisor sayfanızda görünen genel puanı ve yorum sayısını buraya yazın. Sitede yorumlar bölümünün üstünde, tıklayınca o sayfaya giden kart olarak görünür. Boş bırakırsanız gösterilmez. Puan değişince buradan güncelleyin.",
+            "fields": [
+              {
+                "name": "google",
+                "label": "Google",
+                "widget": "object",
+                "fields": [
+                  {
+                    "name": "rating",
+                    "label": "Puan (ör. 4.8)",
+                    "widget": "number",
+                    "value_type": "float",
+                    "min": 1,
+                    "max": 5,
+                    "required": false
+                  },
+                  {
+                    "name": "count",
+                    "label": "Yorum sayısı",
+                    "widget": "number",
+                    "value_type": "int",
+                    "min": 0,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "name": "tripadvisor",
+                "label": "Tripadvisor",
+                "widget": "object",
+                "fields": [
+                  {
+                    "name": "rating",
+                    "label": "Puan (ör. 4.8)",
+                    "widget": "number",
+                    "value_type": "float",
+                    "min": 1,
+                    "max": 5,
+                    "required": false
+                  },
+                  {
+                    "name": "count",
+                    "label": "Yorum sayısı",
+                    "widget": "number",
+                    "value_type": "int",
+                    "min": 0,
+                    "required": false
+                  }
+                ]
               }
             ]
           },

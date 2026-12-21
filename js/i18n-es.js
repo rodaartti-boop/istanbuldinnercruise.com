@@ -39,7 +39,7 @@ I18N.es = {
   "gal.eyebrow": "Galería", "gal.title": "Un vistazo a la noche",
   gallery: ["El barco en el muelle", "Comedor", "Mesa junto a la ventana", "Meze", "Plato principal", "Postre y té", "Derviche", "Danza folclórica", "Danza del vientre", "El puente de noche", "Torre de la Doncella", "Cubierta superior"],
   "gal.soon": "Foto próximamente",
-  "rv.eyebrow": "Opiniones", "rv.title": "Lo que dicen nuestros invitados", "rv.empty": "Estamos reuniendo nuestras primeras opiniones. Léelas o deja la tuya en:", "rv.google": "Opiniones de Google", "rv.trip": "Tripadvisor",
+  "rv.eyebrow": "Opiniones", "rv.title": "Lo que dicen nuestros invitados", "rv.empty": "Estamos reuniendo nuestras primeras opiniones. Léelas o deja la tuya en:", "rv.count": "{n} opiniones", "rv.google": "Opiniones de Google", "rv.trip": "Tripadvisor",
   "why.eyebrow": "Por qué nosotros", "why.title": "Te cuidamos antes, durante y después",
   why: [{ h: "Antes", items: ["Respuesta en minutos por WhatsApp", "Sin pago previo, sin riesgo", "Organizamos tu recogida"] }, { h: "Durante", items: ["Mesa reservada a tu nombre", "Dietas especiales preparadas", "Celebraciones con anuncio y tarta"] }, { h: "Después", items: ["Te llevamos de vuelta al hotel", "Fotos si las pides", "Ayuda con tus planes en Estambul"] }],
   "nye.eyebrow": "31 de diciembre de 2026", "nye.title": "Gala de Nochevieja en el Bósforo", "nye.sub": "Cena de gala, barra libre, espectáculo y DJ, y los fuegos artificiales de medianoche desde el agua.",

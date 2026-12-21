@@ -81,5 +81,7 @@ window.SITE = {
   /* Real reviews only. Each: { name, country, stars (1-5), date "2026-11", text }.
      While empty, the reviews section shows links to the review sites instead. */
   reviews: [],
-  reviewLinks: { google: "", tripadvisor: "" }   // TODO: profile URLs
+  reviewLinks: { google: "", tripadvisor: "" },
+  /* Overall score shown on Google / Tripadvisor, copied by hand from those pages: { rating: 4.8, count: 312 } */
+  reviewScores: { google: {}, tripadvisor: {} }
 };

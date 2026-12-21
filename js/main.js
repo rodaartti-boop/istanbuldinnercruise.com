@@ -189,15 +189,33 @@ document.addEventListener("click", e => {
 });
 const rvDate = d => { if (!/^\d{4}-\d{2}$/.test(d || "")) return d || ""; try { return new Date(d + "-15").toLocaleDateString(L === "ar" ? "ar-EG" : L, { month: "long", year: "numeric" }); } catch { return d; } };
 function renderReviews() {
-  const R = S.reviews || [];
-  if (R.length) {
-    const avg = (R.reduce((a, r) => a + r.stars, 0) / R.length).toFixed(1);
-    $("#rvBody").innerHTML = `<div class="rv-stats"><div><b>${avg}</b><span>${ico("i-star").repeat(5)}</span></div><div><b>${R.length}</b><span>${esc(t("nav.reviews"))}</span></div><div class="rv-nav"><button type="button" data-rv="-1" aria-label="‹">‹</button><button type="button" data-rv="1" aria-label="›">›</button></div></div>
-      <div class="rv-grid">${R.map(r => `<article class="rv"><div class="stars" aria-label="${r.stars}/5">${ico("i-star").repeat(Math.max(1, Math.min(5, r.stars)))}${`<span class="off">${ico("i-star")}</span>`.repeat(5 - Math.max(1, Math.min(5, r.stars)))}</div><p lang="en">${esc(r.text)}</p><footer><b>${esc(r.name)}</b><span>${esc([r.country, rvDate(r.date)].filter(Boolean).join(" · "))}</span></footer></article>`).join("")}</div>`;
+  const R = S.reviews || [], LK = S.reviewLinks || {}, SC = S.reviewScores || {};
+  const loc = L === "ar" ? "ar-EG" : L, num = n => { try { return (+n).toLocaleString(loc); } catch { return String(n); } };
+  const starRow = r => `<span class="stars part" aria-hidden="true"><span class="off">${ico("i-star").repeat(5)}</span><span class="on" style="width:${Math.max(0, Math.min(100, r / 5 * 100))}%">${ico("i-star").repeat(5)}</span></span>`;
+  const plats = [["google", "Google"], ["tripadvisor", "Tripadvisor"]];
+  const badges = plats.map(([k, name]) => {
+    const sc = SC[k] || {}, r = +sc.rating, n = +sc.count, u = LK[k];
+    if (!(r > 0 && r <= 5)) return "";
+    const inner = `<span class="rv-src rv-${k}">${name}</span><b>${r.toFixed(1)}</b>${starRow(r)}${n > 0 ? `<small>${esc(t("rv.count").replace("{n}", num(n)))}</small>` : ""}`;
+    return u ? `<a class="rv-plat" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(name)} ${r.toFixed(1)}/5">${inner}</a>` : `<div class="rv-plat">${inner}</div>`;
+  }).join("");
+  const links = plats.filter(([k]) => LK[k]).map(([k]) => `<a class="btn ghost" href="${esc(LK[k])}" target="_blank" rel="noopener">${esc(t(k === "google" ? "rv.google" : "rv.trip"))}</a>`).join("");
+  if (!R.length && !badges) {
+    const all = [[LK.google, t("rv.google")], [LK.tripadvisor, t("rv.trip")]];
+    $("#rvBody").innerHTML = `<div class="rv-empty"><div class="stars big">${ico("i-star").repeat(5)}</div><p>${esc(t("rv.empty"))}</p><div class="row-btns">${all.map(([u, n]) => u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span class="btn ghost off">${esc(n)}</span>`).join("")}</div></div>`;
     return;
   }
-  const links = [[S.reviewLinks.google, t("rv.google")], [S.reviewLinks.tripadvisor, t("rv.trip")]];
-  $("#rvBody").innerHTML = `<div class="rv-empty"><div class="stars big">${ico("i-star").repeat(5)}</div><p>${esc(t("rv.empty"))}</p><div class="row-btns">${links.map(([u, n]) => u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span class="btn ghost off">${esc(n)}</span>`).join("")}</div></div>`;
+  const nav = R.length > 1 ? `<div class="rv-nav"><button type="button" data-rv="-1" aria-label="‹">‹</button><button type="button" data-rv="1" aria-label="›">›</button></div>` : "";
+  let head;
+  if (badges) head = `<div class="rv-stats rv-plats">${badges}${nav}</div>`;
+  else {
+    const avg = (R.reduce((a, r) => a + r.stars, 0) / R.length).toFixed(1);
+    head = `<div class="rv-stats"><div><b>${avg}</b><span>${ico("i-star").repeat(5)}</span></div><div><b>${R.length}</b><span>${esc(t("nav.reviews"))}</span></div>${nav}</div>`;
+  }
+  const src = r => { const k = String(r.source || "").toLowerCase(); return k === "google" ? "Google" : k === "tripadvisor" ? "Tripadvisor" : ""; };
+  const card = r => { const st = Math.max(1, Math.min(5, +r.stars || 5)), sn = src(r);
+    return `<article class="rv"><div class="stars" aria-label="${st}/5">${ico("i-star").repeat(st)}${`<span class="off">${ico("i-star")}</span>`.repeat(5 - st)}${sn ? `<span class="rv-src rv-${sn.toLowerCase()}">${sn}</span>` : ""}</div><p>${esc(r.text)}</p><footer><b>${esc(r.name)}</b><span>${esc([r.country, rvDate(r.date)].filter(Boolean).join(" · "))}</span></footer></article>`; };
+  $("#rvBody").innerHTML = head + (R.length ? `<div class="rv-grid">${R.map(card).join("")}</div>` : "") + (links ? `<div class="row-btns rv-links">${links}</div>` : "");
 }
 
 /* ---------- steppers (shared by planner and modal) ---------- */
