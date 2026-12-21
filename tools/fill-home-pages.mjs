@@ -14,8 +14,8 @@ await new Promise(ok => srv.listen(0, "127.0.0.1", ok)); const base = `http://12
 function snapshot() {
   document.body.removeAttribute("class");
   document.querySelectorAll('script[src*="js/main.js"]').forEach(s => s.remove());
-  const hv = document.getElementById("heroVideo"); if (hv) { hv.innerHTML = ""; hv.hidden = true; }
-  document.querySelector(".hero")?.classList.remove("has-video");
+  const hv = document.getElementById("heroVideo"); if (hv) { hv.innerHTML = ""; hv.hidden = false; hv.setAttribute("style", "background:#0a1730 url(img/hero.jpg) center/cover"); }   // photo from the first paint, never the drawn ship
+  document.querySelector(".hero")?.classList.add("has-video");
   document.querySelectorAll('input[type="date"]').forEach(i => { i.removeAttribute("min"); i.removeAttribute("value"); });
   document.querySelectorAll("dialog[open]").forEach(d => d.removeAttribute("open"));
   document.querySelectorAll("#lang option").forEach(o => o.toggleAttribute("selected", o.value === document.documentElement.lang));
