@@ -114,3 +114,14 @@ Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfay
   Site haritası: `/sitemap-tours.xml` (robots.txt'de). Ana `sitemap.xml` ayrı.
 - **Site menüsü:** `data/menu.json`. Ana sayfanın, dil sayfalarının ve tur sayfalarının üst menüsü. Blog yazılarının menüsü sabittir.
 - **Ödeme ayarları:** "Kartla öde" düğmesi, kapora %, para birimi ve iyzico anahtarları. Anahtarlar `idc-private/iyzico.json` dosyasına yazılır (site dışında, 0600), ekrana geri gelmez. Dosya yoksa eski `config.php` anahtarları kullanılır. Anahtar yokken kartla ödeme açılamaz.
+
+## Sayfalar: blog yazıları (21 Aralık 2026)
+- Panelde **Sayfalar**: sitedeki tüm blog yazıları (`/blog/...`). Arama ve dil filtresi var. Yazıya tıklayınca düzenlenir.
+- Düzenlenebilenler: sayfa başlığı (H1), Google başlığı (title), Google açıklaması, blog listesindeki özet, kapak fotoğrafı ve içerik.
+  İçerik sayfadaki gibi görünür; araç çubuğunda başlık, kalın, liste, link, fotoğraf ve **+ SSS sorusu** var. "</> HTML" ile kod da düzenlenebilir.
+  Kaydedince aynı anda güncellenir: sosyal medya etiketleri, Google yapısal verisi (SSS soruları dahil), blog listesindeki kart, site haritası tarihi.
+- **+ Yeni yazı:** dil, başlık, adres ve açıklama girilir. Yazı aynı dildeki diğer yazıların menüsü ve tasarımıyla açılır, blog listesinin en üstüne ve site haritasına eklenir.
+  Adres: EN ve TR için `/blog/ADRES/`, diğer diller için `/blog/de/ADRES/` gibi.
+- **Bu yazıyı sil:** sayfa, blog listesindeki kartı, site haritası kaydı ve diğer dillerdeki "Diğer diller" linkleri kaldırılır. Başka yazılarda bu yazıya verilmiş link varsa silmeden önce uyarı çıkar.
+- Her kayıt ve silmede eski dosya `idc-private/yedek/blog/` içinde saklanır. Geri almak için o dosyayı indirip adını `index.html` yapın ve yazının klasörüne yükleyin.
+- Kod: `api/lib/blog.php` (sunucu tarafı), `admin/admin.js` (Sayfalar ekranı).

@@ -45,11 +45,12 @@
       } else col.files.forEach(f => nav.append(btn(f)));
       if (col.files[0] && col.files[0].f === "settings") nav.append(el("button", { type: "button", "data-f": "pay", onclick: () => openPay() }, "Ödeme ayarları"));
     });
+    nav.append(el("button", { type: "button", "data-f": "blog", onclick: () => openBlog() }, "Sayfalar"));
   }
   /* Bookings from the Google Sheet (rezervasyonlar.html in embedded mode, through api.php?a=rez). */
   function openRez() {
     if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return;
-    dirty = false; cur = null;
+    dirty = false; cur = null; customSave = null;
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.f === "rez"));
     $(".side").classList.remove("open");
     $("#title").textContent = "Rezervasyonlar"; $("#save").hidden = true; msg("", "");
@@ -61,7 +62,7 @@
   /* Payment settings: card button, deposit, iyzico keys. Keys are kept on the server (idc-private), never sent back. */
   async function openPay() {
     if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return;
-    dirty = false; cur = null;
+    dirty = false; cur = null; customSave = null;
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.f === "pay"));
     $(".side").classList.remove("open");
     $("#title").textContent = "Ödeme ayarları"; $("#save").hidden = true; $("#form").style.maxWidth = ""; msg("", "");
@@ -112,6 +113,7 @@
   }
   async function open(f, col) {
     if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return;
+    customSave = null; dirty = false;
     $("#save").hidden = false; $("#form").style.maxWidth = "";
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.f === f.f));
     document.querySelectorAll("#nav details.grp").forEach(g => { if (g.querySelector(".on")) g.open = true; });
@@ -123,6 +125,225 @@
     $("#form").innerHTML = "";
     f.fields.forEach(fd => $("#form").append(field(fd, data)));
     location.hash = f.f;
+  }
+
+  /* ---------- Sayfalar: blog pages (api.php?a=blog_*) ---------- */
+  const LANG_NAMES = { en: "English", tr: "Türkçe", de: "Deutsch", ru: "Русский", es: "Español", ar: "العربية" };
+  const BLOG_ERR = { notfound: "Sayfa bulunamadı (silinmiş olabilir).", exists: "Bu adreste zaten bir sayfa var. Başka bir adres yazın.", write: "Dosya yazılamadı (klasör izinlerini kontrol edin).", format: "Bu sayfanın yapısı tanınmadı.", auth: "Oturum kapandı, tekrar giriş yapın." };
+  const BLOG_FIELD = { title: "Google başlığı", description: "Google açıklaması", h1: "Sayfa başlığı", summary: "Blog listesindeki özet", image: "Kapak fotoğrafı", content: "İçerik (boş olamaz; script, iframe veya style içeremez)", slug: "Sayfa adresi", lang: "Dil" };
+  const blogErr = r => r.error === "field" ? `Bu alanı kontrol edin: ${BLOG_FIELD[r.field] || r.field}` : (BLOG_ERR[r.error] || "Kaydedilemedi, tekrar deneyin.");
+  const slugify = s => s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g, c => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" }[c]))
+    .replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  const postUrl = (lang, slug) => "/blog/" + (["en", "tr"].includes(lang) ? "" : lang + "/") + (slug || "…") + "/";
+  let customSave = null, blogFilter = { q: "", lang: "" };
+
+  function leave() {
+    if (dirty && !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return false;
+    dirty = false; cur = null; customSave = null; msg("", "");
+    document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.f === "blog"));
+    $(".side").classList.remove("open"); $("#form").style.maxWidth = "";
+    return true;
+  }
+  const counter = (input, max) => {
+    const c = el("small", { class: "count" });
+    const upd = () => { const n = input.value.length; c.textContent = `${n} / ~${max} karakter`; c.classList.toggle("over", n > max); };
+    input.addEventListener("input", upd); upd(); return c;
+  };
+
+  async function openBlog() {
+    if (!leave()) return;
+    $("#title").textContent = "Sayfalar"; $("#save").hidden = true;
+    location.hash = "blog";
+    const F = $("#form"); F.innerHTML = "Yükleniyor…";
+    const r = await api("blog_list").catch(() => ({}));
+    if (!r.ok) { F.innerHTML = "Sayfalar okunamadı, sayfayı yenileyin."; return; }
+    F.innerHTML = "";
+    const q = el("input", { type: "search", placeholder: "Başlıkta veya adreste ara…", value: blogFilter.q });
+    const langs = [...new Set(r.posts.map(p => p.lang))];
+    const ls = el("select", {}, el("option", { value: "" }, "Tüm diller"), langs.map(l => el("option", { value: l, selected: l === blogFilter.lang }, LANG_NAMES[l] || l)));
+    const list = el("div", { class: "blist" });
+    const draw = () => {
+      blogFilter = { q: q.value, lang: ls.value };
+      const needle = q.value.trim().toLocaleLowerCase("tr");
+      const rows = r.posts.filter(p => (!ls.value || p.lang === ls.value) && (!needle || (p.h1 + " " + p.url).toLocaleLowerCase("tr").includes(needle)));
+      list.innerHTML = "";
+      if (!rows.length) list.append(el("p", { class: "hint" }, "Bu aramayla eşleşen sayfa yok."));
+      rows.forEach(p => list.append(el("button", { type: "button", class: "brow", onclick: () => openPost(p.path) },
+        el("span", { class: "lang" }, p.lang.toUpperCase()),
+        el("span", { class: "t" }, el("b", {}, p.h1), el("small", {}, p.url)),
+        el("small", { class: "d" }, p.modified ? "Güncelleme: " + p.modified.split("-").reverse().join(".") : ""))));
+    };
+    q.oninput = draw; ls.onchange = draw;
+    F.append(el("p", { class: "hint" }, `Sitedeki ${r.posts.length} blog yazısı. Düzenlemek istediğinize tıklayın.`),
+      el("div", { class: "row btools" }, q, ls, el("button", { type: "button", class: "btn", onclick: () => newPost() }, "+ Yeni yazı")), list);
+    draw();
+  }
+
+  function newPost() {
+    if (!leave()) return;
+    $("#title").textContent = "Sayfalar · Yeni yazı"; $("#save").hidden = true;
+    location.hash = "blog";
+    const F = $("#form"); F.innerHTML = "";
+    const v = { image: "" };
+    const lang = el("select", {}, Object.entries(LANG_NAMES).map(([k, n]) => el("option", { value: k, selected: k === (blogFilter.lang || "en") }, n)));
+    const h1 = el("input", { type: "text", placeholder: "Örn. Bosphorus Dinner Cruise with Kids" });
+    const slug = el("input", { type: "text", placeholder: "otomatik", spellcheck: "false" });
+    const desc = el("textarea", { placeholder: "Google sonuçlarında başlığın altında görünen 1-2 cümle." });
+    const urlp = el("small", { class: "hint" });
+    let slugTouched = false;
+    const upd = () => { if (!slugTouched) slug.value = slugify(h1.value); urlp.textContent = "Adres: istanbuldinnercruise.com" + postUrl(lang.value, slugify(slug.value)); };
+    h1.oninput = upd; lang.onchange = upd; slug.oninput = () => { slugTouched = true; upd(); }; upd();
+    const out = el("p", { class: "msg", role: "status" });
+    const go = el("button", { type: "button", class: "btn" }, "Oluştur ve düzenle");
+    const lab = (t, i, ...rest) => el("label", { class: "f" }, el("span", { class: "lb" }, t), i, ...rest);
+    F.append(el("p", {}, el("button", { type: "button", class: "link", onclick: openBlog }, "← Tüm sayfalar")),
+      el("div", { class: "obj" },
+        lab("Dil", lang, el("small", { class: "hint" }, "Sayfanın menüsü ve alt kısmı bu dildeki diğer yazılarla aynı olur.")),
+        lab("Sayfa başlığı (H1)", h1, counter(h1, 70)),
+        lab("Sayfa adresi", slug, urlp),
+        lab("Google açıklaması", desc, counter(desc, 155)),
+        image({ name: "image", label: "Kapak fotoğrafı", hint: "Boş bırakırsanız aynı dildeki bir yazının fotoğrafı kullanılır." }, v, "Kapak fotoğrafı", null)),
+      el("div", { class: "row" }, go), out);
+    dirty = false; $("#save").disabled = true; msg("", "");
+    go.onclick = async () => {
+      if (!h1.value.trim() || !desc.value.trim()) { out.textContent = "Sayfa başlığı ve Google açıklaması gerekli."; out.className = "msg err"; return; }
+      go.disabled = true; out.textContent = "Oluşturuluyor…"; out.className = "msg";
+      const r = await api("blog_new", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: lang.value, slug: slugify(slug.value || h1.value), h1: h1.value, title: h1.value, description: desc.value, summary: "", image: v.image, content: "<p>…</p>" }) }).catch(() => ({}));
+      go.disabled = false;
+      if (r.ok) { dirty = false; openPost(r.path, "Yazı oluşturuldu ve blog listesinin en üstüne eklendi. Şimdi içeriğini yazıp Kaydet'e basın."); }
+      else { out.textContent = blogErr(r); out.className = "msg err"; }
+    };
+  }
+
+  async function openPost(path, note) {
+    if (!leave()) return;
+    $("#title").textContent = "Sayfalar"; $("#save").hidden = false; $("#save").disabled = true;
+    location.hash = "blog:" + path;
+    const F = $("#form"); F.innerHTML = "Yükleniyor…";
+    const r = await api("blog_get", {}, "&p=" + encodeURIComponent(path)).catch(() => ({}));
+    if (!r.ok) { F.innerHTML = ""; F.append(el("p", {}, BLOG_ERR[r.error] || "Sayfa okunamadı."), el("button", { type: "button", class: "link", onclick: openBlog }, "← Tüm sayfalar")); return; }
+    const P = r.post, v = { title: P.title, description: P.description, h1: P.h1, summary: P.summary, image: P.image };
+    $("#title").textContent = "Sayfalar · " + P.h1;
+    F.innerHTML = "";
+    const inp = (k, tag = "input") => { const i = el(tag, tag === "input" ? { type: "text" } : {}); i.value = v[k] || ""; i.oninput = () => { v[k] = i.value; changed(); }; return i; };
+    const lab = (t, i, hint, ...rest) => el("label", { class: "f" }, el("span", { class: "lb" }, t), i, hint ? el("small", { class: "hint" }, hint) : null, ...rest);
+    const iH1 = inp("h1"), iT = inp("title"), iD = inp("description", "textarea"), iS = inp("summary", "textarea");
+    const ed = editor(P);
+    const del = el("button", { type: "button", class: "btn danger small" }, "Bu yazıyı sil");
+    F.append(
+      el("div", { class: "row ptools" }, el("button", { type: "button", class: "link", onclick: openBlog }, "← Tüm sayfalar"),
+        el("a", { href: ".." + P.url, target: "_blank", rel: "noopener" }, "Sayfayı sitede aç ↗"), el("small", { class: "hint" }, `${LANG_NAMES[P.lang] || P.lang} · ${P.url}`)),
+      note ? el("p", { class: "paystat ok" }, note) : "",
+      el("div", { class: "obj" }, el("div", { class: "lb" }, "Başlık ve Google"),
+        lab("Sayfa başlığı (H1)", iH1, "Sayfanın en üstündeki büyük başlık. Blog listesindeki kartta da bu görünür.", counter(iH1, 70)),
+        lab("Google başlığı (title)", iT, "Google sonuçlarında ve tarayıcı sekmesinde görünen başlık. 60 karakteri geçmemesi iyi olur.", counter(iT, 60)),
+        lab("Google açıklaması (description)", iD, "Google sonuçlarında başlığın altındaki 1-2 cümle.", counter(iD, 155)),
+        lab("Blog listesindeki özet", iS, P.summary ? "Blog sayfasındaki kartta başlığın altında görünür." : "Bu yazının blog listesinde kartı yok; bu alan kullanılmaz."),
+        image({ name: "image", label: "Kapak fotoğrafı" }, v, "Kapak fotoğrafı", el("small", { class: "hint" }, "Paylaşımlarda (WhatsApp, Facebook) ve blog listesindeki kartta görünür."))),
+      el("div", { class: "f" }, el("span", { class: "lb" }, "İçerik"), el("small", { class: "hint" }, "Yazının metni. Sayfadaki gibi görünür; doğrudan üzerine yazabilirsiniz. Sık sorulan sorular (SSS) Google için otomatik işlenir."), ed.box),
+      el("div", { class: "row" }, del));
+    customSave = async () => {
+      const content = ed.html();
+      if (!v.h1.trim() || !v.title.trim() || !v.description.trim()) { msg("Sayfa başlığı, Google başlığı ve açıklama boş olamaz.", "err"); return; }
+      $("#save").disabled = true; msg("Kaydediliyor…", "");
+      const x = await api("blog_save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: P.path, ...v, content }) }).catch(() => ({}));
+      if (x.ok) { dirty = false; P.h1 = v.h1; $("#title").textContent = "Sayfalar · " + v.h1; msg("Kaydedildi. Sayfa sitede güncellendi.", "ok"); }
+      else { $("#save").disabled = false; msg(blogErr(x), "err"); }
+    };
+    del.onclick = async () => {
+      const refs = r.links || [];
+      const warn = refs.length ? `\n\nDikkat: ${refs.length} yazıda bu sayfaya link var, o linkler çalışmaz hale gelir:\n` + refs.slice(0, 8).map(x => "• " + x.h1).join("\n") : "";
+      if (!confirm(`"${P.h1}" silinsin mi?\n\nSayfa siteden, blog listesinden ve site haritasından kaldırılır. Bir yedeği sunucuda saklanır.` + warn)) return;
+      del.disabled = true;
+      const x = await api("blog_delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: P.path }) }).catch(() => ({}));
+      if (x.ok) { dirty = false; await openBlog(); msg("Yazı silindi.", "ok"); }
+      else { del.disabled = false; msg(blogErr(x), "err"); }
+    };
+  }
+
+  /* WYSIWYG editor: the article inside an iframe with the page's own styles. */
+  function editor(P) {
+    const rtl = P.lang === "ar";
+    const frame = el("iframe", { class: "edframe", title: "İçerik" });
+    const code = el("textarea", { class: "edcode", spellcheck: "false", hidden: true });
+    let doc = null, art = null, saved = null, htmlMode = false;
+    frame.srcdoc = `<!DOCTYPE html><html lang="${P.lang}"${rtl ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><base href="/" target="_blank"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap"><style>${P.css.replace(/<\/style/gi, "")}</style>
+<style>html,body{background:#fff!important;margin:0}.wrap{padding:0 18px!important}article.post{outline:none;min-height:320px;padding:14px 0 40px}article.post details{border:1px dashed #b8c4d4}article.post a{cursor:text}</style></head>
+<body><div class="wrap"><article class="post" contenteditable="true"></article></div></body></html>`;
+    const fit = () => { if (doc) frame.style.height = Math.max(420, doc.documentElement.scrollHeight + 4) + "px"; };
+    frame.onload = () => {
+      doc = frame.contentDocument; art = doc.querySelector("article");
+      art.innerHTML = P.content.replace(/^\s*<p>…<\/p>\s*$/, "") || "<p><br></p>"; fit();
+      doc.execCommand("defaultParagraphSeparator", false, "p");
+      art.addEventListener("input", () => { changed(); fit(); });
+      art.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); });
+      art.addEventListener("paste", e => {   // plain text only: no fonts or colors copied from Word or websites
+        e.preventDefault();
+        const t = (e.clipboardData || frame.contentWindow.clipboardData).getData("text/plain");
+        const parts = t.replace(/\r/g, "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+        const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+        if (parts.length > 1) doc.execCommand("insertHTML", false, parts.map(p => `<p>${esc(p)}</p>`).join(""));
+        else doc.execCommand("insertText", false, t);
+      });
+      doc.addEventListener("selectionchange", () => { const s = doc.getSelection(); if (s.rangeCount && art.contains(s.anchorNode)) saved = s.getRangeAt(0).cloneRange(); });
+      new ResizeObserver(fit).observe(doc.body);
+    };
+    const restore = () => { frame.contentWindow.focus(); if (saved) { const s = doc.getSelection(); s.removeAllRanges(); s.addRange(saved); } };
+    const cmd = (c, a = null) => { if (htmlMode || !doc) return; restore(); doc.execCommand(c, false, a); changed(); fit(); };
+    const imgIn = el("input", { type: "file", accept: "image/*", hidden: true, onchange: async e => {
+      const fl = e.target.files[0]; if (!fl) return; e.target.value = "";
+      msg("Fotoğraf yükleniyor…", "");
+      const fd = new FormData(); fd.append("file", fl);
+      const x = await api("upload", { method: "POST", body: fd }).catch(() => ({}));
+      if (!x.path) { msg(x.error === "type" ? "Bu dosya bir fotoğraf değil." : "Fotoğraf yüklenemedi.", "err"); return; }
+      const alt = (prompt("Fotoğrafı kısaca anlatın (Google için, boş bırakılabilir):") || "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      cmd("insertHTML", `<img src="/${x.path}" alt="${alt}" loading="lazy">`); msg("Fotoğraf eklendi. Kaydet'e basmayı unutmayın.", "");
+    } });
+    const B = (label, title, fn) => el("button", { type: "button", title, onmousedown: e => e.preventDefault(), onclick: fn }, label);
+    const htmlBtn = B("</> HTML", "HTML kodunu düzenle", () => {
+      htmlMode = !htmlMode;
+      if (htmlMode) { code.value = art.innerHTML; code.style.height = Math.max(420, frame.offsetHeight) + "px"; }
+      else { art.innerHTML = code.value; setTimeout(fit, 50); }
+      frame.hidden = htmlMode; code.hidden = !htmlMode; htmlBtn.classList.toggle("on", htmlMode);
+      tb.querySelectorAll("button").forEach(b => { if (b !== htmlBtn) b.disabled = htmlMode; });
+    });
+    code.oninput = changed;
+    const tb = el("div", { class: "edtb" },
+      B("Paragraf", "Normal metin", () => cmd("formatBlock", "<p>")),
+      B("Başlık", "Ara başlık (H2)", () => cmd("formatBlock", "<h2>")),
+      B("Alt başlık", "Küçük başlık (H3)", () => cmd("formatBlock", "<h3>")),
+      B("K", "Kalın", () => cmd("bold")), B("İ", "İtalik", () => cmd("italic")),
+      B("• Liste", "Madde işaretli liste", () => cmd("insertUnorderedList")),
+      B("1. Liste", "Numaralı liste", () => cmd("insertOrderedList")),
+      B("Link", "Seçili metne link ver", () => {
+        const u = prompt("Link adresi (örn. /blog/... veya https://...):", "https://"); if (!u || u === "https://") return;
+        if (/^\s*javascript:/i.test(u)) return;
+        cmd("createLink", u.trim());
+      }),
+      B("Link kaldır", "Seçili metindeki linki kaldır", () => cmd("unlink")),
+      B("Fotoğraf", "Fotoğraf ekle", () => { imgIn.click(); }),
+      B("+ SSS sorusu", "Sık sorulan soru ekle (Google'da soru-cevap olarak görünür)", () => {   // added after the current block, never inside a paragraph
+        if (htmlMode || !doc) return; restore();
+        let n = doc.getSelection().anchorNode; while (n && n.parentNode !== art) n = n.parentNode;
+        const d = doc.createElement("details"); d.open = true; d.innerHTML = "<summary>Soru?</summary><p>Cevap.</p>";
+        n ? n.after(d) : art.append(d);
+        if (!d.nextSibling) d.after(Object.assign(doc.createElement("p"), { innerHTML: "<br>" }));
+        const r = doc.createRange(); r.selectNodeContents(d.querySelector("summary")); const sl = doc.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+        changed(); fit();
+      }),
+      B("↶", "Geri al", () => cmd("undo")), B("↷", "Yinele", () => cmd("redo")),
+      htmlBtn);
+    const html = () => {
+      if (htmlMode) art.innerHTML = code.value;
+      const c = art.cloneNode(true);
+      c.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
+      c.querySelectorAll("details[open]").forEach(n => n.removeAttribute("open"));
+      c.querySelectorAll("span[style],font").forEach(n => n.replaceWith(...n.childNodes));   // leftovers of browser editing
+      c.querySelectorAll("[style]").forEach(n => { if (!n.closest(".box")) n.removeAttribute("style"); });
+      return c.innerHTML.replace(/<p>(\s|<br>)*<\/p>/g, "").trim();
+    };
+    return { box: el("div", { class: "ed" }, tb, frame, code, imgIn), html };
   }
 
   /* ---------- form engine ---------- */
@@ -257,6 +478,7 @@
     return bad;
   }
   $("#save").onclick = async () => {
+    if (customSave) return customSave();
     const bad = problems();
     if (bad.length) { msg("Kırmızı alanları düzeltin: " + bad.slice(0, 3).join(" · "), "err"); document.querySelector(".bad").scrollIntoView({ block: "center" }); return; }
     $("#save").disabled = true; msg("Kaydediliyor…", "");
@@ -274,6 +496,8 @@
     const want = location.hash.slice(1);
     if (want === "rez") return openRez();
     if (want === "pay") return openPay();
+    if (want === "blog") return openBlog();
+    if (want.startsWith("blog:")) return openPost(decodeURIComponent(want.slice(5)));
     for (const col of SCHEMA) for (const f of col.files) if (f.f === want) return open(f, col);
     open(SCHEMA[0].files[0], SCHEMA[0]);
   }

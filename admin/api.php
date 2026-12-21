@@ -5,6 +5,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../api/lib/boot.php';
 require __DIR__ . '/../api/lib/iyzico.php';
+require __DIR__ . '/../api/lib/blog.php';
 
 const FILES = ['products' => 'data/products.json', 'menu' => 'data/menu.json', 'settings' => 'data/settings.json', 'photos' => 'data/photos.json',
   'texts/tr' => 'data/texts/tr.json', 'texts/en' => 'data/texts/en.json', 'texts/de' => 'data/texts/de.json',
@@ -82,6 +83,27 @@ switch ($act) {
     if (!write_json($path, $b['data'])) { json_out(['error' => 'write'], 500); break; }
     $_SESSION['t'] = time();
     json_out(['ok' => true]);
+    break;
+
+  /* "Sayfalar": blog pages (api/lib/blog.php) */
+  case 'blog_list':
+    if (!$authed) { json_out(['error' => 'auth'], 401); break; }
+    json_out(['ok' => true, 'posts' => blog_list()]);
+    break;
+
+  case 'blog_get':
+    if (!$authed) { json_out(['error' => 'auth'], 401); break; }
+    $p = blog_get((string)($_GET['p'] ?? ''));
+    $p ? json_out(['ok' => true, 'post' => $p, 'links' => blog_links_to($p['path'])]) : json_out(['error' => 'notfound'], 404);
+    break;
+
+  case 'blog_save': case 'blog_new': case 'blog_delete':
+    if (!$authed || $method !== 'POST') { json_out(['error' => 'auth'], 401); break; }
+    need_csrf();
+    $b = body();
+    $r = $act === 'blog_new' ? blog_create($b) : ($act === 'blog_save' ? blog_save((string)($b['path'] ?? ''), $b) : blog_delete((string)($b['path'] ?? '')));
+    $_SESSION['t'] = time();
+    json_out($r, isset($r['error']) ? ($r['error'] === 'write' ? 500 : 400) : 200);
     break;
 
   case 'upload':
