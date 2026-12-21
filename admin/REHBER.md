@@ -2,6 +2,13 @@
 
 Panel adresi: **https://istanbuldinnercruise.com/admin** (şifreyle girilir)
 
+Panel açılınca **Genel bakış** ekranı gelir: her bölüm bir kutu, tıklayınca açılır. Sol menü işe göre gruplanmıştır:
+
+- **Satış:** Rezervasyonlar, Ürünler (turlar), Ödeme ayarları
+- **Site içeriği:** Fotoğraflar, Metinler (dillere göre), Site menüsü
+- **Google ve blog:** Blog yazıları, Sayfaların Google bilgileri (ana sayfalar, yılbaşı, blog listeleri)
+- **Ayarlar:** Fiyatlar ve ayarlar (iletişim, ekstralar ve kurlar, rezervasyon kuralları, şirket bilgileri, yorumlar başlıklar halinde)
+
 Panelden şunları değiştirebilirsiniz:
 
 - **Ürünler (turlar):** her tur ayrı bir ürün. Tur ekleyin, silin, gizleyin; adı, açıklaması, dahil olanlar, fotoğrafları ve fiyatları (yetişkin, çocuk, bebek, masa seçenekleri, alkol paketi) her tur için ayrı.
@@ -125,5 +132,5 @@ Tutarı her zaman sunucu, paneldeki fiyatlardan yeniden hesaplar. Misafir sayfay
 - **Bu yazıyı sil:** sayfa, blog listesindeki kartı, site haritası kaydı ve diğer dillerdeki "Diğer diller" linkleri kaldırılır. Başka yazılarda bu yazıya verilmiş link varsa silmeden önce uyarı çıkar.
 - Her kayıt ve silmede eski dosya `idc-private/yedek/blog/` içinde saklanır. Geri almak için o dosyayı indirip adını `index.html` yapın ve yazının klasörüne yükleyin.
 - Kod: `api/lib/blog.php` (sunucu tarafı), `admin/admin.js` (Sayfalar ekranı).
-- **Site sayfaları (Sayfalar ekranının üstü):** ana sayfalar (6 dil), yemekli Boğaz turu, yılbaşı sayfaları ve blog listeleri için Google başlığı, açıklaması ve paylaşım fotoğrafı. Sosyal medya başlığı/açıklaması sadece değiştirilen alan için güncellenir.
+- **Sayfaların Google bilgileri (menüde ayrı bölüm):** ana sayfalar (6 dil), yemekli Boğaz turu, yılbaşı sayfaları ve blog listeleri için Google başlığı, açıklaması ve paylaşım fotoğrafı. Sosyal medya başlığı/açıklaması sadece değiştirilen alan için güncellenir.
 - **Turlar:** her turun Google bilgisi Ürünler → tur → "Google (SEO)". Tur listesi sayfasınınki (/tours/, /tr/turlar/ …) Ürünler'in en altında "Tur listesi sayfası" (`products.json` → `listSeo`, `tur.php` okur).

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yönetim Paneli · Istanbul Dinner Cruise</title>
   <link rel="icon" href="../img/favicon-32.png">
-  <link rel="stylesheet" href="admin.css?v=20261221c">
+  <link rel="stylesheet" href="admin.css?v=20261221d">
 </head>
 <body>
   <div id="login" class="login" hidden>
@@ -25,16 +25,17 @@
       <nav id="nav"></nav>
       <div class="side-foot"><a href="../" target="_blank" rel="noopener">Siteyi aç ↗</a><button type="button" id="logout" class="link">Çıkış</button></div>
     </aside>
+    <div id="shade" class="shade"></div>
     <main>
       <header class="bar">
         <button type="button" id="menuBtn" class="menu-btn" aria-label="Menü">☰</button>
-        <h2 id="title"></h2>
+        <div class="ttl"><h2 id="title"></h2><p id="sub" class="sub"></p></div>
         <span class="msg" id="saveMsg" role="status"></span>
         <button type="button" id="save" class="btn" disabled>Kaydet</button>
       </header>
       <div id="form" class="form"></div>
     </main>
   </div>
-  <script src="admin.js?v=20261221c"></script>
+  <script src="admin.js?v=20261221d"></script>
 </body>
 </html>
