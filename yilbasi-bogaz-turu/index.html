@@ -62,6 +62,7 @@
    "eventStatus": "https://schema.org/EventScheduled",
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "image": [
+    "https://www.istanbuldinnercruise.com/img/photos/new-year-table.jpg",
     "https://www.istanbuldinnercruise.com/img/hero.jpg",
     "https://www.istanbuldinnercruise.com/img/photos/bosphorus-table.jpg"
    ],
@@ -266,6 +267,12 @@ details p{margin:10px 0 0;color:var(--mute)}
 .tier .p{font-family:Marcellus,Georgia,serif;font-size:36px;color:var(--red);margin:6px 0 12px}
 .tier .p small{font-family:Figtree,sans-serif;font-size:15px;color:var(--mute)}
 .top .lang{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
+.nymedia{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.nymedia figure{margin:0}
+.nymedia img,.nymedia video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--night)}
+.nymedia video:fullscreen{object-fit:contain;border-radius:0}
+.nymedia figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+@media (max-width:640px){.nymedia{grid-template-columns:1fr 1fr}.nymedia figure:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -299,6 +306,13 @@ details p{margin:10px 0 0;color:var(--mute)}
     <div class="card">
       <h3>Fiyata dahil olanlar</h3>
       <ul class="check"><li>Gala yemeği</li><li>Gece boyunca açık bar</li><li>Semazen, halk dansları ve oryantal gösterisi</li><li>DJ ve dans pisti</li><li>Gece yarısı havai fişekleri denizden izleme</li><li>Otelden alış isteğe bağlı (kişi başı 5 €)</li></ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="nymedia">
+      <figure><img src="/img/photos/new-year-table.jpg" srcset="/img/photos/new-year-table-sm.jpg 480w, /img/photos/new-year-table.jpg 900w" sizes="(max-width:640px) 90vw, 340px" alt="Yılbaşı için süslenmiş masa: parti şapkaları, kırmızı kurdeleli altın sandalyeler ve beyaz yılbaşı ağacı" width="900" height="1200" loading="lazy"><figcaption>Yılbaşı için süslediğimiz salon</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" width="480" height="640" poster="/img/photos/new-year-fireworks.jpg" aria-label="Boğaz'da havai fişek gösterisi videosu"><source src="/video/new-year-fireworks.mp4" type="video/mp4"></video><figcaption>Boğaz'da havai fişekler</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" width="480" height="640" poster="/img/photos/new-year-party.jpg" aria-label="Teknede dans eden misafirler ve canlı gösteri videosu"><source src="/video/new-year-party.mp4" type="video/mp4"></video><figcaption>Teknede canlı gösteri ve dans</figcaption></figure>
     </div>
   </div>
 </section>
