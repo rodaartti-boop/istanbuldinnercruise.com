@@ -212,7 +212,58 @@
                 "es": "Cena de gala, barra libre, espectáculo y DJ, y los fuegos artificiales de medianoche desde el agua.",
                 "ar": "عشاء احتفالي وبار مفتوح وعرض حي ودي جي، وألعاب نارية عند منتصف الليل من على الماء."
             },
-            "features": [],
+            "features": [
+                {
+                    "text": {
+                        "tr": "Gala yemeği",
+                        "en": "Gala dinner",
+                        "de": "Gala-Dinner",
+                        "ru": "Гала-ужин",
+                        "es": "Cena de gala",
+                        "ar": "عشاء احتفالي"
+                    }
+                },
+                {
+                    "text": {
+                        "tr": "Gece boyu açık bar",
+                        "en": "Open bar all night",
+                        "de": "Offene Bar die ganze Nacht",
+                        "ru": "Открытый бар всю ночь",
+                        "es": "Barra libre toda la noche",
+                        "ar": "بار مفتوح طوال الليل"
+                    }
+                },
+                {
+                    "text": {
+                        "tr": "Semazen, halk dansları ve oryantal gösterisi",
+                        "en": "Whirling dervish, folk dance and belly dance show",
+                        "de": "Show mit Derwisch, Volkstanz und Bauchtanz",
+                        "ru": "Шоу: дервиш, народные танцы и танец живота",
+                        "es": "Espectáculo de derviche, folclore y danza del vientre",
+                        "ar": "عرض الدراويش والرقصات الشعبية والرقص الشرقي"
+                    }
+                },
+                {
+                    "text": {
+                        "tr": "DJ ve dans pisti",
+                        "en": "DJ and dance floor",
+                        "de": "DJ und Tanzfläche",
+                        "ru": "DJ и танцпол",
+                        "es": "DJ y pista de baile",
+                        "ar": "دي جي وحلبة رقص"
+                    }
+                },
+                {
+                    "text": {
+                        "tr": "Gece yarısı havai fişekleri denizden",
+                        "en": "Midnight fireworks seen from the water",
+                        "de": "Mitternachtsfeuerwerk vom Wasser aus",
+                        "ru": "Полуночный салют с воды",
+                        "es": "Fuegos artificiales de medianoche desde el agua",
+                        "ar": "ألعاب نارية عند منتصف الليل من على الماء"
+                    }
+                }
+            ],
             "photos": [],
             "showMenu": false,
             "prices": {
@@ -257,10 +308,10 @@
             "content": {
                 "en": "",
                 "tr": "",
-                "de": "",
-                "ru": "",
-                "es": "",
-                "ar": ""
+                "de": "## Silvester auf dem Bosporus\nDen schönsten Blick auf Istanbul in der Silvesternacht haben Sie vom Bosporus aus. Statt Gedränge, Stau und Kälte am Taksim oder in Ortaköy wartet Ihr Tisch in einem geschlossenen, beheizten Speisesaal. Zum Gala-Dinner und zur offenen Bar gibt es eine türkische Live-Show, danach eröffnet der DJ die Tanzfläche.\n\nKurz vor Mitternacht hält das Boot mitten auf dem Bosporus, und Sie begrüßen das neue Jahr mit Blick auf das Feuerwerk über beiden Kontinenten.\n\n## Pakete und Preise\n- Standard: 165 € pro Erwachsenem (Gala-Dinner, offene Bar, Show und DJ)\n- Fenstertisch: 195 € pro Erwachsenem, mit Sekt zum Anstoßen\n- VIP: 250 € pro Erwachsenem, vorderer Tisch an der Bühne und Premium-Getränke\n- Kinder von 4 bis 11 Jahren 80 €, bis 3 Jahre kostenlos\n\n## Gut zu wissen\nAnleger und Einstiegszeit erhalten Sie nach der Bestätigung per WhatsApp mit Standort; das Boot legt meist in Kabataş oder Eminönü ab. Ein Hoteltransfer aus den zentralen Stadtteilen kostet 5 € pro Person. Das Fleisch ist halal, vegetarische, vegane oder glutenfreie Menüs bereiten wir auf Wunsch zu. Die Tische sind begrenzt, sichern Sie Ihren Platz frühzeitig per WhatsApp.\n\nUnser 38 Meter langes Boot hat zwei Decks. Seit 2019 waren mehr als 18.000 Gäste an Bord, wir sind bei TÜRSAB lizenziert (Nr. 14210).",
+                "ru": "## Новый год на Босфоре\nЛучший вид на Стамбул в новогоднюю ночь открывается с Босфора. Вместо толпы, пробок и холода на Таксиме или в Ортакёе вас ждёт столик в закрытом отапливаемом зале. Гала-ужин и открытый бар сопровождает живое шоу «Турецкая ночь», затем DJ открывает танцпол.\n\nБлиже к полуночи теплоход встаёт посреди Босфора, и вы встречаете Новый год, глядя на салют над двумя континентами.\n\n## Пакеты и цены\n- Стандарт: 165 € со взрослого (гала-ужин, открытый бар, шоу и DJ)\n- Столик у окна: 195 € со взрослого, с бокалом шампанского\n- VIP: 250 € со взрослого, столик у сцены и премиальные напитки\n- Дети 4–11 лет 80 €, до 3 лет бесплатно\n\n## Полезно знать\nПричал и время посадки мы пришлём в WhatsApp с геометкой после подтверждения брони; обычно теплоход отходит от Кабаташа или Эминёню. Трансфер из отеля в центральных районах стоит 5 € с человека. Всё мясо халяль, вегетарианское, веганское или безглютеновое меню приготовим по запросу. Количество столиков ограничено, бронируйте заранее через WhatsApp.\n\nНаш теплоход длиной 38 метров имеет две палубы. С 2019 года у нас побывали более 18 000 гостей, у нас есть лицензия TÜRSAB (№ 14210).",
+                "es": "## Nochevieja en el Bósforo\nLa mejor vista de Estambul en Nochevieja es desde el Bósforo. En lugar de multitudes, tráfico y frío en Taksim u Ortaköy, su mesa le espera en un salón cerrado y con calefacción. La cena de gala y la barra libre van acompañadas de un espectáculo turco en directo, y después el DJ abre la pista de baile.\n\nCerca de la medianoche el barco se detiene en mitad del Bósforo y usted recibe el año nuevo frente a los fuegos artificiales sobre los dos continentes.\n\n## Paquetes y precios\n- Estándar: 165 € por adulto (cena de gala, barra libre, espectáculo y DJ)\n- Mesa junto a la ventana: 195 € por adulto, con brindis de cava\n- VIP: 250 € por adulto, mesa delantera junto al escenario y bebidas premium\n- Niños de 4 a 11 años 80 €, de 0 a 3 años gratis\n\n## Bueno saber\nEl muelle y la hora de embarque se envían por WhatsApp con la ubicación cuando se confirma la reserva; el barco suele salir de Kabataş o Eminönü. El traslado desde hoteles del centro cuesta 5 € por persona. Toda la carne es halal y preparamos menús vegetarianos, veganos o sin gluten si lo pide al reservar. Las mesas son limitadas: reserve pronto por WhatsApp.\n\nNuestro barco mide 38 metros y tiene dos cubiertas. Desde 2019 hemos recibido a más de 18.000 pasajeros y tenemos licencia TÜRSAB (n.º 14210).",
+                "ar": "## رأس السنة على البوسفور\nأجمل إطلالة على إسطنبول ليلة رأس السنة هي من البوسفور. بدلاً من الزحام والازدحام المروري والبرد في تقسيم أو أورتاكوي، تنتظرك طاولتك في صالة مغلقة ومدفأة. يرافق العشاء الاحتفالي والبار المفتوح عرض تركي حي، ثم يفتتح الدي جي حلبة الرقص.\n\nقبيل منتصف الليل يتوقف القارب في وسط البوسفور، وتستقبل العام الجديد أمام الألعاب النارية فوق القارتين.\n\n## الباقات والأسعار\n- العادية: 165 يورو للبالغ (عشاء احتفالي وبار مفتوح وعرض ودي جي)\n- طاولة بجانب النافذة: 195 يورو للبالغ مع نخب احتفالي\n- VIP: ‏250 يورو للبالغ، طاولة أمامية بجانب المسرح ومشروبات مميزة\n- الأطفال من 4 إلى 11 سنة 80 يورو، وحتى 3 سنوات مجاناً\n\n## معلومات مفيدة\nنرسل لك الرصيف وموعد الصعود عبر واتساب مع الموقع بعد تأكيد الحجز، وغالباً ينطلق القارب من كاباتاش أو أمين أونو. النقل من الفنادق في الأحياء المركزية 5 يورو للشخص. جميع اللحوم حلال، ونحضّر قوائم نباتية أو خالية من الغلوتين عند الطلب. عدد الطاولات محدود، فاحجز مبكراً عبر واتساب.\n\nيبلغ طول قاربنا 38 متراً وله طابقان. استقبلنا أكثر من 18,000 ضيف منذ 2019، ونحن مرخصون من TÜRSAB (رقم 14210)."
             }
         }
     ]

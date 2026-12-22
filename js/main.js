@@ -100,6 +100,7 @@ function renderOfficial() {
   $("#offChannels").innerHTML = [
     row("i-shield", lb.site, `<bdi>istanbuldinnercruise.com</bdi>`),
     S.phone ? row("i-phone", lb.wa, `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}"><bdi>${esc(S.phone)}</bdi></a>`) : "",
+    S.email ? row("i-mail", lb.mail, `<a href="mailto:${esc(S.email)}"><bdi>${esc(S.email)}</bdi></a>`) : "",
     S.instagram ? row("i-ig", lb.ig, `<a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener"><bdi>@${esc(S.instagram)}</bdi></a>`) : "",
     S.license ? row("i-card", lb.lic, `<a href="${LICENCE_URL}" target="_blank" rel="noopener">${esc(S.license)}</a>`) : ""
   ].join("");
