@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://www.istanbuldinnercruise.com/yilbasi-bogaz-turu/">
 <meta property="og:title" content="Yılbaşı Boğaz Turu 2026 | Gala Yemeği ve Havai Fişek">
 <meta property="og:description" content="31 Aralık 2026 yılbaşı Boğaz turu: gala yemeği, açık bar, canlı gösteri, DJ ve gece yarısı havai fişekleri denizden. Yetişkin 165 €'dan, önceden ödeme yok.">
-<meta property="og:image" content="https://www.istanbuldinnercruise.com/img/hero.jpg">
+<meta property="og:image" content="https://www.istanbuldinnercruise.com/img/photos/new-year-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -192,6 +192,8 @@
  ]
 }
 </script>
+<link rel="preload" as="image" href="/img/photos/new-year-hero-m.jpg" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/photos/new-year-hero.jpg" media="(min-width:860.1px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -211,7 +213,7 @@ img{max-width:100%;height:auto;display:block}
 .brand img{width:40px;height:40px}
 .top nav a{color:#c3cde2;text-decoration:none;font-size:15px;margin-inline-start:18px}
 .top nav a:hover{color:#fff}
-.hero{background:linear-gradient(180deg,rgba(10,23,48,.55),rgba(10,23,48,.92)),url(/img/hero.jpg) center/cover;color:#fff;padding:clamp(56px,9vw,110px) 0}
+.hero{position:relative;background:var(--night);color:#fff;padding:clamp(56px,9vw,110px) 0}
 .crumbs{font-size:14px;color:#c3cde2;margin-bottom:18px}
 .crumbs a{color:#c3cde2}
 .hero h1{font-size:clamp(34px,5vw,58px);max-width:18ch}
@@ -267,12 +269,16 @@ details p{margin:10px 0 0;color:var(--mute)}
 .tier .p{font-family:Marcellus,Georgia,serif;font-size:36px;color:var(--red);margin:6px 0 12px}
 .tier .p small{font-family:Figtree,sans-serif;font-size:15px;color:var(--mute)}
 .top .lang{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
-.nymedia{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.nymedia{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
 .nymedia figure{margin:0}
 .nymedia img,.nymedia video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--night)}
 .nymedia video:fullscreen{object-fit:contain;border-radius:0}
 .nymedia figcaption{font-size:15px;color:var(--mute);margin-top:8px}
-@media (max-width:640px){.nymedia{grid-template-columns:1fr 1fr}.nymedia figure:first-child{grid-column:1/-1}}
+.hero .wrap{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0 0 0 auto;width:56%;background:linear-gradient(90deg,var(--night),rgba(10,23,48,.62) 34%,rgba(10,23,48,0) 64%),url(/img/photos/new-year-hero.jpg) center/cover}
+@media (min-width:861px){.hero .lead,.hero h1{max-width:min(60ch,560px)}.hero h1{font-size:clamp(34px,3.6vw,50px)}.hero .facts{max-width:520px}}
+@media (max-width:860px){.hero{padding-top:min(56vw,360px)}.hero::before{inset:0 0 auto 0;width:100%;height:min(76vw,480px);background:linear-gradient(180deg,rgba(10,23,48,0) 45%,var(--night)),url(/img/photos/new-year-hero-m.jpg) center 45%/cover}}
+@media (max-width:860px){.nymedia{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -310,9 +316,10 @@ details p{margin:10px 0 0;color:var(--mute)}
   </div>
   <div class="wrap">
     <div class="nymedia">
-      <figure><img src="/img/photos/new-year-table.jpg" srcset="/img/photos/new-year-table-sm.jpg 480w, /img/photos/new-year-table.jpg 900w" sizes="(max-width:640px) 90vw, 340px" alt="Yılbaşı için süslenmiş masa: parti şapkaları, kırmızı kurdeleli altın sandalyeler ve beyaz yılbaşı ağacı" width="900" height="1200" loading="lazy"><figcaption>Yılbaşı için süslediğimiz salon</figcaption></figure>
-      <figure><video controls muted playsinline preload="none" width="480" height="640" poster="/img/photos/new-year-fireworks.jpg" aria-label="Boğaz'da havai fişek gösterisi videosu"><source src="/video/new-year-fireworks.mp4" type="video/mp4"></video><figcaption>Boğaz'da havai fişekler</figcaption></figure>
-      <figure><video controls muted playsinline preload="none" width="480" height="640" poster="/img/photos/new-year-party.jpg" aria-label="Teknede dans eden misafirler ve canlı gösteri videosu"><source src="/video/new-year-party.mp4" type="video/mp4"></video><figcaption>Teknede canlı gösteri ve dans</figcaption></figure>
+      <figure><img src="/img/photos/new-year-table.jpg" srcset="/img/photos/new-year-table-sm.jpg 480w, /img/photos/new-year-table.jpg 900w" sizes="(max-width:860px) 45vw, 250px" alt="Yılbaşı için süslenmiş masa: parti şapkaları, kırmızı kurdeleli altın sandalyeler ve beyaz yılbaşı ağacı" width="900" height="1200" loading="lazy"><figcaption>Yılbaşı için süslediğimiz salon</figcaption></figure>
+      <figure><img src="/img/photos/new-year-salon.jpg" srcset="/img/photos/new-year-salon-sm.jpg 480w, /img/photos/new-year-salon.jpg 900w" sizes="(max-width:860px) 45vw, 250px" alt="Kırmızı halılı yılbaşı salonu: iki yanda uzun masalar, yeşil kurdeleli altın sandalyeler" width="900" height="1200" loading="lazy"><figcaption>Yılbaşı salon düzeni</figcaption></figure>
+      <figure><video controls playsinline preload="none" width="480" height="640" poster="/img/photos/new-year-fireworks.jpg" aria-label="Boğaz'da havai fişek gösterisi videosu"><source src="/video/new-year-fireworks-sound.mp4" type="video/mp4"></video><figcaption>Boğaz'da havai fişekler</figcaption></figure>
+      <figure><video controls playsinline preload="none" width="480" height="640" poster="/img/photos/new-year-party.jpg" aria-label="Teknede dans eden misafirler ve canlı gösteri videosu"><source src="/video/new-year-party-sound.mp4" type="video/mp4"></video><figcaption>Teknede canlı gösteri ve dans</figcaption></figure>
     </div>
   </div>
 </section>
