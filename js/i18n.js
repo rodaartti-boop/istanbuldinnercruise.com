@@ -6,7 +6,7 @@ window.I18N = {};
 I18N.en = {
   "hero.online": "Replies within minutes · 09:00–23:30 · any language",
   demo: "Preview: prices, phone number, boat details and photos are placeholders.",
-  promo: "New Year's Eve 2027 gala on the Bosphorus.", "promo.cta": "See tables →",
+  promo: "New Year's Eve 2026 gala on the Bosphorus.", "promo.cta": "See tables →",
   "nav.cruise": "The cruise", "nav.menu": "Menu", "nav.boat": "Our boat", "nav.show": "The show", "nav.gallery": "Gallery", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.nye": "New Year's Eve",
   "cta.book": "Book now", "cta.question": "Ask a question",
   "hero.chip": "Every night of the year · 3 hours on the Bosphorus",
@@ -151,7 +151,7 @@ I18N.en = {
 I18N.tr = {
   "hero.online": "Dakikalar içinde yanıt · 09:00–23:30 · her dilde",
   demo: "Önizleme: fiyatlar, telefon, tekne bilgileri ve fotoğraflar geçicidir.",
-  promo: "Boğaz'da 2027 yılbaşı galası.", "promo.cta": "Masaları gör →",
+  promo: "Boğaz'da 2026 yılbaşı galası.", "promo.cta": "Masaları gör →",
   "nav.cruise": "Tur", "nav.menu": "Menü", "nav.boat": "Teknemiz", "nav.show": "Gösteri", "nav.gallery": "Galeri", "nav.reviews": "Yorumlar", "nav.faq": "SSS", "nav.nye": "Yılbaşı",
   "cta.book": "Rezervasyon", "cta.question": "Soru sor",
   "hero.chip": "Yılın her akşamı · Boğaz'da 3 saat",

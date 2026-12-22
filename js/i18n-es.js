@@ -2,7 +2,7 @@
 I18N.es = {
   "hero.online": "Respuesta en minutos · 09:00–23:30 · en cualquier idioma",
   demo: "Vista previa: precios, teléfono, datos del barco y fotos son provisionales.",
-  promo: "Gala de Nochevieja 2027 en el Bósforo.", "promo.cta": "Ver mesas →",
+  promo: "Gala de Nochevieja 2026 en el Bósforo.", "promo.cta": "Ver mesas →",
   "nav.cruise": "El crucero", "nav.menu": "Menú", "nav.boat": "El barco", "nav.show": "El espectáculo", "nav.gallery": "Galería", "nav.reviews": "Opiniones", "nav.faq": "Preguntas", "nav.nye": "Nochevieja",
   "cta.book": "Reservar", "cta.question": "Hacer una pregunta",
   "hero.chip": "Todas las noches del año · 3 horas en el Bósforo",

@@ -54,8 +54,12 @@ RedirectMatch 404 ^/(tests|tools|\.git)(/|$)
 
 # content saved by the panel and site updates must show at once
 <IfModule mod_headers.c>
-  <FilesMatch "\.(json|html|css|js)$">
+  <FilesMatch "\.(json|html)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # css/js are always loaded with ?v=... so a new version is fetched at once; browsers may keep them 7 days
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
 
