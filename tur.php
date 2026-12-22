@@ -112,10 +112,12 @@ if ($mode === 'tour') {
 function menu_html(?array $items, string $l, array $T): string {
   if (!$items) $items = [['label' => ['en' => 'The cruise', 'tr' => 'Tur'], 'url' => '#cruise'], ['label' => ['en' => 'Tours', 'tr' => 'Turlar'], 'url' => '/tours/', 'urls' => ['tr' => '/tr/turlar/', 'de' => '/de/tours/', 'ru' => '/ru/tours/', 'es' => '/es/tours/', 'ar' => '/ar/tours/']], ['label' => 'Blog', 'url' => '/blog/', 'urls' => ['tr' => '/blog/tr/', 'de' => '/blog/de/', 'ru' => '/blog/ru/', 'es' => '/blog/es/', 'ar' => '/blog/ar/']]];
   $out = '<a href="' . h(home($l)) . '">' . h($T['home']) . '</a>';
+  $s = $GLOBALS['S'] ?? []; $hasRv = !empty($s['reviews']) || array_filter((array)($s['reviewLinks'] ?? [])) || array_filter(array_map(fn($x) => $x['rating'] ?? 0, (array)($s['reviewScores'] ?? [])));
   foreach ($items as $it) {
     if (!is_array($it) || (($it['active'] ?? true) === false)) continue;
     $label = tx($it['label'] ?? '', $l); $u = txOnly($it['urls'] ?? null, $l) ?: trim((string)($it['url'] ?? ''));
     if ($label === '' || $u === '') continue;
+    if ($u === '#reviews' && !$hasRv) continue;   // the home page hides an empty reviews section
     if ($u[0] === '#') $u = home($l) . $u;
     if (!preg_match('#^(/|https?://|mailto:|tel:)#', $u)) continue;
     $cur = rtrim($u, '/') === rtrim(strtok($_SERVER['REQUEST_URI'] ?? '', '?'), '/') || ($u === base($l) && str_starts_with($_SERVER['REQUEST_URI'] ?? '', base($l)));
