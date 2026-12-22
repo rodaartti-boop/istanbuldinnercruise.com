@@ -200,7 +200,7 @@ $bookUrl = $mode === 'tour' ? home($l) . '?book=' . rawurlencode($p['id']) : hom
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700<?= $l === 'ar' ? '&family=Noto+Sans+Arabic:wght@400;600;700' : '' ?>&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tur.css?v=20261220a">
+<link rel="stylesheet" href="/css/tur.css?v=20261222b">
 <?php if ($l === 'ar'): ?><style>body{font-family:"Noto Sans Arabic",Figtree,system-ui,sans-serif}h1,h2,h3{font-family:"Noto Sans Arabic",Georgia,serif;font-weight:700}</style>
 <?php endif; ?>
 </head>

@@ -5,7 +5,7 @@ import { createRequire } from "node:module"; import http from "node:http"; impor
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const ROOT = process.argv[2], OUT = process.argv[3];
 const PAGES = { en: "index", tr: "tr", de: "de", ru: "ru", es: "es", ar: "ar" };
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
 const srv = http.createServer((req, res) => { const u = new URL(req.url, "http://x"); let p = decodeURIComponent(u.pathname);
   if (p.endsWith(".mp4") || p.endsWith(".webm")) { res.writeHead(404); return res.end(); }
   const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -17,6 +17,7 @@ function snapshot() {
   const hv = document.getElementById("heroVideo"); if (hv) { hv.innerHTML = ""; hv.hidden = false; hv.setAttribute("style", "background:#0a1730 url(img/hero.jpg) center/cover"); }   // photo from the first paint, never the drawn ship
   document.querySelector(".hero")?.classList.add("has-video");
   document.querySelectorAll('input[type="date"]').forEach(i => { i.removeAttribute("min"); i.removeAttribute("value"); });
+  document.querySelectorAll("[data-quick]").forEach(q => { q.innerHTML = ""; q.hidden = false; });   // dates are drawn in the browser
   document.querySelectorAll("dialog[open]").forEach(d => d.removeAttribute("open"));
   document.querySelectorAll("#lang option").forEach(o => o.toggleAttribute("selected", o.value === document.documentElement.lang));
   document.querySelectorAll("#cur option").forEach(o => o.toggleAttribute("selected", o.value === "EUR"));

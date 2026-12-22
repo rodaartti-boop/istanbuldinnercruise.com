@@ -53,6 +53,8 @@ function renderAll() {
   list("#trust", tr, (x, i) => `<li>${ico([S.license ? "i-shield" : "i-dish", "i-people", "i-card", "i-clock", "i-chat"][i])}<div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></li>`);
   renderPackages();
   renderMenu();
+  renderOfficial();
+  renderQuick();
   list("#timeline", t("timeline"), x => `<li><time>${esc(x.t)}</time><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#howList", t("how"), (x, i) => `<li><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></li>`);
   list("#specs", t("specs"), x => `<li><span>${esc(x.k)}</span><b>${esc(x.c ? S.boat[x.c] : x.v)}</b></li>`);
@@ -89,6 +91,42 @@ function renderAll() {
   renderModal();
   updateTotals();
 }
+
+/* ---------- official site: only channels that are filled in the panel ---------- */
+const LICENCE_URL = "https://www.tursab.org.tr/registered-travel-agencies";   // public list of licensed agencies
+function renderOfficial() {
+  list("#offList", t("offList"), x => `<li>${ico("i-check")}<div><b>${esc(x.h)}</b><span>${esc(x.d)}</span></div></li>`);
+  const lb = t("offLabels"), row = (ic, k, html) => `<div>${ico(ic)}<dt>${esc(k)}</dt><dd>${html}</dd></div>`;
+  $("#offChannels").innerHTML = [
+    row("i-shield", lb.site, `<bdi>istanbuldinnercruise.com</bdi>`),
+    S.phone ? row("i-phone", lb.wa, `<a href="tel:${esc(S.phone.replace(/\s/g, ""))}"><bdi>${esc(S.phone)}</bdi></a>`) : "",
+    S.instagram ? row("i-ig", lb.ig, `<a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener"><bdi>@${esc(S.instagram)}</bdi></a>`) : "",
+    S.license ? row("i-card", lb.lic, `<a href="${LICENCE_URL}" target="_blank" rel="noopener">${esc(S.license)}</a>`) : ""
+  ].join("");
+}
+
+/* ---------- quick dates: tonight (while same-day booking is open), tomorrow, next Saturday ---------- */
+function renderQuick() {
+  const now = istNow(), add = n => { const d = new Date(now.date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d; };
+  const iso = d => d.toISOString().slice(0, 10), [tonight, tomorrow] = t("quick"), out = [];
+  if (now.hour < S.sameDayCutoff) out.push([now.date, tonight]);
+  out.push([iso(add(1)), tomorrow]);
+  let n = (6 - add(0).getUTCDay() + 7) % 7; if (n < 2) n += 7;
+  const sat = add(n);
+  out.push([iso(sat), sat.toLocaleDateString(L === "ar" ? "ar-EG" : L === "en" ? "en-GB" : L, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })]);
+  const fixed = prod(st.product).type === "date";
+  $$("[data-quick]").forEach(box => {
+    box.hidden = fixed && !!box.closest("dialog");
+    box.innerHTML = out.map(([d, l]) => `<button type="button" data-date="${d}" aria-pressed="${d === st.date}">${esc(l)}</button>`).join("");
+  });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-quick] [data-date]"); if (!b) return;
+  st.date = qDate.value = b.dataset.date;
+  if (!bDate.disabled) bDate.value = st.date;
+  $("#bkErr").hidden = true;
+  renderQuick();
+});
 
 const ADD_IC = [
   '<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/></svg>',
@@ -200,9 +238,12 @@ function renderReviews() {
     return u ? `<a class="rv-plat" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(name)} ${r.toFixed(1)}/5">${inner}</a>` : `<div class="rv-plat">${inner}</div>`;
   }).join("");
   const links = plats.filter(([k]) => LK[k]).map(([k]) => `<a class="btn ghost" href="${esc(LK[k])}" target="_blank" rel="noopener">${esc(t(k === "google" ? "rv.google" : "rv.trip"))}</a>`).join("");
+  /* nothing to show yet (no reviews, score or link in the panel): the section and its menu links stay hidden */
+  const none = !R.length && !badges && !links;
+  $("#reviews").hidden = none; $$('a[href="#reviews"]').forEach(x => { x.hidden = none; });
+  if (none) { $("#rvBody").innerHTML = ""; return; }
   if (!R.length && !badges) {
-    const all = [[LK.google, t("rv.google")], [LK.tripadvisor, t("rv.trip")]];
-    $("#rvBody").innerHTML = `<div class="rv-empty"><div class="stars big">${ico("i-star").repeat(5)}</div><p>${esc(t("rv.empty"))}</p><div class="row-btns">${all.map(([u, n]) => u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span class="btn ghost off">${esc(n)}</span>`).join("")}</div></div>`;
+    $("#rvBody").innerHTML = `<div class="rv-empty"><p>${esc(t("rv.empty"))}</p><div class="row-btns">${links}</div></div>`;
     return;
   }
   const nav = R.length > 1 ? `<div class="rv-nav"><button type="button" data-rv="-1" aria-label="‹">‹</button><button type="button" data-rv="1" aria-label="›">›</button></div>` : "";
@@ -240,7 +281,7 @@ function updateTotals() {
 /* ---------- planner ---------- */
 const qDate = $("#q-date"), bDate = $("#b-date");
 function setMin() { const d = istNow().date; qDate.min = d; bDate.min = d; }
-qDate.addEventListener("change", () => { st.date = qDate.value; });
+qDate.addEventListener("change", () => { st.date = qDate.value; renderQuick(); });
 $("#planner").addEventListener("submit", e => { e.preventDefault(); st.date = qDate.value; openBk(MAIN.id); });
 
 /* ---------- booking modal ---------- */
@@ -262,7 +303,7 @@ function renderModal() {
   $("#b-area").innerHTML = S.transferAreas.map(a => `<option${a === st.area ? " selected" : ""}>${esc(a)}</option>`).join("");
   $("#cakeP").textContent = "+" + money(P.cake);
   $("#b-cake").checked = st.cake;
-  bDate.value = st.date; bDate.disabled = p.type === "date";
+  bDate.value = st.date; bDate.disabled = p.type === "date"; renderQuick();
   $$(".pane").forEach(p => { p.hidden = +p.dataset.pane !== step; });
   $("#back").style.visibility = step ? "visible" : "hidden";
   $("#next").hidden = step === 3; $("#send").hidden = step !== 3;
@@ -306,7 +347,7 @@ $("#drinkOpts").addEventListener("click", e => { const b = e.target.closest("[da
 $("#transfer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.transfer = b.dataset.v === "1"; renderModal(); updateTotals(); } });
 $("#b-area").addEventListener("change", e => { st.area = e.target.value; });
 $("#b-cake").addEventListener("change", e => { st.cake = e.target.checked; updateTotals(); });
-bDate.addEventListener("change", () => { st.date = bDate.value; qDate.value = bDate.value; });
+bDate.addEventListener("change", () => { st.date = bDate.value; qDate.value = bDate.value; renderQuick(); });
 
 function check() {
   const now = istNow();

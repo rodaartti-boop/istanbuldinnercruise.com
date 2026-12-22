@@ -4,6 +4,13 @@
 (() => {
   const C = {
     en: {
+      "hero.chip": "The official Istanbul Dinner Cruise website",
+      "off.eyebrow": "Official Website", "off.title": "Book Direct with Istanbul Dinner Cruise",
+      "off.sub": "This is our own website. Your request comes straight to our team, and the same team confirms your table and answers your questions.",
+      offList: [{ h: "One team from start to finish", d: "You write to the people who arrange your evening." }, { h: "A clear total before you send", d: "Table, drinks and transfer are added up on screen as you choose." }, { h: "Easy to change", d: "Change or cancel free of charge up to 24 hours before, with one message." }],
+      "off.channels": "Our official channels", "off.note": "Not sure a message really comes from us? Ask us on this WhatsApp number.",
+      offLabels: { site: "Website", wa: "WhatsApp and phone", ig: "Instagram", lic: "TÜRSAB licence no." },
+      quick: ["Tonight", "Tomorrow"],
       showPhotos: ["Whirling dervish", "Anatolian folk dance", "Dancer in traditional costume"],
       "hero.video": "Watch video",
       trust: [{ b: "Turkish cuisine", s: "Vegetarian on request" }, { b: "Family friendly", s: "Babies 0–3 years free" }, { b: "Pay on board", s: "Cash or card · no deposit" }, { b: "Free cancellation", s: "Up to 24 h before" }, { b: "Fast replies", s: "WhatsApp · Every language" }],
@@ -37,6 +44,13 @@
       faq: { 1: { q: "Where do we board?", a: "Usually at Kabataş or Eminönü pier. The exact pier and a map pin come with your WhatsApp confirmation. Please arrive by 20:00." }, 7: { q: "Are drinks included?", a: "Unlimited soft drinks are included. Alcohol is available as a package or from the bar." } }
     },
     tr: {
+      "hero.chip": "Istanbul Dinner Cruise resmi web sitesi",
+      "off.eyebrow": "Resmi Web Sitesi", "off.title": "Doğrudan Istanbul Dinner Cruise'dan rezervasyon yapın",
+      "off.sub": "Burası bizim kendi sitemiz. Talebiniz doğrudan ekibimize gelir; masanızı onaylayan da sorularınızı yanıtlayan da aynı ekiptir.",
+      offList: [{ h: "Baştan sona tek ekip", d: "Akşamınızı hazırlayan kişilerle yazışırsınız." }, { h: "Göndermeden önce net toplam", d: "Masa, içecek ve transfer seçtikçe ekranda toplanır." }, { h: "Değiştirmesi kolay", d: "24 saat öncesine kadar tek mesajla ücretsiz değiştirin veya iptal edin." }],
+      "off.channels": "Resmi kanallarımız", "off.note": "Gelen mesajın bizden olduğundan emin değil misiniz? Bu WhatsApp numarasından bize sorun.",
+      offLabels: { site: "Web sitesi", wa: "WhatsApp ve telefon", ig: "Instagram", lic: "TÜRSAB belge no" },
+      quick: ["Bu akşam", "Yarın"],
       showPhotos: ["Semazen gösterisi", "Anadolu halk dansı", "Geleneksel kostümlü dansçı"],
       "hero.video": "Videoyu izle",
       trust: [{ b: "Türk mutfağı", s: "İsteğe göre vejetaryen" }, { b: "Aileye uygun", s: "0–3 yaş bebekler ücretsiz" }, { b: "Teknede ödeyin", s: "Nakit veya kart · kapora yok" }, { b: "Ücretsiz iptal", s: "24 saat öncesine kadar" }, { b: "Hızlı yanıt", s: "WhatsApp · Her dilde" }],
@@ -70,6 +84,13 @@
       faq: { 1: { q: "Nereden biniyoruz?", a: "Genellikle Kabataş veya Eminönü iskelesinden. Kesin iskele ve konum pini WhatsApp onayıyla gelir. Lütfen 20:00'de iskelede olun." }, 7: { q: "İçecekler dahil mi?", a: "Sınırsız meşrubat dahildir. Alkol paket olarak ya da bardan alınabilir." } }
     },
     de: {
+      "hero.chip": "Die offizielle Website von Istanbul Dinner Cruise",
+      "off.eyebrow": "Offizielle Website", "off.title": "Direkt bei Istanbul Dinner Cruise buchen",
+      "off.sub": "Dies ist unsere eigene Website. Ihre Anfrage geht direkt an unser Team, und dasselbe Team bestätigt Ihren Tisch und beantwortet Ihre Fragen.",
+      offList: [{ h: "Ein Team von Anfang bis Ende", d: "Sie schreiben mit den Menschen, die Ihren Abend vorbereiten." }, { h: "Klarer Gesamtpreis vor dem Absenden", d: "Tisch, Getränke und Transfer werden bei der Auswahl sofort addiert." }, { h: "Einfach zu ändern", d: "Bis 24 Stunden vorher mit einer Nachricht kostenlos ändern oder stornieren." }],
+      "off.channels": "Unsere offiziellen Kanäle", "off.note": "Nicht sicher, ob eine Nachricht von uns stammt? Fragen Sie uns unter dieser WhatsApp-Nummer.",
+      offLabels: { site: "Website", wa: "WhatsApp und Telefon", ig: "Instagram", lic: "TÜRSAB-Lizenznr." },
+      quick: ["Heute Abend", "Morgen"],
       showPhotos: ["Tanzender Derwisch", "Anatolischer Volkstanz", "Tänzerin in traditioneller Tracht"],
       "hero.video": "Video ansehen",
       trust: [{ b: "Türkische Küche", s: "Vegetarisch auf Wunsch" }, { b: "Familienfreundlich", s: "Babys 0–3 Jahre gratis" }, { b: "Zahlung an Bord", s: "Bar oder Karte · keine Anzahlung" }, { b: "Kostenlos stornieren", s: "Bis 24 h vorher" }, { b: "Schnelle Antwort", s: "WhatsApp · In jeder Sprache" }],
@@ -103,6 +124,13 @@
       faq: { 1: { q: "Wo steigen wir ein?", a: "Meist am Anleger Kabataş oder Eminönü. Genauer Anleger und Kartenpunkt kommen mit der WhatsApp-Bestätigung. Bitte bis 20:00 da sein." }, 7: { q: "Sind Getränke inklusive?", a: "Softdrinks unbegrenzt. Alkohol als Paket oder an der Bar." } }
     },
     ru: {
+      "hero.chip": "Официальный сайт Istanbul Dinner Cruise",
+      "off.eyebrow": "Официальный сайт", "off.title": "Бронируйте напрямую у Istanbul Dinner Cruise",
+      "off.sub": "Это наш собственный сайт. Ваш запрос приходит сразу нашей команде, и та же команда подтверждает столик и отвечает на вопросы.",
+      offList: [{ h: "Одна команда от начала до конца", d: "Вы переписываетесь с теми, кто готовит ваш вечер." }, { h: "Точная сумма до отправки", d: "Столик, напитки и трансфер сразу суммируются на экране." }, { h: "Легко изменить", d: "Бесплатное изменение или отмена за 24 часа, одним сообщением." }],
+      "off.channels": "Наши официальные каналы", "off.note": "Не уверены, что сообщение от нас? Спросите нас по этому номеру WhatsApp.",
+      offLabels: { site: "Сайт", wa: "WhatsApp и телефон", ig: "Instagram", lic: "Лицензия TÜRSAB №" },
+      quick: ["Сегодня", "Завтра"],
       showPhotos: ["Кружащийся дервиш", "Анатолийский народный танец", "Танцовщица в традиционном костюме"],
       "hero.video": "Смотреть видео",
       trust: [{ b: "Турецкая кухня", s: "Вегетарианское по запросу" }, { b: "Для всей семьи", s: "Дети 0–3 лет бесплатно" }, { b: "Оплата на борту", s: "Наличные или карта · без депозита" }, { b: "Бесплатная отмена", s: "За 24 ч" }, { b: "Быстрый ответ", s: "WhatsApp · На любом языке" }],
@@ -136,6 +164,13 @@
       faq: { 1: { q: "Где посадка?", a: "Обычно на причале Кабаташ или Эминёню. Точный причал и метку на карте пришлём с подтверждением в WhatsApp. Приходите к 20:00." }, 7: { q: "Напитки включены?", a: "Безлимитные безалкогольные напитки включены. Алкоголь пакетом или в баре." } }
     },
     es: {
+      "hero.chip": "El sitio web oficial de Istanbul Dinner Cruise",
+      "off.eyebrow": "Sitio web oficial", "off.title": "Reserva directamente con Istanbul Dinner Cruise",
+      "off.sub": "Este es nuestro propio sitio web. Tu solicitud llega directamente a nuestro equipo, que confirma tu mesa y responde a tus preguntas.",
+      offList: [{ h: "Un solo equipo de principio a fin", d: "Escribes a las personas que preparan tu noche." }, { h: "Total claro antes de enviar", d: "Mesa, bebidas y traslado se suman en pantalla mientras eliges." }, { h: "Fácil de cambiar", d: "Cambia o cancela gratis hasta 24 horas antes con un solo mensaje." }],
+      "off.channels": "Nuestros canales oficiales", "off.note": "¿No sabes si un mensaje es nuestro? Pregúntanos en este número de WhatsApp.",
+      offLabels: { site: "Sitio web", wa: "WhatsApp y teléfono", ig: "Instagram", lic: "Licencia TÜRSAB n.º" },
+      quick: ["Esta noche", "Mañana"],
       showPhotos: ["Derviche giróvago", "Danza folclórica de Anatolia", "Bailarina con traje tradicional"],
       "hero.video": "Ver vídeo",
       trust: [{ b: "Cocina turca", s: "Vegetariano a petición" }, { b: "Para familias", s: "Bebés de 0–3 años gratis" }, { b: "Pago a bordo", s: "Efectivo o tarjeta · sin depósito" }, { b: "Cancelación gratis", s: "Hasta 24 h antes" }, { b: "Respuesta rápida", s: "WhatsApp · En cualquier idioma" }],
@@ -169,6 +204,13 @@
       faq: { 1: { q: "¿Dónde embarcamos?", a: "Normalmente en el muelle de Kabataş o Eminönü. El muelle exacto y la ubicación llegan con tu confirmación de WhatsApp. Llega antes de las 20:00." }, 7: { q: "¿Las bebidas están incluidas?", a: "Refrescos ilimitados incluidos. El alcohol va en paquete o en el bar." } }
     },
     ar: {
+      "hero.chip": "الموقع الرسمي لـ Istanbul Dinner Cruise",
+      "off.eyebrow": "الموقع الرسمي", "off.title": "احجز مباشرة مع Istanbul Dinner Cruise",
+      "off.sub": "هذا موقعنا الخاص. يصل طلبك مباشرة إلى فريقنا، والفريق نفسه يؤكد طاولتك ويجيب عن أسئلتك.",
+      offList: [{ h: "فريق واحد من البداية إلى النهاية", d: "تتواصل مع الأشخاص الذين يجهزون أمسيتك." }, { h: "مجموع واضح قبل الإرسال", d: "تُجمع الطاولة والمشروبات والنقل على الشاشة أثناء اختيارك." }, { h: "تغيير سهل", d: "غيّر أو ألغِ مجاناً حتى 24 ساعة قبل الموعد برسالة واحدة." }],
+      "off.channels": "قنواتنا الرسمية", "off.note": "لست متأكداً أن الرسالة منا؟ اسألنا على رقم الواتساب هذا.",
+      offLabels: { site: "الموقع", wa: "واتساب والهاتف", ig: "إنستغرام", lic: "رقم ترخيص TÜRSAB" },
+      quick: ["الليلة", "غداً"],
       showPhotos: ["الدراويش المولوية", "رقص شعبي أناضولي", "راقصة بزي تقليدي"],
       "hero.video": "شاهد الفيديو",
       trust: [{ b: "مطبخ تركي", s: "نباتي عند الطلب" }, { b: "مناسب للعائلات", s: "الأطفال 0–3 سنوات مجاناً" }, { b: "الدفع على القارب", s: "نقداً أو بطاقة · بدون عربون" }, { b: "إلغاء مجاني", s: "حتى 24 ساعة" }, { b: "رد سريع", s: "واتساب · بكل اللغات" }],

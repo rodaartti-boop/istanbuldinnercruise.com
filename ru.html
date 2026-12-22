@@ -213,12 +213,11 @@
 <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
 <script>(function(){var p=Math.max(innerWidth*.015,12),w=Math.min(1320,innerWidth-2*p);document.documentElement.style.setProperty("--wz",Math.max(1,w/1200).toFixed(4))})()</script>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261222a">
+<link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/marcellus-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261222b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -243,8 +242,8 @@
 <a class="promo" href="/ru/tours/new-years-eve-gala/" id="promo" onclick="if(document.documentElement.lang==='tr')this.href='/yilbasi-bogaz-turu/'"><span class="spark">✦</span> <span data-i18n="promo">Новогодний гала-ужин 2026 на Босфоре.</span> <b data-i18n="promo.cta">Смотреть столики →</b></a>
 
 <header class="top" id="top">
-  <a class="brand" href="#home" aria-label="Istanbul Dinner Cruise"><img class="logo" src="img/logo-96.png" width="48" height="48" alt=""><span>Istanbul <b>Dinner Cruise</b></span></a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="#cruise">Круиз</a><a href="/ru/tours/">Туры</a><a href="#menu">Меню</a><a href="#boat">Корабль</a><a href="#show">Шоу</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="/blog/ru/">Блог</a></nav>
+  <a class="brand" href="#home" aria-label="Istanbul Dinner Cruise"><img class="logo" src="img/logo-96.png" width="48" height="48" alt=""><span>Istanbul <b>Dinner Cruise</b><small data-i18n="off.eyebrow">Официальный сайт</small></span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="#cruise">Круиз</a><a href="/ru/tours/">Туры</a><a href="#menu">Меню</a><a href="#boat">Корабль</a><a href="#show">Шоу</a><a href="#gallery">Галерея</a><a href="#reviews" hidden="">Отзывы</a><a href="#faq">Вопросы</a><a href="/blog/ru/">Блог</a></nav>
   <div class="tools">
     <label class="sr" for="cur">Currency</label>
     <select id="cur" class="sel"><option value="EUR" selected="">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="TRY">TRY</option></select>
@@ -309,7 +308,7 @@
   <div class="hero-video" id="heroVideo" style="background:#0a1730 url(img/hero.jpg) center/cover"></div>
   <div class="hero-in">
     <div class="hero-copy">
-      <p class="chip"><svg><use href="#i-check"></use></svg><span data-i18n="hero.chip">Каждый вечер круглый год · 3 часа на Босфоре</span></p>
+      <p class="chip"><svg><use href="#i-shield"></use></svg><span data-i18n="hero.chip">Официальный сайт Istanbul Dinner Cruise</span></p>
       <h1 data-i18n="hero.title">Круиз с ужином по Босфору: ужин, живое шоу и огни Стамбула на обоих берегах</h1>
       <p class="lead" data-i18n="hero.lead">Турецкий ужин, народные танцы и танец живота на сцене, а мимо вашего столика проплывают дворцы и мосты двух континентов.</p>
       <p class="hero-price"><span data-i18n="sticky.from">от</span> <b data-price="adult">€30</b> <small data-i18n="per.adult">со взрослого</small></p>
@@ -325,6 +324,7 @@
     <form class="planner" id="planner" novalidate="">
       <div class="pl-h"><div><h2 data-i18n="plan.title">Спланируйте вечер</h2><p data-i18n="tag.instant">Подтверждение в WhatsApp</p></div><span class="tag" data-i18n="tag.nopre">Без предоплаты</span></div>
       <label class="f"><span data-i18n="f.date">Дата</span><input type="date" id="q-date"></label>
+      <div class="quick" data-quick=""></div>
       <div class="row2">
         <div class="f"><span data-i18n="f.adults">Взрослые</span><div class="step box" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
         <div class="f"><span data-i18n="f.kids">Дети</span><div class="step box" data-k="kids"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
@@ -359,6 +359,24 @@
         <div class="row-btns pk-btns"><button class="btn big" type="button" data-open="night">Забронировать</button><a class="btn big ghost" href="#" data-wa="">Задать вопрос</a></div>
       </div>
     </div></div>
+  </div>
+</section>
+
+<!-- OFFICIAL SITE: book direct + official channels (texts in js/content.js, "off.*") -->
+<section class="band tile" id="official">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow" data-i18n="off.eyebrow">Официальный сайт</p>
+      <h2 class="h" data-i18n="off.title">Бронируйте напрямую у Istanbul Dinner Cruise</h2>
+      <p class="sub" data-i18n="off.sub">Это наш собственный сайт. Ваш запрос приходит сразу нашей команде, и та же команда подтверждает столик и отвечает на вопросы.</p>
+      <ul class="off-list" id="offList"><li><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b>Одна команда от начала до конца</b><span>Вы переписываетесь с теми, кто готовит ваш вечер.</span></div></li><li><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b>Точная сумма до отправки</b><span>Столик, напитки и трансфер сразу суммируются на экране.</span></div></li><li><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b>Легко изменить</b><span>Бесплатное изменение или отмена за 24 часа, одним сообщением.</span></div></li></ul>
+    </div>
+    <div class="off-card">
+      <div class="off-h"><img class="logo" src="img/logo-192.png" width="64" height="64" alt="" loading="lazy"><div><b>Istanbul Dinner Cruise</b><small data-i18n="off.channels">Наши официальные каналы</small></div></div>
+      <dl id="offChannels"><div><svg aria-hidden="true"><use href="#i-shield"></use></svg><dt>Сайт</dt><dd><bdi>istanbuldinnercruise.com</bdi></dd></div><div><svg aria-hidden="true"><use href="#i-phone"></use></svg><dt>WhatsApp и телефон</dt><dd><a href="tel:+905414885188"><bdi>+90 541 488 51 88</bdi></a></dd></div><div><svg aria-hidden="true"><use href="#i-ig"></use></svg><dt>Instagram</dt><dd><a href="https://www.instagram.com/istanbul_dinnercruise/" target="_blank" rel="noopener"><bdi>@istanbul_dinnercruise</bdi></a></dd></div><div><svg aria-hidden="true"><use href="#i-card"></use></svg><dt>Лицензия TÜRSAB №</dt><dd><a href="https://www.tursab.org.tr/registered-travel-agencies" target="_blank" rel="noopener">14210</a></dd></div></dl>
+      <p class="off-note" data-i18n="off.note">Не уверены, что сообщение от нас? Спросите нас по этому номеру WhatsApp.</p>
+      <a class="btn" href="#" data-wa=""><svg><use href="#i-wa"></use></svg><span data-i18n="hero.ask">Спросить в WhatsApp</span></a>
+    </div>
   </div>
 </section>
 
@@ -429,11 +447,11 @@
 </section>
 
 <!-- REVIEWS -->
-<section class="band tile" id="reviews">
+<section class="band tile" id="reviews" hidden="">
   <div class="wrap">
     <p class="eyebrow" data-i18n="rv.eyebrow">Отзывы</p>
     <h2 class="h" data-i18n="rv.title">Что говорят гости</h2>
-    <div id="rvBody"><div class="rv-empty"><div class="stars big"><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg><svg aria-hidden="true"><use href="#i-star"></use></svg></div><p>Мы собираем первые отзывы. Читайте или оставьте свой на:</p><div class="row-btns"><span class="btn ghost off">Отзывы Google</span><span class="btn ghost off">Tripadvisor</span></div></div></div>
+    <div id="rvBody"></div>
   </div>
 </section>
 
@@ -485,11 +503,11 @@
 <footer class="foot">
   <div class="wrap fgrid">
     <div>
-      <a class="brand" href="#home"><img class="logo" src="img/logo-192.png" width="72" height="72" alt="" loading="lazy"><span>Istanbul <b>Dinner Cruise</b></span></a>
+      <a class="brand" href="#home"><img class="logo" src="img/logo-192.png" width="72" height="72" alt="" loading="lazy"><span>Istanbul <b>Dinner Cruise</b><small data-i18n="off.eyebrow">Официальный сайт</small></span></a>
       <p data-i18n="ft.about">Ужин-круизы по Босфору с живым шоу, каждый вечер круглый год.</p>
     </div>
     <div><h4 data-i18n="ft.explore">Разделы</h4><nav class="fl" aria-label="Footer">
-      <a href="#cruise" data-i18n="nav.cruise">Круиз</a><a href="#menu" data-i18n="nav.menu">Меню</a><a href="#boat" data-i18n="nav.boat">Корабль</a><a href="#show" data-i18n="nav.show">Шоу</a><a href="#gallery" data-i18n="nav.gallery">Галерея</a><a href="#reviews" data-i18n="nav.reviews">Отзывы</a><a href="#nye" data-i18n="nav.nye">Новый год</a><a href="#faq" data-i18n="nav.faq">Вопросы</a><a href="/yemekli-bogaz-turu/" lang="tr">Yemekli Boğaz Turu (Türkçe)</a><a href="/blog/ru/">Blog</a><a href="/new-years-eve-bosphorus-cruise/">New Year's Eve Cruise 2026</a>
+      <a href="#cruise" data-i18n="nav.cruise">Круиз</a><a href="#menu" data-i18n="nav.menu">Меню</a><a href="#boat" data-i18n="nav.boat">Корабль</a><a href="#show" data-i18n="nav.show">Шоу</a><a href="#gallery" data-i18n="nav.gallery">Галерея</a><a href="#reviews" data-i18n="nav.reviews" hidden="">Отзывы</a><a href="#nye" data-i18n="nav.nye">Новый год</a><a href="#faq" data-i18n="nav.faq">Вопросы</a><a href="/yemekli-bogaz-turu/" lang="tr">Yemekli Boğaz Turu (Türkçe)</a><a href="/blog/ru/">Blog</a><a href="/new-years-eve-bosphorus-cruise/">New Year's Eve Cruise 2026</a>
     </nav></div>
     <div><h4>Путеводитель</h4><nav class="fl" aria-label="Путеводитель">
       <a href="/ru/tours/">Все туры</a><a href="/blog/ru/bogaz-turu-fiyatlari/">Цены на прогулки по Босфору 2026</a><a href="/blog/ru/istanbul-bogaz-turu-rehberi/">Прогулка по Босфору</a><a href="/blog/ru/is-a-bosphorus-cruise-worth-it/">Стоит ли прогулка по Босфору?</a><a href="/blog/ru/bosphorus-cruise-at-night/">Босфор ночью</a><a href="/blog/ru/bogaz-turu-nereden-kalkar/">Откуда отправляются прогулки по Босфору</a><a href="/blog/ru/teknede-evlilik-teklifi-dogum-gunu/">Предложение, день рождения или годовщина на Босфоре</a><a href="/blog/ru/things-to-do-in-istanbul-at-night/">Чем заняться в Стамбуле вечером</a><a href="/blog/ru/turkish-night-show-istanbul/">Турецкая ночь в Стамбуле</a><a href="/blog/ru/bosphorus-dinner-cruise-tips/">Круиз с ужином по Босфору</a>
@@ -526,6 +544,7 @@
     <section class="pane" data-pane="0">
       <div class="seg" id="product"><button type="button" data-v="night" class="on">Ужин и шоу на Босфоре</button><button type="button" data-v="nye" class="">Новогодний гала</button></div>
       <label class="f"><span data-i18n="f.date">Дата</span><input type="date" id="b-date"></label>
+      <div class="quick" data-quick=""></div>
       <div class="ctrs">
         <div class="ctr"><span><b data-i18n="f.adults">Взрослые</b><small data-i18n="f.adults.n">от 12 лет</small></span><div class="step" data-k="adults"><button type="button" data-d="-1" aria-label="−">−</button><output>2</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
         <div class="ctr"><span><b data-i18n="f.kids">Дети</b><small data-i18n="f.kids.n">4–11 лет</small></span><div class="step" data-k="kids"><button type="button" data-d="-1" aria-label="−">−</button><output>0</output><button type="button" data-d="1" aria-label="+">+</button></div></div>
@@ -579,11 +598,13 @@
 <script src="js/i18n.js?v=20261221y"></script>
 <script src="js/i18n-more.js?v=20261221y"></script>
 <script src="js/i18n-es.js?v=20261221y"></script>
-<script src="js/content.js?v=20261212d"></script>
+<script src="js/content.js?v=20261222b"></script>
 <script src="js/price.js?v=20261212d"></script>
 <script src="js/geo.js?v=20261212d"></script>
 <script src="js/art.js?v=20261212d"></script>
-<script src="js/data.js?v=20261221r"></script>
+<script src="js/data.js?v=20261222b"></script>
+
+
 
 
 </body>

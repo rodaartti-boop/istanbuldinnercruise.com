@@ -627,3 +627,89 @@ a.rv-plat:hover{border-color:var(--gold)}
 .rv-stats .rv-src{display:block}
 .stars.part svg{flex:none}
 @media (max-width:600px){.rv-plat{min-width:0;flex:1 1 140px;padding:12px 14px;column-gap:8px}#reviews .rv-plat b{font-size:32px}.rv-plats .rv-nav{flex-basis:100%;justify-content:flex-end}.rv-stats .stars.part svg{width:15px;height:15px}}
+
+/* ==========================================================================
+   Official & premium look (20261222): navy and champagne gold, own fonts.
+   To go back to the red look, delete this block.
+   ========================================================================== */
+@font-face{font-family:Figtree;font-weight:400 800;font-display:optional;src:url(../fonts/figtree-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:400 800;font-display:optional;src:url(../fonts/figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:Marcellus;font-weight:400;font-display:optional;src:url(../fonts/marcellus-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Marcellus;font-weight:400;font-display:optional;src:url(../fonts/marcellus-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+:root{
+  --gold:#e6c57e;--gold2:#cfa352;
+  --red:light-dark(#85601a,#e6c57e);--redd:light-dark(#6d4e13,#f0d69c);   /* accent: eyebrows, links, icons */
+  --paper2:light-dark(#f7f4ed,#0f1f3a);
+  --line:light-dark(#e4dfd3,#22375e);
+  --goldbtn:linear-gradient(180deg,#eed79d,#d2a656);
+}
+.btn{background:var(--goldbtn);color:var(--night)}
+.btn:where(:hover){background:linear-gradient(180deg,#f5e3b5,#ddb365)}
+.btn.wa,.btn.tg,.btn.dark{color:#fff}
+.btn.wa{background:#15803d}.btn.wa:hover{background:#116932}
+.btn.dark,:root[data-theme=dark] .btn.dark{background:var(--goldbtn);color:var(--night)}
+.watch-i,.play{background:var(--goldbtn)}
+.watch-i svg,.play svg{fill:var(--night)}
+.watch-i::before{border-color:rgb(230 197 126 / .45)}
+.play{box-shadow:0 0 0 12px rgb(230 197 126 / .25),0 14px 30px rgb(0 0 0 / .35)}
+.badge,.num{background:var(--night);color:var(--gold)}
+.badge.alt{background:#fff;color:var(--night)}
+.ai{background:var(--paper2)}
+.opt.on{background:light-dark(#fbf6ea,#1c2c4c)}
+.err{color:light-dark(#b3261e,#ffb4ab)}
+.promo{background:var(--night);border-bottom:1px solid rgb(230 197 126 / .35)}
+.promo b{color:var(--gold)}
+.final{background:radial-gradient(ellipse at 50% 0,#1f3a68,var(--night) 70%);border-bottom:1px solid rgb(230 197 126 / .3)}
+.final .light,.contact-line{color:#c3cde2}
+.final .btn:not(.glass){background:var(--goldbtn);color:var(--night)}
+
+/* "Official website" under the name, top bar and footer */
+.brand span{line-height:1.15}
+.brand small{display:block;margin-top:4px;font:600 11.5px/1 Figtree,system-ui,sans-serif;color:#c3cde2}
+
+/* hero: main button visible without scrolling, facts as a plain line */
+.hero{padding-top:clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(30px,2.9vw,40px);line-height:1.12;margin-bottom:16px}
+.chip{margin-bottom:18px;background:rgb(10 23 48 / .55);border-color:rgb(230 197 126 / .5)}
+.hero-price{margin-top:18px}
+.hero-info{gap:6px 18px}
+.hero-info li{padding:0;background:none;border:0}
+.hero-cta .btn.big,.hero-cta .watch{min-height:52px;font-size:16px}
+.hero-cta .btn.big{padding:0 22px}
+.hero-cta .watch{padding-inline:7px 18px}
+
+/* quick dates */
+.quick{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin-top:-6px}
+.quick button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.quick button:hover{border-color:var(--gold2)}
+.quick button[aria-pressed=true]{background:var(--night);border-color:var(--gold2);color:var(--gold)}
+
+/* official site section */
+.off-list{list-style:none;padding:0;margin:var(--gap) 0 0;display:grid;gap:18px}
+.off-list li{display:flex;gap:14px}
+.off-list svg{width:22px;height:22px;flex:none;color:var(--red);margin-top:3px}
+.off-list b{display:block;font-size:17px}
+.off-list span{color:var(--mute)}
+.off-card{background:var(--night);color:#fff;border:1px solid rgb(230 197 126 / .45);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
+.off-h{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid rgb(230 197 126 / .3)}
+.off-h .logo{border-radius:50%;flex:none}
+.off-h b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:24px;line-height:1.2}
+.off-h small{color:var(--gold);font-size:15px}
+.off-card dl{margin:8px 0 0}
+.off-card dl>div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgb(255 255 255 / .1)}
+.off-card dl svg{width:20px;height:20px;color:var(--gold)}
+.off-card dt{color:#c3cde2;font-size:15px}
+.off-card dd{margin:0;font-weight:600;text-align:end;overflow-wrap:anywhere}
+.off-note{color:#c3cde2;font-size:15px;margin:16px 0 18px}
+.off-card .btn{width:100%}
+@media (max-width:600px){
+  .brand small{font-size:10.5px;margin-top:3px}
+  .off-card dl>div{grid-template-columns:22px minmax(0,1fr)}
+  .off-card dd{grid-column:2;text-align:start;margin-top:-10px}
+}
+.foot .brand .logo{width:56px;height:56px}
+.foot .brand{gap:12px;font-size:17px}
+.fine.light{color:#c3cde2}
+#guide-en p:not(.eyebrow){margin-top:16px;color:var(--mute);max-width:78ch}
+.trust span{color:#5b6474}
+.feat li{color:light-dark(#0f6b71,#4cc3c9)}
