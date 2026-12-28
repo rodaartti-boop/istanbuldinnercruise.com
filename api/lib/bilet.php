@@ -7,6 +7,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/boot.php';
 require_once __DIR__ . '/price.php';
+require_once __DIR__ . '/voucher.php';
 
 const BILET_SITE = 'https://www.istanbuldinnercruise.com';
 const BILET_LANGS = ['en', 'tr', 'de', 'ru', 'es', 'ar'];
@@ -196,33 +197,41 @@ function bilet_rows(array $st, array $S, string $lang): array {
   return $rows;
 }
 
+/* Everything the voucher (api/lib/voucher.php) needs. $kind: confirm | reminder | page */
+function bilet_voucher_data(array $st, array $S, string $kind): array {
+  $lang = bilet_lang($st); $b = $st['b'];
+  if (!isset(VOUCHER_T[$lang])) $lang = 'en';
+  $p = null; foreach ((array)($S['products'] ?? []) as $x) if (is_array($x) && ($x['id'] ?? '') === ($b['product'] ?? '')) { $p = $x; break; }
+  $tm = is_array($p['times'] ?? null) ? $p['times'] : [];
+  $ok = fn($t) => is_string($t) && preg_match('/^([01]?\d|2[0-3]):[0-5]\d$/', $t) ? $t : '';
+  $dep = $ok($tm['departure'] ?? '') ?: bilet_time($st, $S, $lang);
+  $board = $ok($tm['boarding'] ?? '') ?: ($dep ? voucher_hm($dep, -60) : '');
+  $money = fn($x) => '€' . rtrim(rtrim(number_format((float)$x, 2, '.', ''), '0'), '.');
+  $total = ($st['totalEur'] ?? null) !== null ? (float)$st['totalEur'] : null;
+  $paidEur = 0.0; $paid = (string)($st['paid'] ?? '');
+  if ($paid !== '' && preg_match('/^([\d.]+)\s*EUR/', $paid, $m)) $paidEur = (float)$m[1];
+  $due = $total === null ? '' : ($paid !== '' && $paidEur === 0.0 ? '' : $money(max(0, $total - $paidEur)));
+  $url = bilet_url($st['ref']);
+  return ['ref' => $st['ref'], 'status' => (string)($st['status'] ?? ''), 'lang' => $lang, 'kind' => $kind,
+    'name' => trim((string)($b['name'] ?? '')), 'adults' => (int)($b['adults'] ?? 0), 'kids' => (int)($b['kids'] ?? 0), 'babies' => (int)($b['babies'] ?? 0),
+    'tour' => bilet_product_name($st, $S, $lang), 'date' => (string)($b['date'] ?? ''), 'departure' => $dep, 'boarding' => $board, 'back' => $ok($tm['back'] ?? ''),
+    'table' => in_array($b['table'] ?? '', IDC_TABLES, true) ? $b['table'] : 'std', 'drinks' => (!empty($p['drinks']) && ($b['drinks'] ?? '') === 'alc') ? 'alc' : '',
+    'cake' => !empty($b['cake']), 'note' => '', 'transfer' => !empty($b['transfer']), 'area' => (string)($b['area'] ?? ''), 'hotel' => (string)($b['hotel'] ?? ''),
+    'pickup' => (string)($st['pickup'] ?? ''), 'meet' => (string)($S['address'] ?? 'Istanbul'), 'map' => '',
+    'total' => $total === null ? '' : $money($total), 'paid' => $paid, 'due' => $due !== '' ? $due : '—', 'included' => [],
+    'url' => $url, 'qr' => $kind === 'page' ? '/bilet.php?r=' . $st['ref'] . '&k=' . bilet_sig($st['ref']) . '&png=1' : $url . '&png=1',
+    'wa' => bilet_wa($S), 'phone' => (string)($S['phone'] ?? ''), 'email' => (string)($S['email'] ?? ''), 'license' => (string)($S['license'] ?? ''),
+    'logo' => ($kind === 'page' ? '' : BILET_SITE) . '/img/logo-96.png'];
+}
+
 function bilet_html(string $kind, array $st, array $S): array {
-  $lang = bilet_lang($st); $T = fn($k) => bilet_t($lang, $k); $e = 'bilet_e';
-  $name = trim((string)($st['b']['name'] ?? '')); $first = explode(' ', $name)[0] ?: $name;
-  $tour = bilet_product_name($st, $S, $lang); $date = bilet_dmy((string)($st['b']['date'] ?? ''));
-  $subj = strtr($T($kind === 'confirm' ? 'subjC' : 'subjR'), ['{tour}' => $tour, '{date}' => $date, '{ref}' => $st['ref']]);
-  $hi = strtr($T($kind === 'confirm' ? 'hiC' : 'hiR'), ['{name}' => $first]);
-  $url = bilet_url($st['ref']); $qr = $url . '&png=1';
-  $rows = bilet_rows($st, $S, $lang);
-  $wa = bilet_wa($S); $waUrl = $wa ? "https://wa.me/$wa" : '';
-  $pier = strtr($T('pier'), ['{address}' => (string)($S['address'] ?? 'Istanbul')]);
-  $pay = empty($st['paid']) ? $T('payBoard') : '';
-  $dir = $lang === 'ar' ? 'rtl' : 'ltr'; $al = $lang === 'ar' ? 'right' : 'left';
-  $tr = implode('', array_map(fn($r) => '<tr><td style="padding:7px 0;color:#5b6676;width:42%;vertical-align:top">' . $e($r[0]) . '</td><td style="padding:7px 0;font-weight:600;color:#0e2a47">' . $e($r[1]) . '</td></tr>', $rows));
-  $html = '<!DOCTYPE html><html lang="' . $lang . '" dir="' . $dir . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . $e($subj) . '</title></head>'
-    . '<body style="margin:0;background:#f3f1ec;font-family:Arial,Helvetica,sans-serif;color:#1d2733">'
-    . '<div style="max-width:560px;margin:0 auto;padding:24px 14px">'
-    . '<div style="background:#0e2a47;color:#fff;border-radius:14px 14px 0 0;padding:20px 24px;text-align:' . $al . '"><img src="' . BILET_SITE . '/img/logo-96.png" width="48" height="48" alt="" style="vertical-align:middle;border-radius:50%;margin-inline-end:10px"><span style="font-size:19px;font-weight:bold;vertical-align:middle">Istanbul Dinner Cruise</span></div>'
-    . '<div style="background:#fff;border-radius:0 0 14px 14px;padding:24px;text-align:' . $al . '">'
-    . '<p style="font-size:17px;line-height:1.5;margin:0 0 18px">' . $e($hi) . '</p>'
-    . '<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">' . $tr . '</table>'
-    . '<div style="text-align:center;margin:22px 0 8px"><img src="' . $e($qr) . '" width="200" height="200" alt="QR ' . $e($st['ref']) . '" style="display:inline-block"><p style="margin:8px 0 0;color:#5b6676;font-size:14px">' . $e($T('qr')) . '</p>'
-    . '<p style="margin:16px 0 0"><a href="' . $e($url) . '" style="display:inline-block;background:#c0392b;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">' . $e($T('view')) . '</a></p></div>'
-    . '<p style="font-size:14px;line-height:1.5;color:#33404f;margin:20px 0 0">' . $e($pier) . ($pay ? '<br>' . $e($pay) : '') . '</p>'
-    . ($waUrl ? '<p style="font-size:14px;line-height:1.5;color:#33404f;margin:12px 0 0">' . $e($T('help')) . ' <a href="' . $e($waUrl) . '" style="color:#1f9d55;font-weight:bold" dir="ltr">+' . $e($wa) . '</a></p>' : '')
-    . '</div><p style="text-align:center;color:#8a93a0;font-size:12px;margin:14px 0">istanbuldinnercruise.com' . (!empty($S['license']) ? ' · TÜRSAB ' . $e((string)$S['license']) : '') . '</p></div></body></html>';
-  $text = $hi . "\n\n" . implode("\n", array_map(fn($r) => $r[0] . ': ' . $r[1], $rows)) . "\n\n" . $T('view') . ': ' . $url . "\n\n" . $pier . ($pay ? "\n" . $pay : '')
-    . ($waUrl ? "\n\n" . $T('help') . ' ' . $waUrl : '') . "\n\nIstanbul Dinner Cruise · istanbuldinnercruise.com\n";
+  $lang = bilet_lang($st); $T = fn($k) => bilet_t($lang, $k);
+  $v = bilet_voucher_data($st, $S, $kind);
+  $subj = strtr($T($kind === 'confirm' ? 'subjC' : 'subjR'), ['{tour}' => $v['tour'], '{date}' => bilet_dmy($v['date']), '{ref}' => $st['ref']]);
+  $html = voucher_html($v);
+  $text = strtr(voucher_t($v['lang'], $kind === 'reminder' ? 'hiR' : 'hi'), ['{name}' => $v['name']]) . "\n\n"
+    . implode("\n", array_map(fn($r) => $r[0] . ': ' . $r[1], bilet_rows($st, $S, $lang))) . "\n\n"
+    . voucher_t($v['lang'], 'view') . ': ' . $v['url'] . "\n\n" . ($v['wa'] ? 'WhatsApp: https://wa.me/' . $v['wa'] . "\n" : '') . "Istanbul Dinner Cruise · istanbuldinnercruise.com\n";
   return [$subj, $html, $text];
 }
 

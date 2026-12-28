@@ -200,6 +200,46 @@
                 ]
               },
               {
+                "name": "times",
+                "label": "Voucher saatleri",
+                "widget": "object",
+                "collapsed": true,
+                "required": false,
+                "hint": "Misafire giden voucher'da görünür. Boş bırakılan saat gösterilmez. Kalkış boşsa üstteki 'Ne zaman / süre' yazısındaki saat kullanılır, biniş de kalkıştan 1 saat önce sayılır.",
+                "fields": [
+                  {
+                    "name": "boarding",
+                    "label": "Biniş (ör. 20:00)",
+                    "widget": "string",
+                    "required": false,
+                    "pattern": [
+                      "^([01]?\\d|2[0-3]):[0-5]\\d$",
+                      "SS:DD biçiminde yazın"
+                    ]
+                  },
+                  {
+                    "name": "departure",
+                    "label": "Kalkış (ör. 21:00)",
+                    "widget": "string",
+                    "required": false,
+                    "pattern": [
+                      "^([01]?\\d|2[0-3]):[0-5]\\d$",
+                      "SS:DD biçiminde yazın"
+                    ]
+                  },
+                  {
+                    "name": "back",
+                    "label": "İskeleye dönüş (ör. 23:45)",
+                    "widget": "string",
+                    "required": false,
+                    "pattern": [
+                      "^([01]?\\d|2[0-3]):[0-5]\\d$",
+                      "SS:DD biçiminde yazın"
+                    ]
+                  }
+                ]
+              },
+              {
                 "name": "description",
                 "label": "Açıklama",
                 "widget": "object",

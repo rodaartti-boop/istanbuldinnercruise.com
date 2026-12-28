@@ -589,7 +589,7 @@
     ],
     "products[]": [
       ["Genel", "", ["id", "slug", "active", "type", "date"]],
-      ["Adı ve anlatımı", "", ["name", "badge", "when", "description", "features", "showMenu"]],
+      ["Adı ve anlatımı", "", ["name", "badge", "when", "times", "description", "features", "showMenu"]],
       ["Fotoğraflar", "", ["photos"]],
       ["Fiyatlar", "", ["prices", "tables", "drinks", "transfer"]],
       ["Tur sayfası ve Google", "", ["content", "seo", "links"]]

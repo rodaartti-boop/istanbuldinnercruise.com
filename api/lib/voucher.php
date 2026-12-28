@@ -17,7 +17,7 @@ const VOUCHER_T = [
     'k1' => 'Please be at the pier by {t}.', 'k2' => 'Smart casual. Evenings on the water can be cool, bring a light jacket.',
     'k3' => 'Free cancellation or date change up to 24 hours before departure: just message us.', 'k4' => 'Vegetarian, vegan or gluten-free menu? Tell us before the day.',
     'help' => 'Questions or changes', 'view' => 'Open the voucher online', 'print' => 'Print or save as PDF', 'yes' => 'Yes',
-    'ad' => 'adult|adults', 'kid' => 'child|children', 'baby' => 'baby|babies', 'std' => 'Standard', 'win' => 'Window table', 'vip' => 'VIP table by the stage',
+    'ad' => 'adult|adults', 'kid' => 'child|children', 'baby' => 'baby|babies', 'std' => 'Standard table', 'win' => 'Window table', 'vip' => 'VIP table by the stage',
     'soft' => 'Unlimited soft drinks', 'alc' => 'Alcohol package', 'lic' => 'TÜRSAB licence', 'days' => 'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday',
     'months' => 'January|February|March|April|May|June|July|August|September|October|November|December', 'dfmt' => '{wd}, {d} {m} {y}'],
   'tr' => ['voucher' => 'Voucher', 'no' => 'Voucher no', 'ok' => 'Onaylandı', 'cancelled' => 'İptal edildi', 'pending' => 'Henüz onaylanmadı',
@@ -32,9 +32,45 @@ const VOUCHER_T = [
     'k1' => 'Lütfen saat {t}\'e kadar iskelede olun.', 'k2' => 'Şık ama rahat giyinin. Deniz akşamları serin olabilir, ince bir ceket alın.',
     'k3' => 'Kalkıştan 24 saat öncesine kadar ücretsiz iptal ya da tarih değişikliği: bize yazmanız yeterli.', 'k4' => 'Vejetaryen, vegan ya da glütensiz menü mü istiyorsunuz? Turdan önce haber verin.',
     'help' => 'Soru ve değişiklikler', 'view' => 'Voucher\'ı internette açın', 'print' => 'Yazdır ya da PDF kaydet', 'yes' => 'Evet',
-    'ad' => 'yetişkin|yetişkin', 'kid' => 'çocuk|çocuk', 'baby' => 'bebek|bebek', 'std' => 'Standart', 'win' => 'Cam kenarı masa', 'vip' => 'Sahne önü VIP masa',
+    'ad' => 'yetişkin|yetişkin', 'kid' => 'çocuk|çocuk', 'baby' => 'bebek|bebek', 'std' => 'Standart masa', 'win' => 'Cam kenarı masa', 'vip' => 'Sahne önü VIP masa',
     'soft' => 'Sınırsız meşrubat', 'alc' => 'Alkollü paket', 'lic' => 'TÜRSAB belge no', 'days' => 'Pazar|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi',
     'months' => 'Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık', 'dfmt' => '{d} {m} {y}, {wd}'],
+  'de' => ['voucher' => 'Voucher', 'no' => 'Voucher-Nr.', 'ok' => 'Bestätigt', 'cancelled' => 'Storniert', 'pending' => 'Noch nicht bestätigt',
+    'hi' => 'Hallo {name}, Ihr Tisch ist reserviert. Bitte zeigen Sie diesen Voucher beim Einsteigen.', 'hiR' => 'Hallo {name}, bis morgen Abend! Hier ist Ihr Voucher.',
+    'boarding' => 'Einstieg', 'departure' => 'Abfahrt', 'back' => 'Zurück am Anleger', 'guest' => 'Gast', 'guests' => 'Personen', 'table' => 'Tisch', 'cake' => 'Feiertorte',
+    'pickup' => 'Abholung am Hotel', 'meet' => 'Treffpunkt', 'qr' => 'Zeigen Sie diesen Code am Anleger, ausgedruckt oder auf dem Handy.',
+    'due' => 'An Bord zu zahlen', 'paid' => 'Mit Karte bezahlt', 'k1' => 'Bitte seien Sie bis {t} Uhr am Anleger.',
+    'k3' => 'Kostenlose Stornierung oder Datumsänderung bis 24 Stunden vor Abfahrt: schreiben Sie uns einfach.', 'view' => 'Voucher online öffnen', 'print' => 'Drucken oder als PDF speichern',
+    'ad' => 'Erwachsener|Erwachsene', 'kid' => 'Kind|Kinder', 'baby' => 'Baby|Babys', 'std' => 'Standardtisch', 'win' => 'Fenstertisch', 'vip' => 'VIP-Tisch an der Bühne', 'alc' => 'Alkoholpaket',
+    'lic' => 'TÜRSAB-Lizenz', 'days' => 'Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag',
+    'months' => 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember', 'dfmt' => '{wd}, {d}. {m} {y}'],
+  'ru' => ['voucher' => 'Ваучер', 'no' => 'Номер ваучера', 'ok' => 'Подтверждено', 'cancelled' => 'Отменено', 'pending' => 'Ещё не подтверждено',
+    'hi' => '{name}, ваш столик забронирован. Покажите этот ваучер при посадке.', 'hiR' => '{name}, ждём вас завтра вечером! Ваш ваучер ниже.',
+    'boarding' => 'Посадка', 'departure' => 'Отправление', 'back' => 'Возвращение', 'guest' => 'Гость', 'guests' => 'Гости', 'table' => 'Столик', 'cake' => 'Праздничный торт',
+    'pickup' => 'Трансфер из отеля', 'meet' => 'Место встречи', 'qr' => 'Покажите этот код на причале, распечатанным или на телефоне.',
+    'due' => 'Оплата на борту', 'paid' => 'Оплачено картой', 'k1' => 'Пожалуйста, будьте на причале до {t}.',
+    'k3' => 'Бесплатная отмена или перенос даты за 24 часа до отправления: просто напишите нам.', 'view' => 'Открыть ваучер онлайн', 'print' => 'Распечатать или сохранить в PDF',
+    'ad' => 'взрослый|взрослых', 'kid' => 'ребёнок|детей', 'baby' => 'младенец|младенцев', 'std' => 'Стандартный столик', 'win' => 'Столик у окна', 'vip' => 'VIP-столик у сцены', 'alc' => 'Алкогольный пакет',
+    'lic' => 'Лицензия TÜRSAB', 'days' => 'воскресенье|понедельник|вторник|среда|четверг|пятница|суббота',
+    'months' => 'января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря', 'dfmt' => '{d} {m} {y}, {wd}'],
+  'es' => ['voucher' => 'Voucher', 'no' => 'N.º de voucher', 'ok' => 'Confirmada', 'cancelled' => 'Cancelada', 'pending' => 'Aún no confirmada',
+    'hi' => '{name}, tu mesa está reservada. Muestra este voucher al embarcar.', 'hiR' => '{name}, ¡nos vemos mañana por la noche! Aquí tienes tu voucher.',
+    'boarding' => 'Embarque', 'departure' => 'Salida', 'back' => 'Regreso al muelle', 'guest' => 'Titular', 'guests' => 'Personas', 'table' => 'Mesa', 'cake' => 'Tarta de celebración',
+    'pickup' => 'Recogida en el hotel', 'meet' => 'Punto de encuentro', 'qr' => 'Muestra este código en el muelle, impreso o en el móvil.',
+    'due' => 'A pagar a bordo', 'paid' => 'Pagado con tarjeta', 'k1' => 'Por favor, llega al muelle antes de las {t}.',
+    'k3' => 'Cancelación o cambio de fecha gratis hasta 24 horas antes de la salida: solo escríbenos.', 'view' => 'Abrir el voucher en línea', 'print' => 'Imprimir o guardar como PDF',
+    'ad' => 'adulto|adultos', 'kid' => 'niño|niños', 'baby' => 'bebé|bebés', 'std' => 'Mesa estándar', 'win' => 'Mesa junto a la ventana', 'vip' => 'Mesa VIP junto al escenario', 'alc' => 'Paquete de alcohol',
+    'lic' => 'Licencia TÜRSAB', 'days' => 'domingo|lunes|martes|miércoles|jueves|viernes|sábado',
+    'months' => 'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre', 'dfmt' => '{wd}, {d} de {m} de {y}'],
+  'ar' => ['voucher' => 'قسيمة الحجز', 'no' => 'رقم القسيمة', 'ok' => 'مؤكد', 'cancelled' => 'ملغى', 'pending' => 'لم يُؤكَّد بعد',
+    'hi' => '{name}، تم حجز طاولتك. يرجى إظهار هذه القسيمة عند الصعود.', 'hiR' => '{name}، نراك مساء الغد! قسيمتك أدناه.',
+    'boarding' => 'الصعود', 'departure' => 'الانطلاق', 'back' => 'العودة إلى الرصيف', 'guest' => 'صاحب الحجز', 'guests' => 'الضيوف', 'table' => 'الطاولة', 'cake' => 'كعكة احتفال',
+    'pickup' => 'الاستلام من الفندق', 'meet' => 'نقطة اللقاء', 'qr' => 'أظهر هذا الرمز عند الرصيف، مطبوعًا أو على هاتفك.',
+    'due' => 'يُدفع على القارب', 'paid' => 'مدفوع بالبطاقة', 'k1' => 'يرجى الحضور إلى الرصيف قبل الساعة {t}.',
+    'k3' => 'إلغاء أو تغيير الموعد مجانًا حتى 24 ساعة قبل الانطلاق: راسلنا فقط.', 'view' => 'افتح القسيمة على الإنترنت', 'print' => 'اطبع أو احفظ بصيغة PDF',
+    'ad' => 'بالغ|بالغين', 'kid' => 'طفل|أطفال', 'baby' => 'رضيع|رضّع', 'std' => 'طاولة عادية', 'win' => 'طاولة بجانب النافذة', 'vip' => 'طاولة VIP قرب المسرح', 'alc' => 'باقة الكحول',
+    'lic' => 'ترخيص TÜRSAB', 'days' => 'الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت',
+    'months' => 'يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر', 'dfmt' => '{wd}، {d} {m} {y}'],
 ];
 
 function voucher_t(string $l, string $k): string { return VOUCHER_T[$l][$k] ?? VOUCHER_T['en'][$k] ?? $k; }
@@ -103,9 +139,9 @@ function voucher_html(array $v): string {
 
     /* tear line */
     . '<tr><td style="padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-    . '<td width="14" style="background:' . $paper . ';border-radius:0 14px 14px 0;height:28px;font-size:0">&nbsp;</td>'
+    . '<td width="14" style="background:' . $paper . ';border-radius:' . ($rtl ? '14px 0 0 14px' : '0 14px 14px 0') . ';height:28px;font-size:0">&nbsp;</td>'
     . '<td style="border-top:2px dashed ' . $line . ';font-size:0;height:0">&nbsp;</td>'
-    . '<td width="14" style="background:' . $paper . ';border-radius:14px 0 0 14px;height:28px;font-size:0">&nbsp;</td></tr></table></td></tr>'
+    . '<td width="14" style="background:' . $paper . ';border-radius:' . ($rtl ? '0 14px 14px 0' : '14px 0 0 14px') . ';height:28px;font-size:0">&nbsp;</td></tr></table></td></tr>'
 
     /* stub: QR + number */
     . '<tr><td style="padding:4px 22px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
