@@ -134,7 +134,7 @@ function render(){
    <label>Toplam (€)<input class="tt" type="number" min="0" max="100000" value="${esc(+r.total||0)}"></label>
    <label>Otel<input class="ht" type="text" maxlength="120" value="${esc(r.hotel)}"></label>
   </details>
-  <button class="btn sv" type="button">Kaydet</button>
+  <button class="btn sv" type="button">${['Yeni','Arandı'].includes(r.status)?'Onayla ve kaydet':'Kaydet'}</button>${['Yeni','Arandı'].includes(r.status)?'<div class="m">Onaylanınca misafire voucher gider. Otelden alış saati şart değil.</div>':''}
   <div class="wa">${cf?`<a href="${esc(cf)}" target="_blank" rel="noopener">Onay mesajı (WhatsApp)</a>`:''}${pu?` · <a href="${esc(pu)}" target="_blank" rel="noopener">Pick-up mesajı</a>`:''}${rm?` · <a href="${esc(rm)}" target="_blank" rel="noopener">Hatırlatma mesajı (yarın)</a>`:''}</div>
   <div class="msg" role="status"></div></div></article>`}).join(''):'<div class="empty">Bu filtreye uyan rezervasyon yok.</div>';
 }
@@ -158,7 +158,8 @@ $('rf').addEventListener('click',load);
 $('list').addEventListener('click',async e=>{
  const b=e.target.closest('.sv');if(!b)return;
  const card=b.closest('.bk'),id=card.dataset.id,row=+card.dataset.row,m=card.querySelector('.msg'),r=ROWS.find(x=>x.id===id&&x.row===row);
- const body={action:'update',id,row,status:card.querySelector('.st').value,payment:card.querySelector('.py').value,
+ let stv=card.querySelector('.st').value;if(stv===r.status&&['Yeni','Arandı'].includes(r.status))stv='Onaylandı';   // "Onayla ve kaydet": a new booking is confirmed unless another status was picked
+ const body={action:'update',id,row,status:stv,payment:card.querySelector('.py').value,
   info:Object.fromEntries(['created','channel','product','date','adults','kids','babies','total','name','phone','email','hotel','table','drinks','cake','transfer','lang'].map(k=>[k,r[k]??'']))};
  const pu=card.querySelector('.pu');if(pu&&pu.value!==String(r.pickup||''))body.pickup=pu.value;
  const v=c=>card.querySelector(c).value,dt=v('.dt'),ht=v('.ht').trim();
