@@ -165,15 +165,19 @@ function bilet_on_update(array $body, array $resp, ?array $S = null): array {
   elseif ($status !== '') $st['status'] = '';
   if ($dateChanged) unset($st['mail']['reminder']);
   $sendNow = $status === 'Onaylandı' && $st['status'] === 'onayli' && ($was !== 'onayli' || $dateChanged || empty($st['mail']['confirm']))
-    && (empty($st['mail']['confirm']) || $dateChanged) && empty($resp['confirmed']);
+    && (empty($st['mail']['confirm']) || $dateChanged);   // sent even when the Google Sheet script e-mailed its own confirmation: that one has no voucher
   if ($sendNow && bilet_email_of($st) !== '') {
     try { $S = $S ?? load_settings(); } catch (Throwable $e) { $S = null; }
-    if ($S && bilet_send('confirm', $st, $S)) { $st['mail']['confirm'] = gmdate('c'); $resp['confirmed'] = true; $resp['emailed'] = true; }
+    if ($S && bilet_send('confirm', $st, $S)) { $st['mail']['confirm'] = gmdate('c'); $resp['confirmed'] = true; $resp['emailed'] = true; $resp['voucherMailed'] = true; }
     else $resp['mailError'] = true;
   }
   $st['updated'] = gmdate('c');
   if ($st['status'] !== '' || is_file(bilet_file($ref))) write_json(bilet_file($ref), $st);
-  if ($st['status'] === 'onayli') { $resp['ticket'] = bilet_url($ref); $resp['voucherNo'] = $ref; }
+  if ($st['status'] === 'onayli') {
+    $resp['ticket'] = bilet_url($ref); $resp['voucherNo'] = $ref;
+    if (is_string($resp['waText'] ?? null) && $resp['waText'] !== '' && !str_contains($resp['waText'], '/bilet.php'))
+      $resp['waText'] .= "\n\nVoucher: " . $resp['ticket'];
+  }
   return $resp;
 }
 

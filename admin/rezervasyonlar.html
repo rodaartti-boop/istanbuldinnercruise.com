@@ -109,7 +109,8 @@ async function call(body){
   if(!CSRF){const me=await (await fetch('api.php?a=me',{cache:'no-store'})).json();if(!me.ok)throw new Error('Yönetim paneline yeniden giriş yapın');CSRF=me.csrf}
   const r=await fetch('api.php?a=rez',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':CSRF},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({ok:false,error:'Servis yanıtı okunamadı'}));if(j.error==='setup')j.error='Rezervasyon şifresi sunucuya girilmemiş';return j}
- const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:KEY}),redirect:'follow'});
+ // on its own page: through the site's server too (api/rez.php), so confirming a booking also makes and e-mails the voucher
+ const r=await fetch('../api/rez.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,key:KEY})});
  const t=await r.text();try{return JSON.parse(t)}catch(_){throw new Error('Servis yanıtı okunamadı')}
 }
 function render(){
