@@ -2,7 +2,7 @@
 I18N.de = {
   "hero.online": "Antwort in wenigen Minuten · 09:00–23:30 · in jeder Sprache",
   demo: "Vorschau: Preise, Telefon, Bootsdaten und Fotos sind Platzhalter.",
-  promo: "Silvester-Gala 2027 auf dem Bosporus.", "promo.cta": "Tische ansehen →",
+  promo: "Silvester-Gala 2026 auf dem Bosporus.", "promo.cta": "Tische ansehen →",
   "nav.cruise": "Die Fahrt", "nav.menu": "Menü", "nav.boat": "Unser Boot", "nav.show": "Die Show", "nav.gallery": "Galerie", "nav.reviews": "Bewertungen", "nav.faq": "FAQ", "nav.nye": "Silvester",
   "cta.book": "Jetzt buchen", "cta.question": "Frage stellen",
   "hero.chip": "Jeden Abend im Jahr · 3 Stunden auf dem Bosporus",
@@ -65,7 +65,7 @@ I18N.de = {
 I18N.ru = {
   "hero.online": "Ответ за несколько минут · 09:00–23:30 · на любом языке",
   demo: "Предпросмотр: цены, телефон, данные о корабле и фото временные.",
-  promo: "Новогодний гала-ужин 2027 на Босфоре.", "promo.cta": "Смотреть столики →",
+  promo: "Новогодний гала-ужин 2026 на Босфоре.", "promo.cta": "Смотреть столики →",
   "nav.cruise": "Круиз", "nav.menu": "Меню", "nav.boat": "Корабль", "nav.show": "Шоу", "nav.gallery": "Галерея", "nav.reviews": "Отзывы", "nav.faq": "Вопросы", "nav.nye": "Новый год",
   "cta.book": "Забронировать", "cta.question": "Задать вопрос",
   "hero.chip": "Каждый вечер круглый год · 3 часа на Босфоре",
@@ -128,7 +128,7 @@ I18N.ru = {
 I18N.ar = {
   "hero.online": "رد خلال دقائق · 09:00–23:30 · بكل اللغات",
   demo: "معاينة: الأسعار والهاتف وبيانات القارب والصور مؤقتة.",
-  promo: "حفل رأس السنة 2027 على البوسفور.", "promo.cta": "شاهد الطاولات ←",
+  promo: "حفل رأس السنة 2026 على البوسفور.", "promo.cta": "شاهد الطاولات ←",
   "nav.cruise": "الرحلة", "nav.menu": "القائمة", "nav.boat": "قاربنا", "nav.show": "العرض", "nav.gallery": "الصور", "nav.reviews": "التقييمات", "nav.faq": "الأسئلة", "nav.nye": "رأس السنة",
   "cta.book": "احجز الآن", "cta.question": "اطرح سؤالاً",
   "hero.chip": "كل مساء طوال العام · 3 ساعات على البوسفور",

@@ -319,7 +319,7 @@ button{font:inherit;color:inherit}
 .contact-line{margin-top:24px;font-size:15px;color:#ffe1d8}
 .contact-line a{color:#fff}
 .foot{background:var(--night);color:#c3cde2;padding:56px max(5vw,16px) 90px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1.25fr) minmax(0,1.5fr) minmax(0,.8fr);gap:24px}
 .foot .brand{color:#fff;margin-bottom:12px}
 .foot h4{color:#fff;font-size:19px;margin-bottom:12px}
 .fl{display:grid;gap:6px;list-style:none;padding:0;margin:0;font-size:15px}

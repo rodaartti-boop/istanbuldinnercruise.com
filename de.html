@@ -215,8 +215,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261221r">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
+<script>(function(){var p=Math.max(innerWidth*.015,12),w=Math.min(1320,innerWidth-2*p);document.documentElement.style.setProperty("--wz",Math.max(1,w/1200).toFixed(4))})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261222a">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -238,7 +240,7 @@
 </svg>
 
 <div class="demo" id="demo" hidden="" data-i18n="demo">Vorschau: Preise, Telefon, Bootsdaten und Fotos sind Platzhalter.</div>
-<a class="promo" href="/new-years-eve-bosphorus-cruise/" id="promo" onclick="if(document.documentElement.lang==='tr')this.href='/yilbasi-bogaz-turu/'"><span class="spark">✦</span> <span data-i18n="promo">Silvester-Gala 2027 auf dem Bosporus.</span> <b data-i18n="promo.cta">Tische ansehen →</b></a>
+<a class="promo" href="/de/tours/new-years-eve-gala/" id="promo" onclick="if(document.documentElement.lang==='tr')this.href='/yilbasi-bogaz-turu/'"><span class="spark">✦</span> <span data-i18n="promo">Silvester-Gala 2026 auf dem Bosporus.</span> <b data-i18n="promo.cta">Tische ansehen →</b></a>
 
 <header class="top" id="top">
   <a class="brand" href="#home" aria-label="Istanbul Dinner Cruise"><img class="logo" src="img/logo-96.png" width="48" height="48" alt=""><span>Istanbul <b>Dinner Cruise</b></span></a>
@@ -489,6 +491,9 @@
     <div><h4 data-i18n="ft.explore">Entdecken</h4><nav class="fl" aria-label="Footer">
       <a href="#cruise" data-i18n="nav.cruise">Die Fahrt</a><a href="#menu" data-i18n="nav.menu">Menü</a><a href="#boat" data-i18n="nav.boat">Unser Boot</a><a href="#show" data-i18n="nav.show">Die Show</a><a href="#gallery" data-i18n="nav.gallery">Galerie</a><a href="#reviews" data-i18n="nav.reviews">Bewertungen</a><a href="#nye" data-i18n="nav.nye">Silvester</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="/yemekli-bogaz-turu/" lang="tr">Yemekli Boğaz Turu (Türkçe)</a><a href="/blog/de/">Blog</a><a href="/new-years-eve-bosphorus-cruise/">New Year's Eve Cruise 2026</a>
     </nav></div>
+    <div><h4>Ratgeber</h4><nav class="fl" aria-label="Ratgeber">
+      <a href="/de/tours/">Alle Touren</a><a href="/blog/de/bogaz-turu-fiyatlari/">Bosporus-Rundfahrt Preise 2026</a><a href="/blog/de/istanbul-bogaz-turu-rehberi/">Bosporus-Rundfahrt</a><a href="/blog/de/is-a-bosphorus-cruise-worth-it/">Lohnt sich eine Bosporus-Rundfahrt?</a><a href="/blog/de/bosphorus-cruise-at-night/">Bosporus bei Nacht</a><a href="/blog/de/bogaz-turu-nereden-kalkar/">Wo starten Bosporus-Touren?</a><a href="/blog/de/teknede-evlilik-teklifi-dogum-gunu/">Heiratsantrag, Geburtstag oder Jahrestag auf dem Bosporus</a><a href="/blog/de/things-to-do-in-istanbul-at-night/">Istanbul am Abend</a><a href="/blog/de/turkish-night-show-istanbul/">Türkische Nacht in Istanbul</a><a href="/blog/de/bosphorus-dinner-cruise-tips/">Bosporus-Dinnerfahrt</a>
+    </nav></div>
     <div><h4 data-i18n="ft.contact">Kontakt</h4><ul class="fl" id="ftContact"><li class="fc"><span class="fc-i fc-wa"><svg aria-hidden="true"><use href="#i-wa"></use></svg></span><a href="#" data-wa="">WhatsApp</a></li><li class="fc"><span class="fc-i fc-tg"><svg aria-hidden="true"><use href="#i-tg"></use></svg></span><a href="#" data-tg="">Telegram</a></li><li class="fc"><span class="fc-i fc-ig"><svg aria-hidden="true"><use href="#i-ig"></use></svg></span><a href="https://www.instagram.com/istanbul_dinnercruise/" target="_blank" rel="noopener">@istanbul_dinnercruise</a></li><li class="fc"><span class="fc-i fc-phone"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span><a href="tel:+905414885188">+90 541 488 51 88</a></li><li class="fc"><span class="fc-i fc-mail"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span><a href="mailto:info@istanbuldinnercruise.com">info@istanbuldinnercruise.com</a></li><li class="fc"><span class="fc-i fc-pin"><svg aria-hidden="true"><use href="#i-pin"></use></svg></span><span>Kabataş / Eminönü Pier, Istanbul</span></li></ul></div>
     <div><h4 data-i18n="ft.legal">Rechtliches</h4><nav class="fl">
       <a href="#" data-policy="privacy" data-i18n="lg.privacy">Datenschutz</a><a href="#" data-policy="terms" data-i18n="lg.terms">AGB</a><a href="#" data-policy="cancel" data-i18n="lg.cancel">Stornobedingungen</a>
@@ -571,9 +576,9 @@
 <dialog class="modal lb" id="lb"><button type="button" class="x" data-close="" aria-label="Close">×</button><div id="lbBody"></div></dialog>
 
 <script src="js/config.js?v=20261221r"></script>
-<script src="js/i18n.js?v=20261221r"></script>
-<script src="js/i18n-more.js?v=20261221r"></script>
-<script src="js/i18n-es.js?v=20261221r"></script>
+<script src="js/i18n.js?v=20261221y"></script>
+<script src="js/i18n-more.js?v=20261221y"></script>
+<script src="js/i18n-es.js?v=20261221y"></script>
 <script src="js/content.js?v=20261212d"></script>
 <script src="js/price.js?v=20261212d"></script>
 <script src="js/geo.js?v=20261212d"></script>
