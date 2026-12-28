@@ -168,3 +168,6 @@ Bilmeniz gerekenler:
 - **Ayarlar → Kullanıcılar** (sadece Yönetici): kullanıcı ekle, adını/rolünü/şifresini değiştir, sil. Kullanıcılar `idc-private/admin-kullanicilar.json` dosyasında (şifreler şifrelenmiş).
 - Roller: **Yönetici** her şey; **İçerik editörü** turlar, fotoğraflar, metinler, site menüsü, blog ve Google bilgileri; **Rezervasyon görevlisi** sadece Rezervasyonlar. Kısıtlar sunucuda da uygulanır (`admin/api.php`, `ROLES`). Silinen veya rolü değişen kullanıcının açık oturumu bir sonraki tıklamada buna göre davranır.
 - Şifre unutulursa: cPanel → File Manager → `idc-private/admin-sifre.json` dosyasını silin; ana hesap yine config.php'deki şifreyle girer.
+## Otomatik WhatsApp mesajı (voucher ile)
+
+Meta'nın WhatsApp Cloud API anahtarları `idc-private/config.php`'ye (`wa_token`, `wa_phone_id`) girilince, panelde **Onaylandı** yapılan her rezervasyonda misafire WhatsApp'tan voucher linkli mesaj gider. Turdan bir gün önce saat 10:00'dan sonra da hatırlatma gider. Kullanılan şablonlar `voucher_onay` ve `voucher_hatirlatma`. Bu şablonların Meta'da onaylı olması gerekir. Adımlar ve şablon metinleri ayrı kurulum notunda. Anahtar yoksa hiçbir şey gönderilmez. Google E-Tablo script'indeki `WA_TOKEN` / `WA_PHONE_ID` ayarlarını boş bırakın, yoksa misafire iki mesaj gider.
