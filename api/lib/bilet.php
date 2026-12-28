@@ -8,6 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/boot.php';
 require_once __DIR__ . '/price.php';
 require_once __DIR__ . '/voucher.php';
+require_once __DIR__ . '/wa.php';
 
 const BILET_SITE = 'https://www.istanbuldinnercruise.com';
 const BILET_LANGS = ['en', 'tr', 'de', 'ru', 'es', 'ar'];
@@ -163,13 +164,18 @@ function bilet_on_update(array $body, array $resp, ?array $S = null): array {
   if ($status === 'İptal') $st['status'] = 'iptal';
   elseif ($status === 'Onaylandı' || $status === 'Geldi') $st['status'] = 'onayli';
   elseif ($status !== '') $st['status'] = '';
-  if ($dateChanged) unset($st['mail']['reminder']);
+  if ($dateChanged) { unset($st['mail']['reminder']); unset($st['wa']['reminder']); }
   $sendNow = $status === 'Onaylandı' && $st['status'] === 'onayli' && ($was !== 'onayli' || $dateChanged || empty($st['mail']['confirm']))
     && (empty($st['mail']['confirm']) || $dateChanged);   // sent even when the Google Sheet script e-mailed its own confirmation: that one has no voucher
   if ($sendNow && bilet_email_of($st) !== '') {
     try { $S = $S ?? load_settings(); } catch (Throwable $e) { $S = null; }
     if ($S && bilet_send('confirm', $st, $S)) { $st['mail']['confirm'] = gmdate('c'); $resp['confirmed'] = true; $resp['emailed'] = true; $resp['voucherMailed'] = true; }
     else $resp['mailError'] = true;
+  }
+  /* automatic WhatsApp with the voucher (api/lib/wa.php), once per confirmation; off until the Meta keys are set */
+  if ($status === 'Onaylandı' && $st['status'] === 'onayli' && wa_on() && (empty($st['wa']['confirm']) || $dateChanged)) {
+    try { $S = $S ?? load_settings(); [$ok, $err] = wa_voucher('confirm', $st, $S); } catch (Throwable $e) { [$ok, $err] = [false, 'sunucu']; }
+    if ($ok) { $st['wa']['confirm'] = gmdate('c'); $resp['whatsapp'] = true; } else { $resp['whatsapp'] = false; $resp['waError'] = $err; }
   }
   $st['updated'] = gmdate('c');
   if ($st['status'] !== '' || is_file(bilet_file($ref))) write_json(bilet_file($ref), $st);
@@ -306,9 +312,14 @@ function bilet_reminders(?DateTimeImmutable $now = null): int {
   $S = null; $n = 0;
   foreach ($files as $f) {
     $st = read_json($f);
-    if (!$st || ($st['status'] ?? '') !== 'onayli' || ($st['b']['date'] ?? '') !== $tomorrow || !empty($st['mail']['reminder']) || bilet_email_of($st) === '') continue;
+    if (!$st || ($st['status'] ?? '') !== 'onayli' || ($st['b']['date'] ?? '') !== $tomorrow) continue;
+    $mail = empty($st['mail']['reminder']) && bilet_email_of($st) !== '';
+    $wa = empty($st['wa']['reminder']) && wa_on() && wa_number((string)($st['b']['phone'] ?? '')) !== '' && empty($st['wa']['reminderTried']);
+    if (!$mail && !$wa) continue;
     try { $S = $S ?? load_settings(); } catch (Throwable $e) { error_log('bilet reminders ' . $e->getMessage()); return $n; }
-    if (bilet_send('reminder', $st, $S)) { $st['mail']['reminder'] = gmdate('c'); write_json($f, $st); $n++; }
+    if ($mail && bilet_send('reminder', $st, $S)) { $st['mail']['reminder'] = gmdate('c'); $n++; }
+    if ($wa) { [$ok] = wa_voucher('reminder', $st, $S); if ($ok) { $st['wa']['reminder'] = gmdate('c'); $n++; } else $st['wa']['reminderTried'] = gmdate('c'); }
+    write_json($f, $st);
   }
   return $n;
 }
