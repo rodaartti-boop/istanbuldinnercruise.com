@@ -415,12 +415,22 @@ function go(url) {
 }
 /* Copy of each booking request to the owner's Google Sheet (reservationsUrl, see admin/REHBER.md). Never blocks the booking. */
 function logBooking(channel) {
-  if (!/^https:\/\/script\.google\.com\//.test(S.reservationsUrl || "")) return;
-  const v = id => $(id).value.trim();
-  const data = { channel, product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table,
-    productName: (prod(st.product).name || {}).tr || pName(prod(st.product)), drinks: prod(st.product).drinks ? st.drinks : "", transfer: st.transfer ? st.area : "", cake: st.cake,
-    name: v("#b-name"), phone: v("#b-phone"), hotel: v("#b-hotel"), note: v("#b-note"), totalEur: total(), currency: CUR, lang: L };
-  try { fetch(S.reservationsUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).catch(() => {}); } catch (e) {}
+  const v = id => ($(id) ? $(id).value.trim() : "");
+  const sheet = () => {
+    if (!/^https:\/\/script\.google\.com\//.test(S.reservationsUrl || "")) return;
+    const data = { channel, product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table,
+      productName: (prod(st.product).name || {}).tr || pName(prod(st.product)), drinks: prod(st.product).drinks ? st.drinks : "", transfer: st.transfer ? st.area : "", cake: st.cake,
+      name: v("#b-name"), phone: v("#b-phone"), hotel: v("#b-hotel"), note: v("#b-note"), totalEur: total(), currency: CUR, lang: L, email: v("#b-email") };
+    try { fetch(S.reservationsUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).catch(() => {}); } catch (e) {}
+  };
+  /* through the site's server first: it gives the request a number and keeps the e-mail, so the voucher can be sent once it is confirmed */
+  try {
+    fetch("api/talep.php", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      channel, product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table, drinks: st.drinks,
+      transfer: st.transfer, area: st.area, cake: st.cake, name: v("#b-name"), phone: v("#b-phone"), email: v("#b-email"),
+      hotel: v("#b-hotel"), note: v("#b-note"), lang: L, currency: CUR, website: v("#b-website") }) })
+      .then(r => r.json()).then(d => { if (!d.ok) sheet(); }).catch(sheet);
+  } catch (e) { sheet(); }
 }
 /* ---------- online card payment ----------
    The server works out the price again, opens an iyzico payment page and we go there.

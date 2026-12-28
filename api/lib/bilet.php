@@ -71,6 +71,40 @@ const BILET_T = [
 ];
 
 function bilet_ref_ok(string $ref): bool { return (bool)preg_match('/^IDC-[A-Z0-9]{6}$/', $ref); }
+/* Number used for the voucher of a panel row: its own IDC- number, or (WhatsApp/Telegram rows from before the site kept them) one made from the row. */
+function bilet_ref_of(array $body): string {
+  $id = strtoupper(trim((string)($body['id'] ?? '')));
+  if (bilet_ref_ok($id)) return $id;
+  $i = is_array($body['info'] ?? null) ? $body['info'] : [];
+  $seed = trim((string)($i['created'] ?? '')) . '|' . preg_replace('/\D/', '', (string)($i['phone'] ?? '')) . '|' . trim((string)($i['name'] ?? '')) . '|' . $id;
+  if (strlen($seed) < 8) return '';
+  $a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; $h = hash('sha256', $seed, true); $r = 'IDC-W';
+  for ($k = 0; $k < 5; $k++) $r .= $a[ord($h[$k]) % 32];
+  return $r;
+}
+
+/* A booking from the panel row itself (when the site has no record of it): names in the sheet are turned back into codes. */
+function bilet_from_info(array $i, array $S): ?array {
+  $name = trim((string)($i['name'] ?? '')); $date = (string)($i['date'] ?? '');
+  if ($name === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) return null;
+  $low = fn($x) => mb_strtolower(trim((string)$x));
+  $prod = ''; $pn = $low($i['product'] ?? '');
+  foreach ((array)($S['products'] ?? []) as $p) {
+    if (!is_array($p)) continue;
+    if ($prod === '') $prod = (string)($p['id'] ?? '');
+    $names = array_map($low, array_values(is_array($p['name'] ?? null) ? $p['name'] : []));
+    if ($pn !== '' && ($pn === $low($p['id'] ?? '') || in_array($pn, $names, true))) { $prod = (string)$p['id']; break; }
+  }
+  $t = $low($i['table'] ?? ''); $table = str_contains($t, 'vip') ? 'vip' : (str_contains($t, 'cam') || str_contains($t, 'win') ? 'win' : 'std');
+  $d = $low($i['drinks'] ?? ''); $drinks = (str_contains($d, 'alk') || str_contains($d, 'alc')) ? 'alc' : 'soft';
+  $tr = trim((string)($i['transfer'] ?? '')); $lang = strtolower((string)($i['lang'] ?? 'en'));
+  $c = $low($i['cake'] ?? '');
+  return ['booking' => ['product' => $prod, 'date' => $date, 'adults' => max(0, (int)($i['adults'] ?? 0)), 'kids' => max(0, (int)($i['kids'] ?? 0)), 'babies' => max(0, (int)($i['babies'] ?? 0)),
+    'table' => $table, 'drinks' => $drinks, 'transfer' => $tr !== '' && !in_array($low($tr), ['yok', 'no', 'hayır'], true), 'area' => $tr, 'cake' => $c !== '' && !in_array($c, ['0', 'false', 'hayır', 'no'], true),
+    'name' => mb_substr($name, 0, 80), 'phone' => mb_substr(ltrim((string)($i['phone'] ?? ''), "'"), 0, 30), 'email' => mb_substr(trim((string)($i['email'] ?? '')), 0, 100),
+    'hotel' => mb_substr((string)($i['hotel'] ?? ''), 0, 120), 'note' => '', 'lang' => in_array($lang, BILET_LANGS, true) ? $lang : 'en'],
+    'totalEur' => is_numeric($i['total'] ?? null) ? (float)$i['total'] : null, 'paid' => ''];
+}
 function bilet_lang(array $st): string { $l = (string)($st['b']['lang'] ?? 'en'); return in_array($l, BILET_LANGS, true) ? $l : 'en'; }
 function bilet_t(string $lang, string $k): string { return BILET_T[$lang][$k] ?? BILET_T['en'][$k] ?? $k; }
 function bilet_e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
@@ -107,14 +141,16 @@ function bilet_source(string $ref): ?array {
 /* Called by admin/api.php after the bookings panel saved a row in the Google Sheet.
    $body is what the panel sent (id, status, date, hotel, adults, kids, babies, total, pickup), $resp the sheet's answer. */
 function bilet_on_update(array $body, array $resp, ?array $S = null): array {
-  $ref = (string)($body['id'] ?? '');
+  $ref = bilet_ref_of($body);
   if (empty($resp['ok']) || !bilet_ref_ok($ref)) return $resp;
   $st = bilet_get($ref);
   if (!$st) {
     $src = bilet_source($ref);
-    if (!$src) return $resp;   // booked by WhatsApp/Telegram: the site has no e-mail address for it
+    if (!$src && is_array($body['info'] ?? null)) { try { $src = bilet_from_info($body['info'], $S ?? load_settings()); } catch (Throwable $e) { $src = null; } }
+    if (!$src) return $resp;
     $st = ['ref' => $ref, 'b' => $src['booking'], 'totalEur' => $src['totalEur'], 'paid' => $src['paid'], 'status' => '', 'mail' => []];
   }
+  if (is_array($body['info'] ?? null) && trim((string)($body['info']['email'] ?? '')) !== '' && bilet_email_of($st) === '') $st['b']['email'] = mb_substr(trim((string)$body['info']['email']), 0, 100);
   $oldDate = (string)($st['b']['date'] ?? '');
   if (isset($body['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$body['date'])) $st['b']['date'] = (string)$body['date'];
   if (isset($body['hotel'])) $st['b']['hotel'] = mb_substr((string)$body['hotel'], 0, 120);
@@ -137,7 +173,7 @@ function bilet_on_update(array $body, array $resp, ?array $S = null): array {
   }
   $st['updated'] = gmdate('c');
   if ($st['status'] !== '' || is_file(bilet_file($ref))) write_json(bilet_file($ref), $st);
-  if ($st['status'] === 'onayli') $resp['ticket'] = bilet_url($ref);
+  if ($st['status'] === 'onayli') { $resp['ticket'] = bilet_url($ref); $resp['voucherNo'] = $ref; }
   return $resp;
 }
 
@@ -145,10 +181,10 @@ function bilet_on_update(array $body, array $resp, ?array $S = null): array {
 function bilet_decorate_rows(array $resp): array {
   if (empty($resp['ok']) || !is_array($resp['rows'] ?? null)) return $resp;
   foreach ($resp['rows'] as &$r) {
-    $ref = (string)($r['id'] ?? '');
+    $ref = bilet_ref_of(['id' => $r['id'] ?? '', 'info' => $r]);
     $st = bilet_get($ref);
     if (!$st) continue;
-    if (($st['status'] ?? '') === 'onayli') $r['ticket'] = bilet_url($ref);
+    if (($st['status'] ?? '') === 'onayli') { $r['ticket'] = bilet_url($ref); $r['voucherNo'] = $ref; }
     if (!empty($st['mail']['confirm'])) $r['confirmedMail'] = true;
     if (!empty($st['mail']['reminder'])) $r['remindedMail'] = true;
   }

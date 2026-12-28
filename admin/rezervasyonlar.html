@@ -80,7 +80,7 @@ if(EMBED){document.querySelector('header').hidden=true;document.querySelector('m
 const day=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})};
 const fmtD=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'long',year:'numeric'})};
 const dmy=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?s.split('-').reverse().join('.'):s;
-const waLink=p=>{let n=String(p||'').replace(/[^\d+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='90'+n.slice(1);return n.length>=10?'https://wa.me/'+n:''};
+const waLink=p=>{let n=String(p||'').replace(/[^\d+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='90'+n.slice(1);else if(/^5\d{9}$/.test(n))n='90'+n;n=n.replace(/\D/g,'');return n.length>=10?'https://wa.me/'+n:''};
 const pk=s=>String(s).split(' ')[0];
 const ppl=r=>[r.adults&&r.adults+' yetişkin',+r.kids?r.kids+' çocuk':'',+r.babies?r.babies+' bebek':''].filter(Boolean).join(', ');
 // ready-made WhatsApp messages in the guest's language
@@ -102,7 +102,8 @@ const REM={tr:r=>`Merhaba ${r.name}, yarın (${dmy(r.date)}) yemekli Boğaz turu
  ru:r=>`Здравствуйте, ${r.name}! Ждём вас завтра (${dmy(r.date)}) на ужин-круизе по Босфору. Номер брони: ${r.id}.${r.pickup?' Время трансфера из отеля: '+r.pickup+'.':''} Если есть вопросы, пишите сюда.`,
  es:r=>`Hola ${r.name}, ¡nos vemos mañana (${dmy(r.date)}) en el crucero con cena por el Bósforo! N.º de reserva: ${r.id}.${r.pickup?' Hora de recogida en el hotel: '+r.pickup+'.':''} Si tienes preguntas, escríbenos aquí.`,
  ar:r=>`مرحبًا ${r.name}، نراك غدًا (${dmy(r.date)}) في رحلة العشاء في البوسفور! رقم الحجز: ${r.id}.${r.pickup?' موعد الاستلام من الفندق: '+r.pickup+'.':''} لأي سؤال راسلنا هنا.`};
-const waMsg=(r,T)=>{const w=waLink(r.phone);return w?w+'?text='+encodeURIComponent((T[r.lang]||T.en)(r)):''};
+const VCH={tr:'Voucher\'ınız',en:'Your voucher',de:'Ihr Voucher',ru:'Ваш ваучер',es:'Tu voucher',ar:'قسيمتك'};
+const waMsg=(r,T)=>{const w=waLink(r.phone);if(!w)return '';let t=(T[r.lang]||T.en)(r);if(r.ticket&&T!==PU)t+='\n\n'+(VCH[r.lang]||VCH.en)+': '+r.ticket;return w+'?text='+encodeURIComponent(t)};
 async function call(body){
  if(EMBED){
   if(!CSRF){const me=await (await fetch('api.php?a=me',{cache:'no-store'})).json();if(!me.ok)throw new Error('Yönetim paneline yeniden giriş yapın');CSRF=me.csrf}
@@ -156,7 +157,8 @@ $('rf').addEventListener('click',load);
 $('list').addEventListener('click',async e=>{
  const b=e.target.closest('.sv');if(!b)return;
  const card=b.closest('.bk'),id=card.dataset.id,row=+card.dataset.row,m=card.querySelector('.msg'),r=ROWS.find(x=>x.id===id&&x.row===row);
- const body={action:'update',id,row,status:card.querySelector('.st').value,payment:card.querySelector('.py').value};
+ const body={action:'update',id,row,status:card.querySelector('.st').value,payment:card.querySelector('.py').value,
+  info:Object.fromEntries(['created','channel','product','date','adults','kids','babies','total','name','phone','email','hotel','table','drinks','cake','transfer','lang'].map(k=>[k,r[k]??'']))};
  const pu=card.querySelector('.pu');if(pu&&pu.value!==String(r.pickup||''))body.pickup=pu.value;
  const v=c=>card.querySelector(c).value,dt=v('.dt'),ht=v('.ht').trim();
  if(dt&&dt!==r.date)body.date=dt;if(ht!==String(r.hotel||''))body.hotel=ht;
@@ -164,10 +166,11 @@ $('list').addEventListener('click',async e=>{
  b.disabled=true;m.className='msg';m.textContent='Kaydediliyor…';
  try{const j=await call(body);if(!j.ok)throw new Error(j.error==='not found'?'Satır tabloda değişmiş, Yenile\'ye basın.':j.error);
   Object.assign(r,{status:body.status,payment:body.payment});['date','hotel','adults','kids','babies','total'].forEach(k=>{if(k in body)r[k]=body[k]});
-  if('pickup' in body){r.pickup=body.pickup;if(j.emailed||j.whatsapp)r.notified='now'}if(j.confirmed)r.confirmedMail=true;if(j.ticket)r.ticket=j.ticket;render();
+  if('pickup' in body){r.pickup=body.pickup;if(j.emailed||j.whatsapp)r.notified='now'}if(j.confirmed)r.confirmedMail=true;if(j.ticket)r.ticket=j.ticket;if(j.voucherNo)r.voucherNo=j.voucherNo;render();
   const nc=$('list').querySelector(`[data-id="${CSS.escape(id)}"][data-row="${row}"]`),nm=nc&&nc.querySelector('.msg');
   if(nm){const s=[j.emailed&&'e-posta',j.whatsapp===true&&'WhatsApp mesajı'].filter(Boolean);nm.className='msg ok';
    nm.textContent=s.length?'Kaydedildi. Misafire '+s.join(' ve ')+' otomatik gönderildi.':'Kaydedildi.'+(j.waText&&!r.email?' Misafirin e-postası yok.':'');
+   if(j.ticket&&!j.emailed&&body.status==='Onaylandı')nm.textContent+=' Voucher hazır: "Onay mesajı (WhatsApp)" linkiyle misafire gönderin, mesajda voucher linki var.';
    if(j.mailError){nm.className='msg bad';nm.textContent+=' Onay e-postası gönderilemedi, e-posta adresini kontrol edin.'}
    if(j.whatsapp===false&&j.waError){nm.className='msg bad';nm.textContent+=' Otomatik WhatsApp gitmedi: '+j.waError}
    const wl=waLink(r.phone);

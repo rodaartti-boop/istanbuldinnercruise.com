@@ -37,11 +37,12 @@ function talep_gonder(string $rawBody, ?array $now = null): array {
   $ref = new_ref();
   $p = product_of($b['product'], $S);
   $pn = is_array($p['name'] ?? null) ? ($p['name']['tr'] ?? '') : '';
-  $row = ['channel' => 'Site', 'product' => $b['product'], 'productName' => $pn, 'date' => $b['date'], 'adults' => $b['adults'], 'kids' => $b['kids'],
+  $ch = in_array($raw['channel'] ?? '', ['WhatsApp', 'Telegram'], true) ? $raw['channel'] : 'Site';
+  $row = ['channel' => $ch, 'product' => $b['product'], 'productName' => $pn, 'date' => $b['date'], 'adults' => $b['adults'], 'kids' => $b['kids'],
     'babies' => $b['babies'], 'table' => $b['table'], 'drinks' => ($p['drinks'] ?? null) ? $b['drinks'] : '', 'transfer' => $b['transfer'] ? $b['area'] : '', 'cake' => $b['cake'],
     'name' => $b['name'], 'phone' => $b['phone'], 'hotel' => $b['hotel'], 'note' => $b['note'], 'totalEur' => $totalEur,
     'currency' => b_str($raw['currency'] ?? 'EUR', 3), 'lang' => $b['lang'], 'email' => $b['email'], 'ref' => $ref];
-  write_json(private_dir() . '/talepler/' . $ref . '.json', ['ref' => $ref, 'created' => gmdate('c'), 'ip' => client_ip(), 'booking' => $b, 'totalEur' => $totalEur]);
+  write_json(private_dir() . '/talepler/' . $ref . '.json', ['ref' => $ref, 'channel' => $ch, 'created' => gmdate('c'), 'ip' => client_ip(), 'booking' => $b, 'totalEur' => $totalEur]);
   try { $r = http_post((string)$S['reservationsUrl'], json_encode($row, JSON_UNESCAPED_UNICODE), ['Content-Type: text/plain;charset=utf-8']); }
   catch (Throwable $e) { $r = ['status' => 0, 'body' => '']; }
   if (trim((string)$r['body']) !== 'ok') {
