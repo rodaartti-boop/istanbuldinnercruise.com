@@ -187,6 +187,28 @@ function bilet_on_update(array $body, array $resp, ?array $S = null): array {
   return $resp;
 }
 
+/* "Voucher oluştur" in the bookings panel: makes the voucher (or gives back the one already made) without e-mailing it
+   and without changing the sheet, so it can be sent to the guest by hand (WhatsApp link or copied link). */
+function bilet_make(array $body, ?array $S = null): array {
+  $ref = bilet_ref_of($body);
+  if (!bilet_ref_ok($ref)) return ['ok' => false, 'error' => 'Rezervasyon numarası okunamadı'];
+  $i = is_array($body['info'] ?? null) ? $body['info'] : [];
+  $st = bilet_get($ref);
+  if (!$st) {
+    $src = bilet_source($ref);
+    if (!$src && $i) { try { $src = bilet_from_info($i, $S ?? load_settings()); } catch (Throwable $e) { $src = null; } }
+    if (!$src) return ['ok' => false, 'error' => 'Rezervasyonun tarihi veya ismi eksik'];
+    $st = ['ref' => $ref, 'b' => $src['booking'], 'totalEur' => $src['totalEur'], 'paid' => $src['paid'], 'status' => '', 'mail' => []];
+  }
+  if (($st['status'] ?? '') === 'iptal' || ($i['status'] ?? '') === 'İptal') return ['ok' => false, 'error' => 'İptal edilmiş rezervasyona voucher oluşturulmaz'];
+  if (trim((string)($i['email'] ?? '')) !== '' && bilet_email_of($st) === '') $st['b']['email'] = mb_substr(trim((string)$i['email']), 0, 100);
+  $st['status'] = 'onayli';
+  if (empty($st['made'])) $st['made'] = gmdate('c');
+  $st['updated'] = gmdate('c');
+  write_json(bilet_file($ref), $st);
+  return ['ok' => true, 'ticket' => bilet_url($ref), 'voucherNo' => $ref];
+}
+
 /* Bookings panel list: adds the e-ticket link and "confirmation e-mail sent" from our own records. */
 function bilet_decorate_rows(array $resp): array {
   if (empty($resp['ok']) || !is_array($resp['rows'] ?? null)) return $resp;

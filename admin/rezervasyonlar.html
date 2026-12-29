@@ -35,7 +35,10 @@ input,select{background:var(--card);border:1px solid var(--line);border-radius:1
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--line)}
 .s-Yeni{background:#fde7c7;color:#7a4a00}.s-Arandı{background:#dbe8ff;color:#1b3f8a}.s-Onaylandı{background:#d6f2e2;color:#0d6136}.s-İptal{background:#fbdcd8;color:#8a1a10}.s-Geldi{background:#e6e0f0;color:#4b3a6b}.s-Ödendi{background:#d6f2e2;color:#0d6136}
 .p-Ödenmedi{background:#fbdcd8;color:#8a1a10}.p-Kapora{background:#fde7c7;color:#7a4a00}.p-Tamamı{background:#d6f2e2;color:#0d6136}.p-İade{background:#e6e0f0;color:#4b3a6b}
-.wa{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}.wa a{font-weight:700;color:var(--teal)}
+.wa{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;align-items:center}.wa a{font-weight:700;color:var(--teal)}
+.vbox{display:grid;gap:6px;padding:10px;border:1px dashed var(--line);border-radius:10px;font-size:13px}.vbox b{font-size:12px;color:var(--soft)}
+.vbox .row{display:flex;gap:6px;flex-wrap:wrap}.vbox .row>*{flex:1 1 auto;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.vbox .vwa{background:#1fa855}
 .msg{font-size:13px;min-height:1.2em}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
 .empty{color:var(--soft);text-align:center;padding:40px}
 a{color:var(--red)}
@@ -135,7 +138,8 @@ function render(){
    <label>Otel<input class="ht" type="text" maxlength="120" value="${esc(r.hotel)}"></label>
   </details>
   <button class="btn sv" type="button">${['Yeni','Arandı'].includes(r.status)?'Onayla ve kaydet':'Kaydet'}</button>${['Yeni','Arandı'].includes(r.status)?'<div class="m">Onaylanınca misafire voucher gider. Otelden alış saati şart değil.</div>':''}
-  <div class="wa">${cf?`<a href="${esc(cf)}" target="_blank" rel="noopener">Onay mesajı (WhatsApp)</a>`:''}${pu?` · <a href="${esc(pu)}" target="_blank" rel="noopener">Pick-up mesajı</a>`:''}${rm?` · <a href="${esc(rm)}" target="_blank" rel="noopener">Hatırlatma mesajı (yarın)</a>`:''}</div>
+  ${live(r)?(r.ticket?`<div class="vbox"><b>Voucher ${esc(r.voucherNo||'')}</b><div class="row">${cf?`<a class="btn vwa" href="${esc(cf)}" target="_blank" rel="noopener">WhatsApp'tan gönder</a>`:''}<button class="btn ghost cp" type="button" data-u="${esc(r.ticket)}">Linki kopyala</button><a class="btn ghost" href="${esc(r.ticket)}" target="_blank" rel="noopener">Aç</a></div></div>`:`<button class="btn ghost vc" type="button">Voucher oluştur</button>`):''}
+  <div class="wa">${cf&&!r.ticket?`<a href="${esc(cf)}" target="_blank" rel="noopener">Onay mesajı (WhatsApp)</a>`:''}${pu?` · <a href="${esc(pu)}" target="_blank" rel="noopener">Pick-up mesajı</a>`:''}${rm?` · <a href="${esc(rm)}" target="_blank" rel="noopener">Hatırlatma mesajı (yarın)</a>`:''}</div>
   <div class="msg" role="status"></div></div></article>`}).join(''):'<div class="empty">Bu filtreye uyan rezervasyon yok.</div>';
 }
 async function load(){
@@ -155,12 +159,24 @@ $('login').addEventListener('submit',e=>{e.preventDefault();if($('ep').value.tri
 $('out').addEventListener('click',()=>{sessionStorage.removeItem('idc_bk_key');KEY='';location.reload()});
 ['q','fs','fp','fd'].forEach(i=>$(i).addEventListener('input',render));
 $('rf').addEventListener('click',load);
+const INFO=['created','channel','product','date','adults','kids','babies','total','name','phone','email','hotel','table','drinks','cake','transfer','lang'];
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
 $('list').addEventListener('click',async e=>{
+ const cp=e.target.closest('.cp');
+ if(cp){const m=cp.closest('.bk').querySelector('.msg');const ok=await copy(cp.dataset.u);m.className='msg'+(ok?' ok':'');m.textContent=ok?'Voucher linki kopyalandı.':'Kopyalanamadı. Link: '+cp.dataset.u;return}
+ const vc=e.target.closest('.vc');
+ if(vc){const card=vc.closest('.bk'),id=card.dataset.id,row=+card.dataset.row,m=card.querySelector('.msg'),r=ROWS.find(x=>x.id===id&&x.row===row);
+  vc.disabled=true;m.className='msg';m.textContent='Voucher oluşturuluyor…';
+  try{const j=await call({action:'voucher',id,row,info:{...Object.fromEntries(INFO.map(k=>[k,r[k]??''])),status:r.status}});if(!j.ok)throw new Error(j.error||'hata');
+   r.ticket=j.ticket;r.voucherNo=j.voucherNo;render();
+   const nm=$('list').querySelector(`[data-id="${CSS.escape(id)}"][data-row="${row}"] .msg`);if(nm){nm.className='msg ok';nm.textContent='Voucher hazır. "WhatsApp\'tan gönder" ile misafire gönderin ya da linki kopyalayın. E-posta gönderilmedi.'}}
+  catch(err){m.className='msg bad';m.textContent='Voucher oluşturulamadı: '+err.message;vc.disabled=false}
+  return}
  const b=e.target.closest('.sv');if(!b)return;
  const card=b.closest('.bk'),id=card.dataset.id,row=+card.dataset.row,m=card.querySelector('.msg'),r=ROWS.find(x=>x.id===id&&x.row===row);
  let stv=card.querySelector('.st').value;if(stv===r.status&&['Yeni','Arandı'].includes(r.status))stv='Onaylandı';   // "Onayla ve kaydet": a new booking is confirmed unless another status was picked
  const body={action:'update',id,row,status:stv,payment:card.querySelector('.py').value,
-  info:Object.fromEntries(['created','channel','product','date','adults','kids','babies','total','name','phone','email','hotel','table','drinks','cake','transfer','lang'].map(k=>[k,r[k]??'']))};
+  info:Object.fromEntries(INFO.map(k=>[k,r[k]??'']))};
  const pu=card.querySelector('.pu');if(pu&&pu.value!==String(r.pickup||''))body.pickup=pu.value;
  const v=c=>card.querySelector(c).value,dt=v('.dt'),ht=v('.ht').trim();
  if(dt&&dt!==r.date)body.date=dt;if(ht!==String(r.hotel||''))body.hotel=ht;

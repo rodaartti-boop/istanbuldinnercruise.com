@@ -6,7 +6,7 @@ declare(strict_types=1);
 require __DIR__ . '/lib/boot.php';
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { json_out(['ok' => false, 'error' => 'method'], 405); exit; }
 $b = json_decode((string)file_get_contents('php://input', false, null, 0, 200000), true);
-if (!is_array($b) || !in_array($b['action'] ?? '', ['list', 'update'], true)) { json_out(['ok' => false, 'error' => 'action'], 400); exit; }
+if (!is_array($b) || !in_array($b['action'] ?? '', ['list', 'update', 'voucher'], true)) { json_out(['ok' => false, 'error' => 'action'], 400); exit; }
 
 /* wrong passwords: at most 10 per IP per 15 minutes */
 $f = private_dir() . '/rez-giris.json'; $a = read_json($f) ?? []; $ip = client_ip(); $now = time();
@@ -16,6 +16,11 @@ $key = (string)(cfg('rezervasyon_anahtari') ?? '');
 if ($key === '' || !hash_equals($key, (string)($b['key'] ?? ''))) {
   $a[$ip][] = $now; write_json($f, $a); usleep(400000);
   json_out(['ok' => false, 'error' => $key === '' ? 'setup' : 'unauthorized']); exit;
+}
+if ($b['action'] === 'voucher') {   // "Voucher oluştur": made on the site only, the sheet is not touched
+  try { require_once __DIR__ . '/lib/bilet.php'; json_out(bilet_make($b)); }
+  catch (Throwable $e) { error_log('bilet ' . $e->getMessage()); json_out(['ok' => false, 'error' => 'Voucher oluşturulamadı']); }
+  exit;
 }
 $S = read_json(site_root() . '/data/settings.json') ?? [];
 $url = (string)($S['reservationsUrl'] ?? '');

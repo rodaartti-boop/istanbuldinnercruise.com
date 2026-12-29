@@ -242,7 +242,12 @@ switch ($act) {
     if (!$authed || $method !== 'POST') { json_out(['ok' => false, 'error' => 'auth'], 401); break; }
     need_csrf();
     $b = body();
-    if (!in_array($b['action'] ?? '', ['list', 'update'], true)) { json_out(['ok' => false, 'error' => 'action'], 400); break; }
+    if (!in_array($b['action'] ?? '', ['list', 'update', 'voucher'], true)) { json_out(['ok' => false, 'error' => 'action'], 400); break; }
+    if ($b['action'] === 'voucher') {   // "Voucher oluştur": made on the site only, the sheet is not touched
+      try { require_once dirname(__DIR__) . '/api/lib/bilet.php'; json_out(bilet_make($b)); }
+      catch (Throwable $e) { error_log('bilet ' . $e->getMessage()); json_out(['ok' => false, 'error' => 'Voucher oluşturulamadı']); }
+      break;
+    }
     $key = (string)(cfg('rezervasyon_anahtari') ?? '');
     $S = read_json(site_root() . '/data/settings.json') ?? [];
     $url = (string)($S['reservationsUrl'] ?? '');
