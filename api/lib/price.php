@@ -113,6 +113,7 @@ function clean_booking($raw, array $S, ?array $now = null): array {
   if ($b['adults'] < 1 || $b['adults'] + $b['kids'] + $b['babies'] > $max) return ['err' => 'bad'];
   if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $b['date'])) return ['err' => 'date'];
   if ($b['date'] < $now['date']) return ['err' => 'past'];
+  foreach ((array)($S['closedDates'] ?? []) as $x) if (is_string($x) && substr($x, 0, 10) === $b['date']) return ['err' => 'closed'];   // nights closed in the panel
   if ($b['date'] === $now['date'] && $now['hour'] >= (int)($S['sameDayCutoff'] ?? 19)) return ['err' => 'cutoff'];
   if ($b['transfer']) {
     if (!in_array($b['area'], $S['transferAreas'] ?? [], true)) return ['err' => 'bad'];

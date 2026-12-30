@@ -173,11 +173,16 @@
                 "ru": "## Как проходит вечер\nПосадка с 20:00 на причале Кабаташ или Эминёню. Покажите подтверждение брони и займите свой столик, тарелка мезе уже ждёт вас.\n\nВ 21:00 мы проходим мимо дворца Долмабахче и поднимаемся по Босфору к крепости Румелихисар. Основное блюдо подают, когда показывается подсвеченный Босфорский мост.\n\n## Живое шоу\nПосле основного блюда начинается турецкая ночь, около полутора часов:\n- Кружащийся дервиш\n- Анатолийские народные танцы\n- Танец живота\n- DJ и танцпол до возвращения\n\n## Меню\n- Турецкое ассорти мезе\n- Горячая закуска дня\n- Курица на гриле, филе сезонной рыбы или кёфте, с овощами и рисом\n- Салат и сезонные фрукты\n- Безлимитные безалкогольные напитки\n\nМы возвращаемся к тому же причалу между 23:45 и 00:00. С трансфером мы забираем вас около 19:15 из центральных районов и отвозим обратно после круиза.",
                 "es": "## Cómo es la noche\nEl embarque empieza a las 20:00 en el muelle de Kabataş o Eminönü. Muestre su confirmación, ocupe su mesa y el plato de meze ya le espera.\n\nA las 21:00 pasamos frente al Palacio de Dolmabahçe y subimos por el Bósforo hacia la Fortaleza de Rumeli. El plato principal llega cuando aparece el Puente del Bósforo iluminado.\n\n## El espectáculo en vivo\nDespués del plato principal empieza la noche turca, de aproximadamente hora y media:\n- Derviche giróvago\n- Danzas folclóricas de Anatolia\n- Danza del vientre\n- DJ y pista de baile hasta el regreso\n\n## El menú\n- Plato de meze turco\n- Entrante caliente del día\n- Pollo a la parrilla, filete de pescado de temporada o albóndigas, con verduras y arroz\n- Ensalada de la huerta y fruta de temporada\n- Refrescos ilimitados\n\nVolvemos al mismo muelle entre las 23:45 y las 00:00. Con el traslado le recogemos hacia las 19:15 en los barrios céntricos y le llevamos de vuelta al hotel.",
                 "ar": "## كيف تمضي الأمسية\nيبدأ الصعود في الساعة 20:00 من رصيف كاباتاش أو أمينونو. أظهر تأكيد الحجز واجلس إلى طاولتك، وستجد طبق المزة بانتظارك.\n\nفي الساعة 21:00 نبحر أمام قصر دولمه بهجة ونصعد في البوسفور نحو قلعة روملي حصار. يُقدَّم الطبق الرئيسي حين يظهر جسر البوسفور المضاء.\n\n## العرض الحي\nبعد الطبق الرئيسي تبدأ الليلة التركية وتستمر نحو ساعة ونصف:\n- رقصة الدراويش\n- رقصات شعبية من الأناضول\n- رقص شرقي\n- دي جي وحلبة رقص حتى العودة\n\n## قائمة العشاء\n- طبق مزة تركية\n- مقبلات ساخنة من اختيار اليوم\n- دجاج مشوي أو فيليه سمك موسمي أو كفتة مشوية مع الخضار والأرز\n- سلطة وفواكه موسمية\n- مشروبات غازية بلا حدود\n\nنعود إلى الرصيف نفسه بين 23:45 و00:00. مع خدمة النقل نصطحبك نحو الساعة 19:15 من الأحياء المركزية ونعيدك إلى الفندق بعد الرحلة."
+            },
+            "times": {
+                "boarding": "20:00",
+                "departure": "21:00",
+                "back": "23:45"
             }
         },
         {
             "id": "nye",
-            "active": true,
+            "active": false,
             "type": "date",
             "date": "2026-12-31",
             "name": {

@@ -15,6 +15,8 @@ function eq($a, $b, string $m) { ok($a === $b, $m . ' (' . var_export($a, true) 
 /* fake site data: write test copies into a temp site root is not needed; settings come from the repo's data/ */
 $S = load_settings();
 $S['payment'] = ['enabled' => true, 'currency' => 'EUR'];
+$S['closedDates'] = [];
+foreach ($S['products'] as $k => $x) $S['products'][$k]['active'] = true;   // the gala may be off in the panel
 $NOW = ['date' => '2026-12-12', 'hour' => 10];
 $BOOK = ['product' => 'night', 'date' => '2026-12-20', 'adults' => 2, 'kids' => 1, 'babies' => 0, 'table' => 'win', 'drinks' => 'alc', 'transfer' => true, 'area' => 'Sultanahmet', 'cake' => false,
   'name' => 'Anna Maria Schmidt', 'phone' => '+49 170 1234567', 'email' => 'anna@example.com', 'hotel' => 'Hotel Arcadia', 'note' => '', 'lang' => 'de'];
@@ -32,6 +34,8 @@ eq(clean_booking(array_merge($BOOK, ['date' => '2026-12-12']), $S, ['date' => '2
 eq(clean_booking(array_merge($BOOK, ['adults' => 0]), $S, $NOW)['err'] ?? '', 'bad', 'adults 0');
 eq(clean_booking(array_merge($BOOK, ['area' => 'Mars']), $S, $NOW)['err'] ?? '', 'bad', 'area');
 eq(clean_booking(array_merge($BOOK, ['product' => 'nye', 'date' => '2027-01-05']), $S, $NOW)['b']['date'] ?? '', '2026-12-31', 'nye date fixed');
+
+foreach (['night', 'nye'] as $pid) eq(clean_booking(array_merge($BOOK, ['product' => $pid, 'date' => '2026-12-31']), array_merge($S, ['closedDates' => ['2026-12-31']]), $NOW)['err'] ?? '', 'closed', "closed night $pid");
 
 // products from the panel
 $tour = ['id' => 'gun-batimi', 'active' => true, 'type' => 'daily', 'name' => ['tr' => 'Gün batımı turu', 'en' => 'Sunset cruise'],

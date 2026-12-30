@@ -1055,6 +1055,20 @@
             "widget": "string"
           },
           {
+            "name": "closedDates",
+            "label": "Rezervasyona kapalı günler",
+            "widget": "list",
+            "required": false,
+            "hint": "Dolu ya da tur olmayan geceler. Bu günlere siteden hiçbir tur için rezervasyon yapılamaz.",
+            "field": {
+              "name": "date",
+              "label": "Tarih",
+              "widget": "datetime",
+              "time_format": false,
+              "format": "YYYY-MM-DD"
+            }
+          },
+          {
             "name": "sameDayCutoff",
             "label": "Aynı gün rezervasyon kapanış saati",
             "widget": "number",

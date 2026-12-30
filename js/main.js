@@ -73,7 +73,7 @@ function renderAll() {
   list("#gal", galList(), (it, i) => `<button type="button" class="gi${it.size === "big" || it.size === "wide" ? " " + it.size : ""}" data-g="${i}">${pic(it, it.size !== "big" && it.size !== "wide")}<span class="cap"><b>${esc(capOf(it.caption))}</b>${S.demo && !it.image ? `<small>${esc(t("gal.soon"))}</small>` : ""}</span></button>`);
   renderReviews();
   list("#whyList", t("why"), (x, i) => `<article><span class="num">${i + 1}</span><h3>${esc(x.h)}</h3><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul></article>`);
-  $("#nye").hidden = !NYE; $$('a[href="#nye"]').forEach(a => { a.hidden = !NYE; });
+  $("#nye").hidden = $("#promo").hidden = !NYE; $$('footer a[href="/new-years-eve-bosphorus-cruise/"], footer a[href="/yilbasi-bogaz-turu/"]').forEach(a => { a.hidden = !NYE; }); $$('a[href="#nye"]').forEach(a => { a.hidden = !NYE; });
   if (NYE && /^\d{4}-\d{2}-\d{2}$/.test(NYE.date)) { try { $('#nye [data-i18n="nye.eyebrow"]').textContent = new Date(NYE.date + "T12:00:00").toLocaleDateString(L === "ar" ? "ar-EG" : L, { day: "numeric", month: "long", year: "numeric" }); } catch (e) {} }
   list("#tiers", NYE ? t("tiers").filter((x, i) => PR.tables(NYE).includes(["std", "win", "vip"][i])) : [], x => { const i = t("tiers").indexOf(x), k = ["std", "win", "vip"][i]; return `<article class="tier${i === 2 ? " vip" : ""}"><h3>${esc(x.name)}</h3><p class="price"><b>${money(NYE.tableMode === "perAdult" ? PR.tablePrice(NYE, k) : NYE.adult + PR.tablePrice(NYE, k))}</b> <span>${esc(t("per.person"))}</span></p><ul>${x.items.map(y => `<li>${ico("i-check")}${esc(y)}</li>`).join("")}</ul><button type="button" class="btn${i === 2 ? "" : " glass"}" data-open="nye" data-table="${k}">${esc(t("nye.book"))}</button></article>`; });
   list("#faqList", t("faq"), x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`);
@@ -106,6 +106,9 @@ function renderOfficial() {
   ].join("");
 }
 
+/* nights closed in the panel ("closedDates"); the server checks them too (clean_booking in api/lib/price.php) */
+const isClosed = d => (S.closedDates || []).some(x => String(x).slice(0, 10) === d);
+
 /* ---------- quick dates: tonight (while same-day booking is open), tomorrow, next Saturday ---------- */
 function renderQuick() {
   const now = istNow(), add = n => { const d = new Date(now.date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d; };
@@ -116,6 +119,7 @@ function renderQuick() {
   const sat = add(n);
   out.push([iso(sat), sat.toLocaleDateString(L === "ar" ? "ar-EG" : L === "en" ? "en-GB" : L, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })]);
   const fixed = prod(st.product).type === "date";
+  for (let i = out.length; i--;) if (isClosed(out[i][0])) out.splice(i, 1);
   $$("[data-quick]").forEach(box => {
     box.hidden = fixed && !!box.closest("dialog");
     box.innerHTML = out.map(([d, l]) => `<button type="button" data-date="${d}" aria-pressed="${d === st.date}">${esc(l)}</button>`).join("");
@@ -355,6 +359,7 @@ function check() {
   if (step === 0) {
     if (!st.date) return t("err.date");
     if (st.date < now.date) return t("err.past");
+    if (isClosed(st.date)) return t("err.closed");
     if (st.date === now.date && now.hour >= S.sameDayCutoff) return t("err.cutoff");
   }
   if (step === 1 && st.transfer && st.date === now.date && now.hour >= S.transferCutoff) return t("err.transfer");
@@ -429,7 +434,7 @@ function logBooking(channel) {
       channel, product: st.product, date: st.date, adults: st.adults, kids: st.kids, babies: st.babies, table: st.table, drinks: st.drinks,
       transfer: st.transfer, area: st.area, cake: st.cake, name: v("#b-name"), phone: v("#b-phone"), email: v("#b-email"),
       hotel: v("#b-hotel"), note: v("#b-note"), lang: L, currency: CUR, website: v("#b-website") }) })
-      .then(r => r.json()).then(d => { if (!d.ok) sheet(); }).catch(sheet);
+      .then(r => r.json()).then(d => { if (!d.ok && d.error !== "closed") sheet(); }).catch(sheet);
   } catch (e) { sheet(); }
 }
 /* ---------- online card payment ----------
@@ -450,7 +455,7 @@ $("#sendCard").onclick = async () => {
       hotel: v("#b-hotel"), note: v("#b-note"), lang: L }) });
     const d = await r.json().catch(() => ({}));
     if (d.url) { location.href = d.url; return; }
-    const known = { date: "err.date", past: "err.past", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email.card" };
+    const known = { date: "err.date", past: "err.past", closed: "err.closed", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email.card" };
     showErr(known[d.error] ? t(known[d.error]) : t("pay.down"));
   } catch (e) { showErr(t("pay.down")); }
   btn.removeAttribute("aria-busy");
@@ -478,7 +483,7 @@ $("#sendSite").onclick = async () => {
       btn.removeAttribute("aria-busy");
       return;
     }
-    const known = { date: "err.date", past: "err.past", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email" };
+    const known = { date: "err.date", past: "err.past", closed: "err.closed", cutoff: "err.cutoff", transfer: "err.transfer", name: "err.name", phone: "err.phone", email: "err.email" };
     if (known[d.error]) { step = ["name", "phone", "email"].includes(d.error) ? 2 : 0; renderModal(); }
     showErr(known[d.error] ? t(known[d.error]) : t("req.down"));
   } catch (e) { showErr(t("req.down")); }

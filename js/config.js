@@ -29,6 +29,7 @@ window.SITE = {
     GBP: { s: "£", r: 0.85 },
     TRY: { s: "₺", r: 37 }
   },
+  closedDates: [],                    // nights with no bookings at all, "YYYY-MM-DD" (panel)
   sameDayCutoff: 19,                  // same-day bookings close at this hour (Istanbul time)
   transferCutoff: 17,                 // same-day hotel pick-up closes at this hour
   transferAreas: ["Sultanahmet", "Sirkeci", "Eminönü", "Karaköy", "Beyoğlu / Taksim", "Beşiktaş", "Şişli", "Fatih"],

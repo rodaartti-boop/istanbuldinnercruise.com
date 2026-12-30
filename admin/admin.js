@@ -583,7 +583,7 @@
     settings: [
       ["İletişim bilgileri", "Sitede, alt kısımda ve iletişim düğmelerinde görünür.", ["whatsapp", "telegram", "phone", "instagram", "email", "address"]],
       ["Ekstralar ve döviz kurları", "", ["prices", "rates"]],
-      ["Rezervasyon kuralları", "", ["sameDayCutoff", "transferCutoff", "maxGuests", "transferAreas", "reservationsUrl"]],
+      ["Rezervasyon kuralları", "", ["closedDates", "sameDayCutoff", "transferCutoff", "maxGuests", "transferAreas", "reservationsUrl"]],
       ["Şirket ve tekne bilgileri", "", ["license", "since", "guests", "boat"]],
       ["Misafir yorumları", "Google ve Tripadvisor puanınız, sayfa linkleriniz ve sitede görünen gerçek misafir yorumları.", ["reviewScores", "reviewLinks", "reviews"]]
     ],

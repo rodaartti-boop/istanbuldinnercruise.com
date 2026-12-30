@@ -15,6 +15,9 @@
     "GBP": 0.84,
     "TRY": 55
   },
+  "closedDates": [
+    "2026-12-31"
+  ],
   "sameDayCutoff": 19,
   "transferCutoff": 17,
   "transferAreas": [
