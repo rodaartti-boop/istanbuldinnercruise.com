@@ -238,7 +238,7 @@
 </svg>
 
 <div class="demo" id="demo" hidden="" data-i18n="demo">Vorschau: Preise, Telefon, Bootsdaten und Fotos sind Platzhalter.</div>
-<a class="promo" href="/de/tours/new-years-eve-gala/" id="promo" hidden="" onclick="if(document.documentElement.lang==='tr')this.href='/yilbasi-bogaz-turu/'"><span class="spark">✦</span> <span data-i18n="promo">Silvester-Gala 2026 auf dem Bosporus.</span> <b data-i18n="promo.cta">Tische ansehen →</b></a>
+<a class="promo" href="/de/tours/new-years-eve-gala/" id="promo" hidden onclick="if(document.documentElement.lang==='tr')this.href='/yilbasi-bogaz-turu/'"><span class="spark">✦</span> <span data-i18n="promo">Silvester-Gala 2026 auf dem Bosporus.</span> <b data-i18n="promo.cta">Tische ansehen →</b></a>
 
 <header class="top" id="top">
   <a class="brand" href="#home" aria-label="Istanbul Dinner Cruise"><img class="logo" src="img/logo-96.png" width="48" height="48" alt=""><span>Istanbul <b>Dinner Cruise</b><small data-i18n="off.eyebrow">Offizielle Website</small></span></a>
@@ -340,18 +340,25 @@
 
 <!-- PACKAGE -->
 <section class="band" id="cruise">
-  <h2 class="sr" data-i18n="pk.title">Ein Abend, alles inklusive</h2>
-  <div id="pkgs"><div class="pkg" data-pid="night">
-      <div class="pk-hero"><img class="pk-bg" src="img/photos/bridge-night.jpg" alt="" loading="lazy" decoding="async"><div class="wrap">
-        <p class="pk-when"><span class="badge">Am häufigsten gebucht</span><span>≈3 Std · täglich 21:00</span></p>
-        <h3>Bosporus Dinner &amp; Show</h3><p class="pn">Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.</p>
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="pk.eyebrow">Die Fahrt</p>
+    <h2 class="h" data-i18n="pk.title">Ein Abend, alles inklusive</h2>
+    <div id="pkgs"><div class="pkg" data-pid="night">
+      <div class="pk-photos">
+        <div class="pk-top"><span class="badge">Am häufigsten gebucht</span><span class="badge alt">≈3 Std · täglich 21:00</span></div>
+        <div class="ph-grid"><button type="button" class="ph wide" data-ph="0"><img src="img/photos/bosphorus-table.jpg" alt="Abendessen mit Bosporus-Blick" decoding="async"><span>Abendessen mit Bosporus-Blick</span></button><button type="button" class="ph" data-ph="1"><img src="img/photos/mezze-sm.jpg" alt="Türkischer Meze-Teller" loading="lazy" decoding="async"><span>Türkischer Meze-Teller</span></button><button type="button" class="ph" data-ph="2"><img src="img/photos/main-dishes-sm.jpg" alt="Hauptgerichte: Hähnchen, Fisch oder Köfte" loading="lazy" decoding="async"><span>Hauptgerichte: Hähnchen, Fisch oder Köfte</span></button><button type="button" class="ph" data-ph="3"><img src="img/photos/window-table-sm.jpg" alt="Fenstertisch bei Kerzenlicht" loading="lazy" decoding="async"><span>Fenstertisch bei Kerzenlicht</span></button><button type="button" class="ph" data-ph="4"><img src="img/photos/table-for-two-sm.jpg" alt="Tisch für zwei" loading="lazy" decoding="async"><span>Tisch für zwei</span></button></div>
+      </div>
+      <div class="pkg-card" id="menu">
+        <div class="pk-head">
+          <div><h3>Bosporus Dinner &amp; Show</h3><p class="pn">Abendessen, Live-Show und unbegrenzt Softdrinks sind inklusive. Alkohol und Hoteltransfer sind optionale Extras.</p><a class="pk-more" href="/de/tours/bosphorus-dinner-and-show/">Details zur Tour →</a></div>
+          <p class="price"><b>€30</b><span>pro Person</span></p>
+        </div>
         <ul class="feat"><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Abendmenü</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Live-Show und DJ</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Softdrinks unbegrenzt</li></ul>
-        <div class="pk-buy"><p class="price"><b>€30</b><span>pro Person</span></p><button class="btn big" type="button" data-open="night">Jetzt buchen</button><a class="btn big ghost" href="#" data-wa="">Frage stellen</a></div>
-      </div></div>
-      <div class="wrap pk-under"><div class="pk-row"><button type="button" class="ph" data-ph="0"><img src="img/photos/mezze-sm.jpg" alt="Türkischer Meze-Teller" loading="lazy" decoding="async"><span>Türkischer Meze-Teller</span></button><button type="button" class="ph" data-ph="1"><img src="img/photos/main-dishes-sm.jpg" alt="Hauptgerichte: Hähnchen, Fisch oder Köfte" loading="lazy" decoding="async"><span>Hauptgerichte: Hähnchen, Fisch oder Köfte</span></button><button type="button" class="ph" data-ph="2"><img src="img/photos/window-table-sm.jpg" alt="Fenstertisch bei Kerzenlicht" loading="lazy" decoding="async"><span>Fenstertisch bei Kerzenlicht</span></button><button type="button" class="ph" data-ph="3"><img src="img/photos/show-folk-sm.jpg" alt="Anatolischer Volkstanz" loading="lazy" decoding="async"><span>Anatolischer Volkstanz</span></button></div>
-      <div class="pk-body" id="menu"><div class="pk-menu"><h4>Auf dem Menü</h4><dl><div><dt>Vorspeise</dt><dd>Türkischer Meze-Teller</dd></div><div><dt>Warme Vorspeisen</dt><dd>Spezialität des Tages</dd></div><div><dt>Hauptgerichte</dt><dd>gegrillte Hähnchenbrust, gegrilltes Fischfilet der Saison oder gegrillte Köfte, mit Gemüse und Reis</dd></div><div><dt>Salat</dt><dd>Salat aus unserem Garten</dd></div><div><dt>Obst</dt><dd>frisches Obst der Saison</dd></div><div><dt>Getränke</dt><dd>Softdrinks unbegrenzt</dd></div></dl></div><div class="pk-extra"><h4>Für Ihren Abend dazu</h4><ul><li><span class="ai"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"></path></svg></span><b>Alkoholpaket (Wein, Bier, Rakı)</b><p><bdi>+€15</bdi><small>pro Erwachsenem</small></p></li><li><span class="ai"><svg viewBox="0 0 24 24"><path d="M5 17V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 13h14M7 21v-2M17 21v-2M4 17h16"></path></svg></span><b>Hoteltransfer hin und zurück</b><p><bdi>+€5</bdi><small>pro Person</small></p></li><li><span class="ai"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M12 4v16M4 12h16"></path></svg></span><b>Fenstertisch</b><p><bdi>+€10</bdi><small>pro Buchung</small></p></li><li><span class="ai"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></span><b>VIP-Tisch an der Bühne</b><p><bdi>+€30</bdi><small>pro Buchung</small></p></li></ul><p class="kids-note">Kinder: 0–3 frei · 4–11 €15 · ab 12 Erwachsenenpreis</p></div></div>
-      <a class="pk-more" href="/de/tours/bosphorus-dinner-and-show/">Details zur Tour →</a>
-    </div></div></div>
+        <div class="pk-cols"><div><h4>Auf dem Menü</h4><ul class="menu-list"><li><b>Vorspeise:</b> Türkischer Meze-Teller</li><li><b>Warme Vorspeisen:</b> Spezialität des Tages</li><li><b>Hauptgerichte:</b> gegrillte Hähnchenbrust, gegrilltes Fischfilet der Saison oder gegrillte Köfte, mit Gemüse und Reis</li><li><b>Salat:</b> Salat aus unserem Garten</li><li><b>Obst:</b> frisches Obst der Saison</li><li><b>Getränke:</b> Softdrinks unbegrenzt</li></ul></div><div><h4>Für Ihren Abend dazu</h4><ul class="addons"><li><span class="ai"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"></path></svg></span><div><b>Alkoholpaket (Wein, Bier, Rakı)</b><small>+€15 pro Erwachsenem</small></div></li><li><span class="ai"><svg viewBox="0 0 24 24"><path d="M5 17V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 13h14M7 21v-2M17 21v-2M4 17h16"></path></svg></span><div><b>Hoteltransfer hin und zurück</b><small>+€5 pro Person</small></div></li><li><span class="ai"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M12 4v16M4 12h16"></path></svg></span><div><b>Fenstertisch</b><small>+€10 pro Buchung</small></div></li><li><span class="ai"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></span><div><b>VIP-Tisch an der Bühne</b><small>+€30 pro Buchung</small></div></li></ul><p class="kids-note">Kinder: 0–3 frei · 4–11 €15 · ab 12 Erwachsenenpreis</p></div></div>
+        <div class="row-btns pk-btns"><button class="btn big" type="button" data-open="night">Jetzt buchen</button><a class="btn big ghost" href="#" data-wa="">Frage stellen</a></div>
+      </div>
+    </div></div>
+  </div>
 </section>
 
 <!-- OFFICIAL SITE: book direct + official channels (texts in js/content.js, "off.*") -->
@@ -457,7 +464,7 @@
 </section>
 
 <!-- NYE -->
-<section class="band nye" id="nye" hidden="">
+<section class="band nye" id="nye" hidden>
   <svg class="fw" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g class="burst" stroke="#f6c04f"><path d="M200 120v-50M200 120l35-35M200 120h50M200 120l35 35M200 120v50M200 120l-35 35M200 120h-50M200 120l-35-35"></path></g>
     <g class="burst b2" stroke="#ff7a6b"><path d="M980 90v-40M980 90l28-28M980 90h40M980 90l28 28M980 90v40M980 90l-28 28M980 90h-40M980 90l-28-28"></path></g>
@@ -467,7 +474,7 @@
     <p class="eyebrow gold" data-i18n="nye.eyebrow">31. Dezember 2026</p>
     <h2 class="h" data-i18n="nye.title">Silvester-Gala auf dem Bosporus</h2>
     <p class="sub light" data-i18n="nye.sub">Gala-Dinner, offene Bar, Live-Show und DJ, und das Mitternachtsfeuerwerk vom Wasser aus.</p>
-    <div class="tiers" id="tiers"></div>
+    <div class="tiers" id="tiers"><article class="tier"><h3>Standard</h3><p class="price"><b>€165</b> <span>pro Person</span></p><ul><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Gala-Dinner</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Offene Bar</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Live-Show und DJ</li></ul><button type="button" class="btn glass" data-open="nye" data-table="std">Reservieren</button></article><article class="tier"><h3>Fenster</h3><p class="price"><b>€195</b> <span>pro Person</span></p><ul><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Alles aus Standard</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Tisch am Fenster</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Sekt zum Anstoßen</li></ul><button type="button" class="btn glass" data-open="nye" data-table="win">Reservieren</button></article><article class="tier vip"><h3>VIP</h3><p class="price"><b>€250</b> <span>pro Person</span></p><ul><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Alles aus Fenster</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Vorderer Tisch an der Bühne</li><li><svg aria-hidden="true"><use href="#i-check"></use></svg>Premium-Getränke</li></ul><button type="button" class="btn" data-open="nye" data-table="vip">Reservieren</button></article></div>
     <p class="fine light" data-i18n="nye.fine">Begrenzte Tische. Der Tisch ist reserviert, sobald er per WhatsApp bestätigt ist.</p>
   </div>
 </section>
@@ -499,7 +506,7 @@
       <p data-i18n="ft.about">Dinner-Fahrten auf dem Bosporus mit Live-Show, an jedem Abend des Jahres.</p>
     </div>
     <div><h4 data-i18n="ft.explore">Entdecken</h4><nav class="fl" aria-label="Footer">
-      <a href="#cruise" data-i18n="nav.cruise">Die Fahrt</a><a href="#menu" data-i18n="nav.menu">Menü</a><a href="#boat" data-i18n="nav.boat">Unser Boot</a><a href="#show" data-i18n="nav.show">Die Show</a><a href="#gallery" data-i18n="nav.gallery">Galerie</a><a href="#reviews" data-i18n="nav.reviews" hidden="">Bewertungen</a><a href="#nye" data-i18n="nav.nye" hidden="">Silvester</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="/yemekli-bogaz-turu/" lang="tr">Yemekli Boğaz Turu (Türkçe)</a><a href="/blog/de/">Blog</a><a href="/new-years-eve-bosphorus-cruise/" hidden="">New Year's Eve Cruise 2026</a>
+      <a href="#cruise" data-i18n="nav.cruise">Die Fahrt</a><a href="#menu" data-i18n="nav.menu">Menü</a><a href="#boat" data-i18n="nav.boat">Unser Boot</a><a href="#show" data-i18n="nav.show">Die Show</a><a href="#gallery" data-i18n="nav.gallery">Galerie</a><a href="#reviews" data-i18n="nav.reviews" hidden="">Bewertungen</a><a href="#nye" data-i18n="nav.nye" hidden>Silvester</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="/yemekli-bogaz-turu/" lang="tr">Yemekli Boğaz Turu (Türkçe)</a><a href="/blog/de/">Blog</a><a href="/new-years-eve-bosphorus-cruise/" hidden>New Year's Eve Cruise 2026</a>
     </nav></div>
     <div><h4>Ratgeber</h4><nav class="fl" aria-label="Ratgeber">
       <a href="/de/tours/">Alle Touren</a><a href="/blog/de/bogaz-turu-fiyatlari/">Bosporus-Rundfahrt Preise 2026</a><a href="/blog/de/istanbul-bogaz-turu-rehberi/">Bosporus-Rundfahrt</a><a href="/blog/de/is-a-bosphorus-cruise-worth-it/">Lohnt sich eine Bosporus-Rundfahrt?</a><a href="/blog/de/bosphorus-cruise-at-night/">Bosporus bei Nacht</a><a href="/blog/de/bogaz-turu-nereden-kalkar/">Wo starten Bosporus-Touren?</a><a href="/blog/de/teknede-evlilik-teklifi-dogum-gunu/">Heiratsantrag, Geburtstag oder Jahrestag auf dem Bosporus</a><a href="/blog/de/things-to-do-in-istanbul-at-night/">Istanbul am Abend</a><a href="/blog/de/turkish-night-show-istanbul/">Türkische Nacht in Istanbul</a><a href="/blog/de/bosphorus-dinner-cruise-tips/">Bosporus-Dinnerfahrt</a>
@@ -534,7 +541,7 @@
     <ol class="steps" id="steps"><li class="on"><span>1</span>Datum &amp; Gäste</li><li class=""><span>2</span>Extras</li><li class=""><span>3</span>Ihre Daten</li><li class=""><span>4</span>Übersicht</li></ol>
 
     <section class="pane" data-pane="0">
-      <div class="seg" id="product" hidden=""></div>
+      <div class="seg" id="product"><button type="button" data-v="night" class="on">Bosporus Dinner &amp; Show</button><button type="button" data-v="nye" class="">Silvester-Gala</button></div>
       <label class="f"><span data-i18n="f.date">Datum</span><input type="date" id="b-date"></label>
       <div class="quick" data-quick=""></div>
       <div class="ctrs">
@@ -595,10 +602,6 @@
 <script src="js/geo.js?v=20261212d"></script>
 <script src="js/art.js?v=20261212d"></script>
 <script src="js/data.js?v=20261230a"></script>
-
-
-
-
 
 
 

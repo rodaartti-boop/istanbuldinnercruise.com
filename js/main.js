@@ -183,20 +183,12 @@ function renderMenu() {
   }).join("");
   if (html) $("#nav").innerHTML = html;
 }
-/* wide night photo behind the main tour, and the four small photos over its lower edge
-   (three of the tour's own photos and one of the show). Other tours: their first photo, then the rest. */
-const TOUR_BG = "img/photos/bridge-night.jpg";
-const tourPics = p => {
-  const ph = pkList(p);
-  if (p !== MAIN) return { bg: ph[0] ? src(ph[0].image) : TOUR_BG, row: ph.slice(1, 5) };
-  const show = showList(); return { bg: TOUR_BG, row: [...ph.slice(1, 4), show[1] || show[0] || ph[4]].filter(Boolean) };
-};
 /* ---------- package cards: one per product (the New Year's gala "nye" has its own section) ---------- */
 function renderPackages() {
   const cards = PRODS.filter(p => p !== NYE);
   $("#pkgs").innerHTML = cards.map((p, n) => {
     const old = !window.PRODUCT_LIST && p === MAIN;   // no data/products.json: texts from the language files
-    const ph = tourPics(PRODS.find(x => x.id === p.id)), feats = old ? t("pkFeat") : (p.features || []).map(f => lt(f && f.text !== undefined ? f.text : f)).filter(Boolean);
+    const ph = pkList(p), feats = old ? t("pkFeat") : (p.features || []).map(f => lt(f && f.text !== undefined ? f.text : f)).filter(Boolean);
     if (old) p = { ...p, name: t("pk.name"), badge: t("pk.popular"), when: t("pk.when"), description: t("pk.sub") };
     const fixed = p.type === "date" && p.date ? (() => { try { return new Date(p.date + "T12:00:00").toLocaleDateString(L === "ar" ? "ar-EG" : L, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return p.date; } })() : "";
     const per = p.tableMode === "perAdult" ? "per.person" : "per.booking";
@@ -207,24 +199,28 @@ function renderPackages() {
       p.vip != null ? ["ex.vip", p.tableMode === "perAdult" ? p.vip - p.adult : p.vip, p.tableMode === "perAdult" ? "per.adult" : per, ADD_IC[3]] : null
     ].filter(a => a && a[1] > 0);
     const badges = [lt(p.badge), lt(p.when) || fixed].filter(Boolean);
-    const menu = p.showMenu ? `<div class="pk-menu"><h4>${esc(t("pk.menu"))}</h4><dl>${t("menu").map(x => `<div><dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div>` : "";
-    const addHtml = `<div class="pk-extra"><h4>${esc(t("pk.addons"))}</h4>${adds.length ? `<ul>${adds.map(a => `<li><span class="ai">${a[3]}</span><b>${esc(t(a[0]))}</b><p><bdi>+${money(a[1])}</bdi><small>${esc(t(a[2]))}</small></p></li>`).join("")}</ul>` : ""}<p class="kids-note">${esc(String(t("kids.note")).replace(/\{child\}/g, money(p.child)))}</p></div>`;
+    const menu = p.showMenu ? `<div><h4>${esc(t("pk.menu"))}</h4><ul class="menu-list">${t("menu").map(x => `<li><b>${esc(x.n)}:</b> ${esc(x.d)}</li>`).join("")}</ul></div>` : "";
+    const addHtml = `<div><h4>${esc(t("pk.addons"))}</h4><ul class="addons">${adds.map(a => `<li><span class="ai">${a[3]}</span><div><b>${esc(t(a[0]))}</b><small>+${money(a[1])} ${esc(t(a[2]))}</small></div></li>`).join("")}</ul><p class="kids-note">${esc(String(t("kids.note")).replace(/\{child\}/g, money(p.child)))}</p></div>`;
     return `<div class="pkg" data-pid="${esc(p.id)}">
-      <div class="pk-hero"><img class="pk-bg" src="${esc(ph.bg)}" alt="" loading="lazy" decoding="async"><div class="wrap">
-        ${badges.length ? `<p class="pk-when">${badges.map((b, i) => `<span${i || !lt(p.badge) ? "" : ' class="badge"'}>${esc(b)}</span>`).join("")}</p>` : ""}
-        <h3>${esc(pName(p))}</h3><p class="pn">${esc(lt(p.description))}</p>
+      <div class="pk-photos">
+        ${badges.length ? `<div class="pk-top">${badges.map((b, i) => `<span class="badge${i || !lt(p.badge) ? " alt" : ""}">${esc(b)}</span>`).join("")}</div>` : ""}
+        <div class="ph-grid">${ph.length ? ph.map((it, i) => `<button type="button" class="ph${i === 0 ? " wide" : ""}" data-ph="${i}">${pic(it, i !== 0, i === 0 && n === 0)}<span>${esc(capOf(it.caption))}</span></button>`).join("") : `<div class="ph wide">${ART("dining", pName(p))}</div>`}</div>
+      </div>
+      <div class="pkg-card"${n === 0 ? ' id="menu"' : ""}>
+        <div class="pk-head">
+          <div><h3>${esc(pName(p))}</h3><p class="pn">${esc(lt(p.description))}</p>${window.PRODUCT_LIST ? `<a class="pk-more" href="${esc(tourUrl(p))}">${esc(DETAILS[L] || DETAILS.en)}</a>` : ""}</div>
+          <p class="price"><b>${money(p.adult)}</b><span>${esc(t("per.person"))}</span></p>
+        </div>
         ${feats.length ? `<ul class="feat">${feats.map(x => `<li>${ico("i-check")}${esc(x)}</li>`).join("")}</ul>` : ""}
-        <div class="pk-buy"><p class="price"><b>${money(p.adult)}</b><span>${esc(t("per.person"))}</span></p><button class="btn big" type="button" data-open="${esc(p.id)}">${esc(t("cta.book"))}</button><a class="btn big ghost" href="#" data-wa>${esc(t("cta.question"))}</a></div>
-      </div></div>
-      <div class="wrap pk-under">${ph.row.length ? `<div class="pk-row">${ph.row.map((it, i) => `<button type="button" class="ph" data-ph="${i}">${pic(it, true)}<span>${esc(capOf(it.caption))}</span></button>`).join("")}</div>` : ""}
-      <div class="pk-body${menu ? "" : " solo"}"${n === 0 ? ' id="menu"' : ""}>${menu}${addHtml}</div>
-      ${window.PRODUCT_LIST ? `<a class="pk-more" href="${esc(tourUrl(p))}">${esc(DETAILS[L] || DETAILS.en)}</a>` : ""}
-    </div></div>`;
+        <div class="pk-cols">${menu}${addHtml}</div>
+        <div class="row-btns pk-btns"><button class="btn big" type="button" data-open="${esc(p.id)}">${esc(t("cta.book"))}</button><a class="btn big ghost" href="#" data-wa>${esc(t("cta.question"))}</a></div>
+      </div>
+    </div>`;
   }).join("");
 }
 $("#pkgs").addEventListener("click", e => {
   const b = e.target.closest("[data-ph]"); if (!b) return;
-  const p = prod(b.closest("[data-pid]").dataset.pid), it = tourPics(p).row[+b.dataset.ph]; if (!it) return;
+  const p = prod(b.closest("[data-pid]").dataset.pid), it = pkList(p)[+b.dataset.ph]; if (!it) return;
   openLb(`<figure class="lb-fig">${pic(it)}<figcaption>${esc(capOf(it.caption))}</figcaption></figure>`);
 });
 
