@@ -154,14 +154,17 @@ button{font:inherit;color:inherit}
 
 /* package */
 .pkg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);margin-top:var(--gap);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.pk-photos{padding:16px;background:var(--paper2);display:grid;gap:12px;align-content:start}
+.pk-photos{padding:16px;background:var(--paper2);display:grid;gap:12px;grid-template-rows:auto minmax(0,1fr)}
 .pk-top{display:flex;flex-wrap:wrap;gap:8px}
 .badge{background:var(--red);color:#fff;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px}
 .badge.alt{background:var(--night);color:#fff}
-.ph-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(130px,13vw,180px);gap:10px}
+/* one big photo that fills the panel, the others small in a row under it (their captions show when opened) */
+.ph-grid{display:grid;grid-template:minmax(0,1fr) auto/repeat(4,minmax(0,1fr));gap:10px;min-height:560px}
 .ph{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--night2)}
-.ph.wide{grid-column:span 2}
-.ph img,.ph svg{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ph.wide{grid-column:1/-1}
+.ph:not(.wide){aspect-ratio:1}
+.ph:not(.wide) span{display:none}
+.ph img,.ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .ph:hover img,.ph:hover svg{transform:scale(1.04)}
 .ph span{position:absolute;inset-inline-start:10px;bottom:10px;background:rgb(5 15 36 / .72);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;max-width:calc(100% - 20px);text-align:start}
 .pkg-card{padding:clamp(22px,3vw,36px);display:grid;gap:18px;align-content:start}
@@ -426,7 +429,8 @@ button{font:inherit;color:inherit}
 }
 @media (max-width:900px){
   .pkg,.split,.hero-in{grid-template-columns:minmax(0,1fr)}
-  .ph-grid{grid-auto-rows:clamp(130px,28vw,220px)}
+  .ph-grid{min-height:0;grid-template-rows:auto}
+  .ph.wide{aspect-ratio:1.1}
   .planner{max-width:520px}
   .how,.inc,.why,.tiers,.rv-grid{grid-template-columns:minmax(0,1fr)}
   .how,.inc,.why,.tiers,.rv-grid,.grid-gal{gap:14px}
